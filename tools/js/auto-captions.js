@@ -912,6 +912,7 @@
       streamToDisk: false
     },
     timelineZoom: 1.0,
+    globalSyncOffset: 0,
     safeZonesVisible: false,
     waveformPeaks: null,
     lastRenderedCaptionBox: null,
@@ -1987,6 +1988,13 @@
     return matches || text.split('');
   }
 
+  // Single Source of Truth for Caption Presentation Time (Preview === Export)
+  function getEffectiveCaptionTimeSec(rawTimeSec) {
+    const t = Number.isFinite(rawTimeSec) ? rawTimeSec : 0;
+    const offset = Number.isFinite(state.globalSyncOffset) ? state.globalSyncOffset : 0;
+    return t + offset;
+  }
+
   // Master Unified Caption & Kinetic FX Renderer with 2-Layer Smart GPU Bitmap Caching
   function renderCaptionsAtTime(ctx, canvasWidth, canvasHeight, timeSec, styleState, clearBeforeDraw = false) {
     if (!ctx || !canvasWidth || !canvasHeight) return;
@@ -2082,7 +2090,7 @@
     const posXPct = styling.positionX !== undefined ? styling.positionX : 50;
     const posYPct = styling.positionY !== undefined ? styling.positionY : 82;
     const styleHash = `${fontName}|${fontSize}|${posXPct}|${posYPct}|${styling.textColor}|${styling.highlightColor}|${styling.outlineWidth}|${styling.outlineColor}|${styling.glowEnabled?1:0}|${styling.glowRadius}|${styling.glowColor}|${styling.bgType}|${styling.bgColor}|${styling.bgOpacity}|${animMode}|${styling.bounceIntensity}|${isRtl?1:0}`;
-    const renderKey = `${cue.id}|${cue.text}|${canvasWidth}x${canvasHeight}|${styleHash}|${animStepKey}`;
+    const renderKey = `${cue.id}|${cue.start}|${cue.end}|${cue.text}|${canvasWidth}x${canvasHeight}|${styleHash}|${animStepKey}`;
 
     // LAYER B CACHE HIT: Single GPU blit (< 0.3ms!) — zero text shaping, zero shadowBlur!
     if (cueBitmapCache.key === renderKey && cueBitmapCache.canvas) {
@@ -2382,7 +2390,8 @@
       ctx.clearRect(0, 0, canvasWidth, canvasHeight);
     }
     applyColorGradingOverlay(ctx, canvasWidth, canvasHeight, state.colorGrade);
-    renderCaptionsAtTime(ctx, canvasWidth, canvasHeight, currentTimeSeconds, state.styling, false);
+    const captionTimeSec = getEffectiveCaptionTimeSec(currentTimeSeconds);
+    renderCaptionsAtTime(ctx, canvasWidth, canvasHeight, captionTimeSec, state.styling, false);
     renderWatermarkOverlay(ctx, canvasWidth, canvasHeight, state.watermark);
   }
 
@@ -3543,6 +3552,61 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     throw createFallbackError('No supported H.264 VideoEncoder profile found');
   }
 
+  // Parse ISO-BMFF Edit List (edts / elst) to map track media CTS to true HTML5 <video>.currentTime
+  function parseTrackEditList(trak, trackTimescale, mvhdTimescale) {
+    const res = {
+      hasElst: false,
+      mediaStartUs: 0,    // Leading media pre-roll skipped (media_time > 0 in track timescale)
+      emptyDelayUs: 0,    // Leading empty edit delay (media_time === -1 in movie mvhd timescale)
+      entriesCount: 0
+    };
+    const entries = trak && trak.edts && trak.edts.elst && Array.isArray(trak.edts.elst.entries)
+      ? trak.edts.elst.entries
+      : null;
+    if (!entries || entries.length === 0) return res;
+
+    res.hasElst = true;
+    res.entriesCount = entries.length;
+    const mScale = (Number.isFinite(mvhdTimescale) && mvhdTimescale > 0) ? mvhdTimescale : 1000;
+    const tScale = (Number.isFinite(trackTimescale) && trackTimescale > 0) ? trackTimescale : 90000;
+
+    for (let i = 0; i < entries.length; i++) {
+      const e = entries[i];
+      if (!e) continue;
+      const mediaTime = Number(e.media_time);
+      const segDur = Number(e.segment_duration);
+      if (mediaTime < 0 || mediaTime === 0xFFFFFFFF) {
+        if (Number.isFinite(segDur) && segDur > 0) {
+          res.emptyDelayUs += Math.round((segDur / mScale) * 1_000_000);
+        }
+      } else {
+        if (Number.isFinite(mediaTime) && mediaTime > 0) {
+          res.mediaStartUs = Math.round((mediaTime / tScale) * 1_000_000);
+        }
+        break;
+      }
+    }
+    return res;
+  }
+
+  // Compute accurate median sample duration in microseconds from parsed stts metadata (exact for 23.976/24/25/29.97/30/60fps & VFR)
+  function computeMedianSampleDurationUs(samples, timescale, fallbackUs) {
+    if (!Array.isArray(samples) || samples.length === 0 || !timescale || timescale <= 0) {
+      return fallbackUs;
+    }
+    const durs = [];
+    const limit = Math.min(samples.length, 60);
+    for (let i = 0; i < limit; i++) {
+      const s = samples[i];
+      if (s && Number.isFinite(s.duration) && s.duration > 0) {
+        durs.push(Math.round((s.duration / timescale) * 1_000_000));
+      }
+    }
+    if (durs.length === 0) return fallbackUs;
+    durs.sort((a, b) => a - b);
+    return durs[Math.floor(durs.length / 2)] || fallbackUs;
+  }
+
   /* --------------------------------------------------------------------------
      TIER 1: ZERO-DECAY TURBO GPU WEBCODECS ENGINE (INCREMENTAL 2MB STREAMING)
      -------------------------------------------------------------------------- */
@@ -3587,6 +3651,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     let audioDescription = null;
     let videoRotation = 0;
     let mp4Error = null;
+    let mvhdTimescale = 1000;
+    let videoEdit = { hasElst: false, mediaStartUs: 0, emptyDelayUs: 0, entriesCount: 0 };
+    let audioEdit = { hasElst: false, mediaStartUs: 0, emptyDelayUs: 0, entriesCount: 0 };
+    let firstKeptVideoPtsUs = 0;
+    let firstKeptAudioPtsUs = Infinity;
+    let medianVideoFrameDurUs = 33333;
+    let hasAnySyncVideoSample = false;
 
     // Compact streaming FIFO queues (drained per 2MB chunk so RAM stays flat < 150MB!)
     let pendingVideoSamples = [];
@@ -3601,9 +3672,35 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       }
       videoTrack = info.videoTracks[0];
       audioTrack = (info.audioTracks && info.audioTracks.length > 0) ? info.audioTracks[0] : null;
+      mvhdTimescale = (mp4boxfile.moov && mp4boxfile.moov.mvhd && mp4boxfile.moov.mvhd.timescale) || info.timescale || 1000;
 
       const vTrak = mp4boxfile.getTrackById(videoTrack.id);
       if (vTrak) {
+        const vTs = videoTrack.timescale || (vTrak.mdia && vTrak.mdia.mdhd && vTrak.mdia.mdhd.timescale) || 90000;
+        videoEdit = parseTrackEditList(vTrak, vTs, mvhdTimescale);
+        medianVideoFrameDurUs = computeMedianSampleDurationUs(vTrak.samples, vTs, 33333);
+
+        // Compute exact first kept video presentation timestamp (post-elst, accounting for B-frame reorder)
+        if (Array.isArray(vTrak.samples) && vTrak.samples.length > 0) {
+          const firstSyncIdx = vTrak.samples.findIndex(s => s && s.is_sync);
+          hasAnySyncVideoSample = firstSyncIdx >= 0;
+          const scanStart = firstSyncIdx >= 0 ? firstSyncIdx : 0;
+          let minKept = Infinity;
+          let keptCount = 0;
+          for (let si = scanStart; si < vTrak.samples.length && keptCount < 60; si++) {
+            const s = vTrak.samples[si];
+            if (!s) continue;
+            const rawCtsUs = Math.round((s.cts / vTs) * 1_000_000);
+            const truePtsUs = rawCtsUs - videoEdit.mediaStartUs + videoEdit.emptyDelayUs;
+            if (truePtsUs >= -16000) {
+              const clamped = Math.max(0, truePtsUs);
+              if (clamped < minKept) minKept = clamped;
+              keptCount++;
+            }
+          }
+          if (Number.isFinite(minKept)) firstKeptVideoPtsUs = minKept;
+        }
+
         if (vTrak.tkhd && Array.isArray(vTrak.tkhd.matrix) && vTrak.tkhd.matrix.length >= 6) {
           const m = vTrak.tkhd.matrix;
           const deg = Math.round(Math.atan2(m[1] / 65536, m[0] / 65536) * (180 / Math.PI));
@@ -3634,6 +3731,23 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
       if (audioTrack) {
         const aTrak = mp4boxfile.getTrackById(audioTrack.id);
+        const aTs = audioTrack.timescale || (aTrak && aTrak.mdia && aTrak.mdia.mdhd && aTrak.mdia.mdhd.timescale) || (audioTrack.audio && audioTrack.audio.sample_rate) || 48000;
+        if (aTrak) {
+          audioEdit = parseTrackEditList(aTrak, aTs, mvhdTimescale);
+          if (Array.isArray(aTrak.samples) && aTrak.samples.length > 0) {
+            for (let si = 0; si < aTrak.samples.length; si++) {
+              const s = aTrak.samples[si];
+              if (!s) continue;
+              const rawCtsUs = Math.round((s.cts / aTs) * 1_000_000);
+              const durUs = Math.max(0, Math.round((s.duration / aTs) * 1_000_000));
+              const truePtsUs = rawCtsUs - audioEdit.mediaStartUs + audioEdit.emptyDelayUs;
+              if (truePtsUs + durUs > 0) {
+                firstKeptAudioPtsUs = Math.max(0, truePtsUs);
+                break;
+              }
+            }
+          }
+        }
         const aEntries = (aTrak && aTrak.mdia && aTrak.mdia.minf && aTrak.mdia.minf.stbl && aTrak.mdia.minf.stbl.stsd)
           ? aTrak.mdia.minf.stbl.stsd.entries
           : [];
@@ -3740,15 +3854,36 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     const exportWidth = Math.max(2, Math.floor(targetW) & ~1);
     const exportHeight = Math.max(2, Math.floor(targetH) & ~1);
 
-    const trackDurSec = (videoTrack.duration && videoTrack.timescale)
+    const rawTrackDurSec = (videoTrack.duration && videoTrack.timescale)
       ? (videoTrack.duration / videoTrack.timescale)
       : (state.videoDuration || 1.0);
-    const totalDuration = (Number.isFinite(trackDurSec) && trackDurSec > 0) ? trackDurSec : (state.videoDuration || 1.0);
-    const totalVideoSamples = Math.max(1, videoTrack.nb_samples || Math.round(totalDuration * 30));
-    const sourceFps = Math.max(15, Math.min(120, Math.round(totalVideoSamples / Math.max(0.1, totalDuration)) || 30));
+    const presentedTrackDurSec = Math.max(
+      0.1,
+      rawTrackDurSec - (videoEdit.mediaStartUs / 1_000_000) + (videoEdit.emptyDelayUs / 1_000_000)
+    );
+    const totalDuration = (Number.isFinite(presentedTrackDurSec) && presentedTrackDurSec > 0)
+      ? presentedTrackDurSec
+      : (state.videoDuration || 1.0);
+    const totalVideoSamples = Math.max(1, videoTrack.nb_samples || Math.round(rawTrackDurSec * 30));
+
+    // Exact source frame duration & FPS from parsed stts (never hardcoded to 30fps!)
+    const defaultFrameDurUs = Math.max(4000, Math.min(200000, medianVideoFrameDurUs || Math.round((rawTrackDurSec * 1_000_000) / totalVideoSamples) || 33333));
+    const exactSourceFps = 1_000_000 / defaultFrameDurUs;
+    const sourceFps = Math.max(12, Math.min(120, Math.round(exactSourceFps * 1000) / 1000));
     const skipTo30Fps = !!(exportPrefs && exportPrefs.targetFps === '30' && sourceFps > 35);
-    const targetFps = skipTo30Fps ? 30 : Math.min(60, sourceFps);
-    const defaultFrameDurUs = Math.round(1_000_000 / targetFps);
+    const targetFps = skipTo30Fps ? 30 : Math.min(60, Math.round(sourceFps));
+
+    // Single Shared Timeline Origin across BOTH Video & Audio tracks
+    const minTrackStartUs = Number.isFinite(firstKeptAudioPtsUs)
+      ? Math.min(firstKeptVideoPtsUs, firstKeptAudioPtsUs)
+      : firstKeptVideoPtsUs;
+    const baseOriginUs = (Number.isFinite(minTrackStartUs) && minTrackStartUs > 50_000)
+      ? minTrackStartUs
+      : 0;
+    const effectiveAudioStartDelayUs = Number.isFinite(firstKeptAudioPtsUs)
+      ? Math.max(0, firstKeptAudioPtsUs - baseOriginUs)
+      : 0;
+    const effectiveVideoStartDelayUs = Math.max(0, firstKeptVideoPtsUs - baseOriginUs);
 
     // Probe VideoDecoder support
     const decoderConfig = {
@@ -3772,9 +3907,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     const encoderConfig = await negotiateVideoEncoderConfig(exportWidth, exportHeight, targetFps, latencyMode);
 
     const hasAudioTrack = !!(audioTrack && (audioTrack.nb_samples === undefined || audioTrack.nb_samples > 0));
-    const isSourceAac = hasAudioTrack && /^mp4a/i.test(audioTrack.codec || '');
+    const rawIsSourceAac = hasAudioTrack && /^mp4a/i.test(audioTrack.codec || '');
+    // If AAC has an intentional empty-edit silence delay >= 250ms, re-encode with exact prepended silence if AudioEncoder is supported
+    const needsDelayedAacPadding = rawIsSourceAac && effectiveAudioStartDelayUs >= 250_000 && typeof window.AudioEncoder === 'function' && typeof window.AudioData === 'function';
+    const isSourceAac = rawIsSourceAac && !needsDelayedAacPadding;
     let decodedNonAacBuffer = null;
     let audioEncoderConfig = null;
+    let audioSilencePrependSec = 0;
 
     if (hasAudioTrack && !isSourceAac) {
       if (typeof window.AudioEncoder !== 'function' || typeof window.AudioData !== 'function') {
@@ -3784,6 +3923,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       decodedNonAacBuffer = await getFullFidelityAudioBuffer(sourceFile);
       if (isExportCancelled || state.abortExport) return false;
       if (decodedNonAacBuffer && decodedNonAacBuffer.numberOfChannels > 0) {
+        if (needsDelayedAacPadding) {
+          const expectedDur = totalDuration;
+          const delaySec = effectiveAudioStartDelayUs / 1_000_000;
+          // Only prepend silence if decodeAudioData did not already include the empty-edit silence
+          if (decodedNonAacBuffer.duration + (delaySec * 0.5) < expectedDur) {
+            audioSilencePrependSec = delaySec;
+          }
+        }
         const candAudio = {
           codec: 'mp4a.40.2',
           sampleRate: decodedNonAacBuffer.sampleRate,
@@ -3803,6 +3950,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     }
 
     // Setup Muxer Target (FileSystemWritableFileStreamTarget for disk streaming OR ArrayBufferTarget)
+    // CRITICAL SYNC FIX: Use firstTimestampBehavior: 'strict' so mp4-muxer NEVER shifts Video & Audio independently!
     const useDiskStreaming = !!(diskWritable && typeof window.Mp4Muxer.FileSystemWritableFileStreamTarget === 'function');
     const muxerTarget = useDiskStreaming
       ? new window.Mp4Muxer.FileSystemWritableFileStreamTarget(diskWritable)
@@ -3812,7 +3960,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       target: muxerTarget,
       video: { codec: 'avc', width: exportWidth, height: exportHeight },
       fastStart: useDiskStreaming ? false : 'in-memory',
-      firstTimestampBehavior: 'offset'
+      firstTimestampBehavior: 'strict'
     };
     if (isSourceAac) {
       muxerOptions.audio = {
@@ -3832,10 +3980,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
     // Pre-initialize native export canvas, caches, and static Color Grade filter string
     invalidateCaptionCaches();
+    // CRITICAL SYNC FIX: NEVER use desynchronized: true on exportCanvas!
+    // desynchronized disables Canvas2D copy-on-write, causing rapid WebCodecs frames to overwrite
+    // the GPU backing texture before VideoEncoder reads it (burning future captions seconds early!).
     const exportCanvas = document.createElement('canvas');
     exportCanvas.width = exportWidth;
     exportCanvas.height = exportHeight;
-    const exportCtx = exportCanvas.getContext('2d', { alpha: false, desynchronized: true });
+    const exportCtx = exportCanvas.getContext('2d', { alpha: false });
     const modalCanvas = document.getElementById('exportLivePreviewCanvas');
     const modalCtx = modalCanvas ? modalCanvas.getContext('2d') : null;
 
@@ -3867,14 +4018,53 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       avgFps: 0
     };
 
+    let audioTrackFirstPtsUs = null;
+    let audioTrackLastPtsUs = null;
+    let audioTrackLastDurUs = 0;
+    let videoTrackFirstPtsUs = null;
+    let videoTrackLastPtsUs = null;
+    let videoTrackLastDurUs = 0;
+    let skippedPreRollVideoFrames = 0;
+    let skippedPreRollAudioPackets = 0;
+    let muxedAudioPackets = 0;
+    const activeGlobalSyncOffset = Number.isFinite(state.globalSyncOffset) ? state.globalSyncOffset : 0;
+
+    console.info('[ExportSync] Pipeline Init:', {
+      video: {
+        codec: videoTrack.codec,
+        fps: sourceFps,
+        defaultFrameDurUs,
+        timescale: videoTrack.timescale,
+        elst: videoEdit,
+        firstKeptVideoPtsUs
+      },
+      audio: audioTrack ? {
+        codec: audioTrack.codec,
+        sampleRate: (audioTrack.audio && audioTrack.audio.sample_rate) || 48000,
+        timescale: audioTrack.timescale,
+        mode: isSourceAac ? 'raw-aac-passthrough' : 'audio-encoder-aac',
+        elst: audioEdit,
+        firstKeptAudioPtsUs: Number.isFinite(firstKeptAudioPtsUs) ? firstKeptAudioPtsUs : null
+      } : null,
+      sharedBaseOriginUs: baseOriginUs,
+      firstTimestampBehavior: muxerOptions.firstTimestampBehavior,
+      globalSyncOffsetSec: activeGlobalSyncOffset
+    });
+
     try {
-      // Non-AAC audio path (event-driven ondequeue AudioEncoder)
+      // Non-AAC audio path (or AAC with >=250ms empty-edit silence delay) via event-driven AudioEncoder
       if (decodedNonAacBuffer && audioEncoderConfig) {
         let audioDequeueRes = null;
         audioEncoder = new AudioEncoder({
           output: (chunk, meta) => {
             if (!isExportCancelled && mp4Muxer) {
-              try { mp4Muxer.addAudioChunk(chunk, meta); } catch (e) { fatalError = fatalError || e; }
+              try {
+                if (audioTrackFirstPtsUs === null) audioTrackFirstPtsUs = chunk.timestamp;
+                audioTrackLastPtsUs = chunk.timestamp;
+                audioTrackLastDurUs = chunk.duration || 0;
+                muxedAudioPackets++;
+                mp4Muxer.addAudioChunk(chunk, meta);
+              } catch (e) { fatalError = fatalError || e; }
             }
           },
           error: (e) => { fatalError = fatalError || e; }
@@ -3885,13 +4075,40 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         activeAudioEncoder = audioEncoder;
         audioEncoder.configure(audioEncoderConfig);
 
-        const totalAudioFrames = decodedNonAacBuffer.length;
         const sr = decodedNonAacBuffer.sampleRate;
         const ch = audioEncoderConfig.numberOfChannels;
         const chData = [];
         for (let c = 0; c < ch; c++) chData.push(decodedNonAacBuffer.getChannelData(Math.min(c, decodedNonAacBuffer.numberOfChannels - 1)));
 
         const audioChunkSize = 2048;
+        const prependFrames = audioSilencePrependSec > 0 ? Math.round(audioSilencePrependSec * sr) : 0;
+        let emittedSamples = 0;
+
+        // Prepend exact zero-PCM silence if audio had an empty edit delay >= 250ms
+        for (let sOff = 0; sOff < prependFrames; sOff += audioChunkSize) {
+          if (isExportCancelled || state.abortExport || fatalError) break;
+          if (audioEncoder.encodeQueueSize > 12) {
+            await new Promise(resolve => {
+              const t = setTimeout(resolve, 25);
+              audioDequeueRes = () => { clearTimeout(t); resolve(); };
+            });
+          }
+          if (isExportCancelled || state.abortExport || fatalError) break;
+          const n = Math.min(audioChunkSize, prependFrames - sOff);
+          const silentPlanar = new Float32Array(n * ch);
+          const ad = new AudioData({
+            format: 'f32-planar',
+            sampleRate: sr,
+            numberOfFrames: n,
+            numberOfChannels: ch,
+            timestamp: Math.round((emittedSamples / sr) * 1_000_000),
+            data: silentPlanar
+          });
+          try { audioEncoder.encode(ad); } finally { ad.close(); }
+          emittedSamples += n;
+        }
+
+        const totalAudioFrames = decodedNonAacBuffer.length;
         for (let off = 0; off < totalAudioFrames; off += audioChunkSize) {
           if (isExportCancelled || state.abortExport || fatalError) break;
           if (audioEncoder.encodeQueueSize > 12) {
@@ -3909,15 +4126,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             sampleRate: sr,
             numberOfFrames: n,
             numberOfChannels: ch,
-            timestamp: Math.round((off / sr) * 1_000_000),
+            timestamp: Math.round((emittedSamples / sr) * 1_000_000),
             data: planar
           });
           try { audioEncoder.encode(ad); } finally { ad.close(); }
+          emittedSamples += n;
         }
         if (isExportCancelled || state.abortExport) return false;
         if (fatalError) throw createFallbackError('AudioEncoder error: ' + (fatalError.message || String(fatalError)));
         await safeFlushCodec(audioEncoder, 'AudioEncoder', 5000);
-        try { if (audioEncoder.state !== 'closed') audioEncoder.close(); } catch (e) {}
+        try { if (audioEncoder) { audioEncoder.ondequeue = null; if (audioEncoder.state !== 'closed') audioEncoder.close(); } } catch (e) {}
         activeAudioEncoder = null;
         audioEncoder = null;
         decodedNonAacBuffer = null;
@@ -3976,8 +4194,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
       let processedFrames = 0;
       let encodedFrames = 0;
-      let lastPtsUs = -1000;
-      let lastEncodedSourceTsUs = -Infinity;
+      let lastMuxedVideoPtsUs = -1000;
+      let lastEncodedSourcePtsUs = -Infinity;
 
       videoDecoder = new VideoDecoder({
         output: (decodedFrame) => {
@@ -3989,26 +4207,62 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
               return;
             }
 
-            const rawTsUs = Number.isFinite(decodedFrame.timestamp)
+            const rawFrameCtsUs = Number.isFinite(decodedFrame.timestamp)
               ? decodedFrame.timestamp
               : (processedFrames * defaultFrameDurUs);
-            const frameDurUs = (Number.isFinite(decodedFrame.duration) && decodedFrame.duration > 0)
+            const actualFrameDurUs = (Number.isFinite(decodedFrame.duration) && decodedFrame.duration > 0)
               ? Math.round(decodedFrame.duration)
               : defaultFrameDurUs;
 
             processedFrames++;
 
-            // Optional 30fps skip mode for 60fps videos (2x faster while preserving exact timestamps)
-            if (skipTo30Fps && encodedFrames > 0 && (rawTsUs - lastEncodedSourceTsUs) < 31746) {
+            // 1. Apply MP4 Edit List (edts / elst) to match HTML5 <video>.currentTime 1:1
+            const trueVideoPtsUs = rawFrameCtsUs - videoEdit.mediaStartUs + videoEdit.emptyDelayUs;
+
+            // CRITICAL: Pre-roll frames before edit-list cut point were decoded to keep H.264 refs intact,
+            // now close and skip encoding/muxing so video & captions start cleanly at t=0!
+            if (trueVideoPtsUs < -16000) {
+              decodedFrame.close();
+              frameClosed = true;
+              skippedPreRollVideoFrames++;
+              return;
+            }
+
+            // 2. Normalize against the SINGLE shared A/V timeline origin (never independent track shift)
+            const finalVideoPtsUs = Math.max(0, trueVideoPtsUs - baseOriginUs);
+
+            // Optional 30fps cap on 60fps videos: skip alternate frames while preserving exact finalVideoPtsUs (1.0x speed!)
+            if (skipTo30Fps && encodedFrames > 0 && (finalVideoPtsUs - lastEncodedSourcePtsUs) < 33000) {
               decodedFrame.close();
               frameClosed = true;
               return;
             }
-            lastEncodedSourceTsUs = rawTsUs;
+            lastEncodedSourcePtsUs = finalVideoPtsUs;
 
-            const timeSec = Math.max(0, rawTsUs / 1_000_000);
+            // Handle intentional leading empty-edit delay on video (>=50ms empty edit or >=250ms start delay)
+            if (encodedFrames === 0 && (videoEdit.emptyDelayUs >= 50_000 || finalVideoPtsUs >= 250_000)) {
+              exportCtx.fillStyle = '#000000';
+              exportCtx.fillRect(0, 0, exportWidth, exportHeight);
+              renderCaptionsAtTime(exportCtx, exportWidth, exportHeight, getEffectiveCaptionTimeSec(0), liveStyleState, false);
+              if (hasWatermark) renderWatermarkOverlay(exportCtx, exportWidth, exportHeight, liveWatermark);
+              const holdFrame = new VideoFrame(exportCanvas, {
+                timestamp: 0,
+                duration: Math.max(actualFrameDurUs, finalVideoPtsUs)
+              });
+              try {
+                videoEncoder.encode(holdFrame, { keyFrame: true });
+              } finally {
+                holdFrame.close();
+              }
+              videoTrackFirstPtsUs = 0;
+              lastMuxedVideoPtsUs = 0;
+              encodedFrames++;
+            }
 
-            // 1. Draw GPU video frame onto exportCanvas (applying Cinema Color Grade filter ONLY to video pixels)
+            const timeSec = finalVideoPtsUs / 1_000_000;
+            const captionTimeSec = getEffectiveCaptionTimeSec(timeSec);
+
+            // 3. Draw GPU video frame onto exportCanvas (applying Cinema Color Grade filter ONLY to video pixels)
             if (hasFilter) exportCtx.filter = filterStr;
             if (videoRotation === 0) {
               exportCtx.drawImage(decodedFrame, 0, 0, exportWidth, exportHeight);
@@ -4025,31 +4279,40 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             }
             if (hasFilter) exportCtx.filter = 'none';
 
-            // 2. Immediately release GPU frame memory
+            // 4. Immediately release GPU frame memory
             decodedFrame.close();
             frameClosed = true;
 
-            // 3. Apply cached Cinema Vignette / Warmth overlay
+            // 5. Apply cached Cinema Vignette / Warmth overlay
             if (hasColorOverlay) {
               applyColorGradingOverlay(exportCtx, exportWidth, exportHeight, liveColorGrade);
             }
 
-            // 4. Composite 2-Layer Smart Cached Captions & Ornate Frames (< 0.3ms on static frames!)
-            renderCaptionsAtTime(exportCtx, exportWidth, exportHeight, timeSec, liveStyleState, false);
+            // 6. Composite 2-Layer Smart Cached Captions using exact preview-matched captionTimeSec
+            renderCaptionsAtTime(exportCtx, exportWidth, exportHeight, captionTimeSec, liveStyleState, false);
 
-            // 5. Composite Pre-Cached Channel Watermark ImageBitmap
+            // 7. Composite Pre-Cached Channel Watermark ImageBitmap
             if (hasWatermark) {
               renderWatermarkOverlay(exportCtx, exportWidth, exportHeight, liveWatermark);
             }
 
-            // 6. Enforce strictly monotonic microsecond PTS
-            const ptsUs = Math.max(0, Math.max(lastPtsUs + 1000, Math.round(rawTsUs)));
-            lastPtsUs = ptsUs;
+            // 8. Stamp true source frame PTS (anchored at 0 on first kept frame for strict muxer, exact finalVideoPtsUs on 1..N)
+            let muxVideoPtsUs;
+            if (encodedFrames === 0) {
+              muxVideoPtsUs = 0;
+              videoTrackFirstPtsUs = finalVideoPtsUs;
+            } else {
+              muxVideoPtsUs = Math.max(lastMuxedVideoPtsUs + 1000, finalVideoPtsUs);
+            }
+            const outDurUs = skipTo30Fps ? Math.max(actualFrameDurUs, 33333) : actualFrameDurUs;
+            lastMuxedVideoPtsUs = muxVideoPtsUs;
+            videoTrackLastPtsUs = muxVideoPtsUs;
+            videoTrackLastDurUs = outDurUs;
 
-            // 7. Encode VideoFrame & close immediately
+            // 9. Encode VideoFrame & close immediately
             const outFrame = new VideoFrame(exportCanvas, {
-              timestamp: ptsUs,
-              duration: skipTo30Fps ? 33333 : frameDurUs
+              timestamp: muxVideoPtsUs,
+              duration: outDurUs
             });
             try {
               videoEncoder.encode(outFrame, { keyFrame: (encodedFrames % 60 === 0) });
@@ -4058,7 +4321,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             }
             encodedFrames++;
 
-            // 8. Live Windowed FPS, Speed Multiplier, Elapsed & ETA Telemetry
+            // 10. Live Windowed FPS, Speed Multiplier, Elapsed & ETA Telemetry
             const nowMs = performance.now();
             fpsWindow.push({ f: processedFrames, t: nowMs });
             if (fpsWindow.length > 24) fpsWindow.shift();
@@ -4115,7 +4378,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       activeVideoDecoder = videoDecoder;
       videoDecoder.configure(decoderConfig);
 
-      // Prepare streaming AAC passthrough metadata & monotonic tracking
+      // Prepare streaming AAC passthrough metadata & edts/elst-aligned monotonic tracking
       const aSampleRate = (audioTrack && audioTrack.audio && audioTrack.audio.sample_rate) || 48000;
       const aChannels = (audioTrack && audioTrack.audio && audioTrack.audio.channel_count) || 2;
       const aTimescale = (audioTrack && audioTrack.timescale) || aSampleRate;
@@ -4132,10 +4395,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         : undefined;
 
       let audioStarted = false;
-      let firstAudioCts = 0;
       let lastAudioTsUs = -1;
       let videoStarted = false;
-      let minInitialVideoCts = 0;
       let queuedVideoCount = 0;
 
       const drainAudioQueue = () => {
@@ -4148,17 +4409,34 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         for (let i = 0; i < batch.length; i++) {
           if (isExportCancelled || state.abortExport) break;
           const s = batch[i];
+          const tsScale = s.timescale || aTimescale || aSampleRate;
+          const rawAudioCtsUs = Math.round((s.cts / tsScale) * 1_000_000);
+          const durUs = Math.max(0, Math.round((s.duration / tsScale) * 1_000_000) || defaultAudioDurUs);
+          const trueAudioPtsUs = rawAudioCtsUs - audioEdit.mediaStartUs + audioEdit.emptyDelayUs;
+
+          // Skip pre-roll AAC packets before edit-list cut point (including standard 21ms AAC priming)
+          if (trueAudioPtsUs + durUs <= 0) {
+            skippedPreRollAudioPackets++;
+            batch[i] = null;
+            continue;
+          }
+
+          const finalAudioPtsUs = Math.max(0, trueAudioPtsUs - baseOriginUs);
+          let muxAudioPtsUs;
           if (!audioStarted) {
             audioStarted = true;
-            firstAudioCts = s.cts;
+            // Anchor first packet at 0 for mp4-muxer strict mode; packets 1..N stay locked to exact finalAudioPtsUs
+            muxAudioPtsUs = 0;
+            audioTrackFirstPtsUs = finalAudioPtsUs;
+          } else {
+            muxAudioPtsUs = Math.max(lastAudioTsUs + 1, finalAudioPtsUs);
           }
-          const tsScale = s.timescale || aTimescale || aSampleRate;
-          let tsUs = Math.round(((s.cts - firstAudioCts) * 1_000_000) / tsScale);
-          if (!Number.isFinite(tsUs) || tsUs < 0) tsUs = 0;
-          if (lastAudioTsUs >= 0 && tsUs < lastAudioTsUs) tsUs = lastAudioTsUs;
-          const durUs = Math.max(0, Math.round((s.duration * 1_000_000) / tsScale) || defaultAudioDurUs);
-          mp4Muxer.addAudioChunkRaw(s.data, 'key', tsUs, durUs, lastAudioTsUs < 0 ? audioMeta : undefined);
-          lastAudioTsUs = tsUs;
+
+          mp4Muxer.addAudioChunkRaw(s.data, 'key', muxAudioPtsUs, durUs, muxedAudioPackets === 0 ? audioMeta : undefined);
+          lastAudioTsUs = muxAudioPtsUs;
+          audioTrackLastPtsUs = muxAudioPtsUs;
+          audioTrackLastDurUs = durUs;
+          muxedAudioPackets++;
           batch[i] = null;
         }
       };
@@ -4178,20 +4456,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         const batch = pendingVideoSamples;
         pendingVideoSamples = [];
 
-        let startIdx = 0;
-        if (!videoStarted) {
-          const firstSync = batch.findIndex(s => s && s.is_sync);
-          startIdx = firstSync >= 0 ? firstSync : 0;
-          let minCts = Infinity;
-          const probeEnd = Math.min(batch.length, startIdx + 30);
-          for (let p = startIdx; p < probeEnd; p++) {
-            if (batch[p] && batch[p].cts < minCts) minCts = batch[p].cts;
-          }
-          minInitialVideoCts = Number.isFinite(minCts) ? minCts : 0;
-        }
-
-        for (let i = startIdx; i < batch.length; i++) {
+        for (let i = 0; i < batch.length; i++) {
           if (isExportCancelled || state.abortExport || fatalError) break;
+
+          const s = batch[i];
+          if (!s) continue;
+          if (!videoStarted && hasAnySyncVideoSample && !s.is_sync) {
+            batch[i] = null;
+            continue;
+          }
 
           // Event-driven GPU pipeline backpressure (zero setTimeout clamping!)
           if (videoDecoder.decodeQueueSize > 12 || videoEncoder.encodeQueueSize > 12) {
@@ -4199,16 +4472,17 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
           }
           if (isExportCancelled || state.abortExport || fatalError) break;
 
-          const s = batch[i];
           const tsScale = s.timescale || videoTrack.timescale || 90000;
-          const chunkTsUs = Math.round(((s.cts - minInitialVideoCts) * 1_000_000) / tsScale);
-          const chunkDurUs = Math.max(1, Math.round((s.duration * 1_000_000) / tsScale) || defaultFrameDurUs);
+          // Feed exact raw presentation CTS (never DTS, never arbitrarily shifted!) so B-frames reorder cleanly
+          // and VideoDecoder.output applies exact edts/elst math.
+          const chunkRawCtsUs = Math.round((s.cts / tsScale) * 1_000_000);
+          const chunkDurUs = Math.max(1, Math.round((s.duration / tsScale) * 1_000_000) || defaultFrameDurUs);
           const chunkType = (!videoStarted || s.is_sync) ? 'key' : 'delta';
           videoStarted = true;
 
           videoDecoder.decode(new EncodedVideoChunk({
             type: chunkType,
-            timestamp: chunkTsUs,
+            timestamp: chunkRawCtsUs,
             duration: chunkDurUs,
             data: s.data
           }));
@@ -4287,11 +4561,36 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
       const totalElapsedSec = Math.max(0.05, (performance.now() - exportStartMs) / 1000);
       const finalAvgFps = Math.round((processedFrames / totalElapsedSec) * 10) / 10;
+      const videoEndUs = (videoTrackLastPtsUs !== null) ? (videoTrackLastPtsUs + videoTrackLastDurUs) : 0;
+      const audioEndUs = (audioTrackLastPtsUs !== null) ? (audioTrackLastPtsUs + audioTrackLastDurUs) : null;
+      const endDeltaMs = (audioEndUs !== null) ? Math.round(((videoEndUs - audioEndUs) / 1000) * 10) / 10 : null;
+      const syncSummary = {
+        sourceFps,
+        videoTimescale: videoTrack.timescale,
+        videoElst: videoEdit,
+        audioSampleRate: audioTrack ? ((audioTrack.audio && audioTrack.audio.sample_rate) || 48000) : null,
+        audioTimescale: audioTrack ? audioTrack.timescale : null,
+        audioElst: audioTrack ? audioEdit : null,
+        sharedBaseOriginUs: baseOriginUs,
+        skippedPreRollVideoFrames,
+        skippedPreRollAudioPackets,
+        firstVideoPtsUs: videoTrackFirstPtsUs,
+        lastVideoPtsUs: videoTrackLastPtsUs,
+        videoDurationMs: Math.round((videoEndUs / 1000) * 10) / 10,
+        firstAudioPtsUs: audioTrackFirstPtsUs,
+        lastAudioPtsUs: audioTrackLastPtsUs,
+        audioDurationMs: audioEndUs !== null ? Math.round((audioEndUs / 1000) * 10) / 10 : null,
+        endDurationDeltaMs: endDeltaMs,
+        globalSyncOffsetSec: activeGlobalSyncOffset
+      };
+      console.info('[ExportSync] Finalized:', syncSummary);
+
       benchmarkCheckpoints[100] = finalAvgFps;
       window.__vkExportMetrics.totalFrames = processedFrames;
       window.__vkExportMetrics.encodedFrames = encodedFrames;
       window.__vkExportMetrics.avgFps = finalAvgFps;
       window.__vkExportMetrics.elapsedSec = Math.round(totalElapsedSec * 100) / 100;
+      window.__vkExportMetrics.sync = syncSummary;
 
       if (useDiskStreaming) {
         await diskWritable.close();
@@ -4455,7 +4754,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         exportCtx.drawImage(exportVideo, 0, 0, evenWidth, evenHeight);
         if (hasFilter) exportCtx.filter = 'none';
         applyColorGradingOverlay(exportCtx, evenWidth, evenHeight, liveColorGrade);
-        renderCaptionsAtTime(exportCtx, evenWidth, evenHeight, curTime, liveStyleState, false);
+        renderCaptionsAtTime(exportCtx, evenWidth, evenHeight, getEffectiveCaptionTimeSec(curTime), liveStyleState, false);
         renderWatermarkOverlay(exportCtx, evenWidth, evenHeight, liveWatermark);
         frameCount++;
 
