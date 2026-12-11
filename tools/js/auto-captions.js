@@ -131,7 +131,18 @@
       btnCancelExport: "Cancel Export",
       burnProgress: "Encoding MP4 Video: ",
       exportCancelled: "Export cancelled cleanly",
-      exportModalTitle: "Exporting 1080p Video...",
+      exportModalTitle: "Exporting Captioned Video...",
+      exportLiveIndicator: "LIVE ENCODING",
+      engineGpuTurbo: "⚡ GPU Turbo MP4",
+      engineCompatMode: "Compatibility Mode",
+      exportStageDemux: "Reading video container...",
+      exportStageAudio: "Preparing audio track...",
+      exportStageEncoding: "Encoding",
+      exportStageFinalizing: "Finalizing MP4...",
+      exportComplete: "Video exported successfully!",
+      exportErrorPrefix: "Video export failed: ",
+      exportErrUnsupportedBrowser: "This browser does not support WebCodecs or video recording.",
+      exportErrEmptyOutput: "Generated video file was empty or invalid.",
       toastDownloaded: "File downloaded successfully!",
       toastDemoLoaded: "Synthetic demo video created and loaded!",
       toastFontLoaded: "Custom font loaded into browser memory!",
@@ -260,6 +271,18 @@
       btnCancelExport: "إلغاء التصدير",
       burnProgress: "جارٍ تشفير فيديو MP4: ",
       exportCancelled: "تم إلغاء التصدير بنجاح",
+      exportModalTitle: "جارٍ تصدير الفيديو مع الترجمة...",
+      exportLiveIndicator: "تشفير مباشر",
+      engineGpuTurbo: "⚡ تشفير GPU سريع MP4",
+      engineCompatMode: "وضع التوافق",
+      exportStageDemux: "جارٍ قراءة ملف الفيديو...",
+      exportStageAudio: "جارٍ تجهيز المسار الصوتي...",
+      exportStageEncoding: "جارٍ التشفير",
+      exportStageFinalizing: "جارٍ إنهاء ملف MP4...",
+      exportComplete: "تم تصدير الفيديو بنجاح!",
+      exportErrorPrefix: "فشل تصدير الفيديو: ",
+      exportErrUnsupportedBrowser: "هذا المتصفح لا يدعم تشفير WebCodecs أو تسجيل الفيديو.",
+      exportErrEmptyOutput: "ملف الفيديو الناتج فارغ أو غير صالح.",
       toastDownloaded: "تم تنزيل الملف بنجاح!",
       toastDemoLoaded: "تم إنشاء وتحميل فيديو توضيحي بنجاح!",
       toastFontLoaded: "تم تثبيت الخط المخصص في المتصفح!",
@@ -388,7 +411,18 @@
       btnCancelExport: "Annuler l'export",
       burnProgress: "Encodage vidéo MP4 : ",
       exportCancelled: "Exportation annulée",
-      exportModalTitle: "Exportation de la vidéo 1080p...",
+      exportModalTitle: "Exportation de la vidéo sous-titrée...",
+      exportLiveIndicator: "ENCODAGE EN DIRECT",
+      engineGpuTurbo: "⚡ GPU Turbo MP4",
+      engineCompatMode: "Mode Compatibilité",
+      exportStageDemux: "Lecture du conteneur vidéo...",
+      exportStageAudio: "Préparation de la piste audio...",
+      exportStageEncoding: "Encodage",
+      exportStageFinalizing: "Finalisation du MP4...",
+      exportComplete: "Vidéo exportée avec succès !",
+      exportErrorPrefix: "Échec de l'export vidéo : ",
+      exportErrUnsupportedBrowser: "Ce navigateur ne prend pas en charge WebCodecs ni l'enregistrement vidéo.",
+      exportErrEmptyOutput: "Le fichier vidéo généré est vide ou invalide.",
       toastDownloaded: "Fichier téléchargé avec succès !",
       toastDemoLoaded: "Vidéo démo générée et chargée !",
       toastFontLoaded: "Police personnalisée chargée !",
@@ -517,7 +551,18 @@
       btnCancelExport: "Annulla Esportazione",
       burnProgress: "Codifica Video MP4: ",
       exportCancelled: "Esportazione annullata",
-      exportModalTitle: "Esportazione video 1080p in corso...",
+      exportModalTitle: "Esportazione video con sottotitoli...",
+      exportLiveIndicator: "CODIFICA LIVE",
+      engineGpuTurbo: "⚡ GPU Turbo MP4",
+      engineCompatMode: "Modalità Compatibilità",
+      exportStageDemux: "Lettura del contenitore video...",
+      exportStageAudio: "Preparazione traccia audio...",
+      exportStageEncoding: "Codifica",
+      exportStageFinalizing: "Finalizzazione MP4...",
+      exportComplete: "Video esportato con successo!",
+      exportErrorPrefix: "Esportazione video non riuscita: ",
+      exportErrUnsupportedBrowser: "Questo browser non supporta WebCodecs o la registrazione video.",
+      exportErrEmptyOutput: "Il file video generato è vuoto o non valido.",
       toastDownloaded: "File scaricato con successo!",
       toastDemoLoaded: "Video demo generato e caricato!",
       toastFontLoaded: "Carattere personalizzato caricato!",
@@ -587,14 +632,18 @@
     playbackAnimId: null
   };
 
-  // Dedicated responsive cancel & WebCodecs pipeline tracking
+  // Dedicated responsive cancel & WebCodecs / MediaRecorder pipeline tracking
   let exportAbortController = null;
   let isExportCancelled = false;
+  let activeVideoDecoder = null;
   let activeVideoEncoder = null;
   let activeAudioEncoder = null;
+  let activeMediaRecorder = null;
+  let activeExportAudioCtx = null;
   let activeExportVideo = null;
   let activeExportTimer = null;
   let activeWatchdogTimer = null;
+  let toastTimeoutId = null;
 
   /* ==========================================================================
      2.1 TIMELINE HISTORY & UNDO / REDO ENGINE
@@ -1318,8 +1367,10 @@
     return matches || text.split('');
   }
 
-  // Master Unified Caption & Kinetic FX Renderer (Used by both Live Preview and Video Frame Burn-In)
-  function renderCaptionsOnContext(ctx, canvasWidth, canvasHeight, currentTimeSeconds, clearBeforeDraw = true) {
+  // Master Unified Caption & Kinetic FX Renderer (Used identically by Live Preview & Export Burn-In)
+  // Strictly reads ONLY `timeSec` and `styleState` (never `previewVideo.currentTime`), preserves Arabic RTL & Harakat,
+  // supports uploaded FontFace custom fonts, and disables static cue bitmap caching so all kinetic FX animate smoothly every frame.
+  function renderCaptionsAtTime(ctx, canvasWidth, canvasHeight, timeSec, styleState, clearBeforeDraw = false) {
     if (!ctx || !canvasWidth || !canvasHeight) return;
 
     if (clearBeforeDraw) {
@@ -1328,11 +1379,13 @@
 
     if (!state.cues || state.cues.length === 0) return;
 
-    // 1. Finding the active cue strictly via passed currentTimeSeconds argument
+    const currentTimeSeconds = Number.isFinite(timeSec) ? timeSec : 0;
+
+    // 1. Find active cue strictly via passed timeSec argument
     const cue = state.cues.find(c => currentTimeSeconds >= c.start && currentTimeSeconds <= c.end);
     if (!cue) return;
 
-    const styling = state.styling || {};
+    const styling = styleState || state.styling || {};
     const isArabic = isArabicText(cue.text) || state.language === 'ar' || (document.getElementById('spokenLangSelect') && document.getElementById('spokenLangSelect').value === 'ar') || (document.documentElement.getAttribute('lang') === 'ar');
     const isRtl = isArabic || document.documentElement.getAttribute('dir') === 'rtl';
 
@@ -1788,7 +1841,11 @@
     ctx.drawImage(subCanvas, 0, 0, boxW, boxH, boxLeft, boxTop, boxW, boxH);
   }
 
-  // Master alias for backward compatibility across existing hooks
+  // Backward-compatible preview wrapper delegating to the unified deterministic renderer
+  function renderCaptionsOnContext(ctx, canvasWidth, canvasHeight, currentTimeSeconds, clearBeforeDraw = true) {
+    renderCaptionsAtTime(ctx, canvasWidth, canvasHeight, currentTimeSeconds, state.styling, clearBeforeDraw);
+  }
+
   const renderCaptionsOnCanvas = renderCaptionsOnContext;
 
   // Animation Loop for Dual-Layer Preview using requestVideoFrameCallback (fallback rAF)
@@ -2618,10 +2675,87 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
   }
 
   /* ==========================================================================
-     10. HARDWARE-ACCELERATED 1080P MP4 EXPORT & MUXER (ZERO QUALITY LOSS)
+     10. 100% CLIENT-SIDE GPU WEBCODECS MP4 EXPORT & GUARANTEED FALLBACK
      ========================================================================== */
 
-  // Decode source video audio directly into a full-fidelity AudioBuffer using native AudioContext
+  const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+  function createFallbackError(reason) {
+    const err = new Error(reason);
+    err.isFallback = true;
+    return err;
+  }
+
+  function getSanitizedVideoBaseName(file) {
+    const raw = (file && file.name) ? file.name.replace(/\.[^/.]+$/, '') : 'video';
+    const cleaned = raw.replace(/[<>:"/\\|?*\x00-\x1F]+/g, '_').trim();
+    return cleaned || 'video';
+  }
+
+  function triggerBlobDownload(blob, filename, toastMessage) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => {
+      try { URL.revokeObjectURL(url); } catch (e) {}
+    }, 5000);
+    showToast(toastMessage || getTranslation('exportComplete'), false);
+  }
+
+  // Ensure Cairo and uploaded custom FontFace fonts are loaded before rendering export frame 0
+  async function waitForFontsReady(timeoutMs = 1500) {
+    if (!document.fonts || !document.fonts.ready) return;
+    let timerId = null;
+    try {
+      await Promise.race([
+        document.fonts.ready,
+        new Promise(resolve => { timerId = setTimeout(resolve, timeoutMs); })
+      ]);
+    } catch (e) {
+      // Ignore font readiness warning and proceed with available fonts
+    } finally {
+      if (timerId !== null) clearTimeout(timerId);
+    }
+  }
+
+  // Draw source export canvas centered inside modal preview canvas preserving aspect ratio
+  function drawContainedPreview(modalCtx, modalCanvas, srcCanvas) {
+    if (!modalCtx || !modalCanvas || !srcCanvas || !srcCanvas.width || !srcCanvas.height) return;
+    const cw = modalCanvas.width;
+    const ch = modalCanvas.height;
+    modalCtx.fillStyle = '#000000';
+    modalCtx.fillRect(0, 0, cw, ch);
+    const scale = Math.min(cw / srcCanvas.width, ch / srcCanvas.height);
+    const drawW = Math.round(srcCanvas.width * scale);
+    const drawH = Math.round(srcCanvas.height * scale);
+    const dx = Math.round((cw - drawW) / 2);
+    const dy = Math.round((ch - drawH) / 2);
+    modalCtx.drawImage(srcCanvas, 0, 0, srcCanvas.width, srcCanvas.height, dx, dy, drawW, drawH);
+  }
+
+  // Safe WebCodecs flush with fail-safe timeout so finalization never hangs at 100%
+  async function safeFlushCodec(codec, label, timeoutMs = 5000) {
+    if (!codec || codec.state !== 'configured') return;
+    let timerId = null;
+    try {
+      await Promise.race([
+        codec.flush(),
+        new Promise((_, reject) => {
+          timerId = setTimeout(() => reject(new Error(label + ' flush timeout after ' + timeoutMs + 'ms')), timeoutMs);
+        })
+      ]);
+    } catch (err) {
+      console.warn(label + ' flush warning:', err);
+    } finally {
+      if (timerId !== null) clearTimeout(timerId);
+    }
+  }
+
+  // Decode source video audio into a full-fidelity AudioBuffer for non-AAC audio transcoding
   async function getFullFidelityAudioBuffer(fileOrUrl) {
     if (!fileOrUrl) return null;
     try {
@@ -2641,46 +2775,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer.slice(0));
         return audioBuffer;
       } finally {
-        try { await audioCtx.close(); } catch(e) {}
+        try { await audioCtx.close(); } catch (e) {}
       }
     } catch (e) {
-      console.warn("Audio extraction or decoding failed:", e);
+      console.warn('Audio extraction or decoding failed:', e);
       return null;
     }
   }
 
-  // Helper to seek video deterministically with fail-safe timeout
-  function seekVideo(vid, targetTime, timeoutMs = 250) {
-    return new Promise(resolve => {
-      if (Math.abs(vid.currentTime - targetTime) < 0.005 && vid.readyState >= 2) {
-        resolve();
-        return;
-      }
-      let resolved = false;
-      let timer = null;
-      const cleanup = () => {
-        if (timer) clearTimeout(timer);
-        vid.removeEventListener('seeked', onSeeked);
-      };
-      const finish = () => {
-        if (!resolved) {
-          resolved = true;
-          cleanup();
-          resolve();
-        }
-      };
-      const onSeeked = () => finish();
-      timer = setTimeout(finish, timeoutMs);
-      vid.addEventListener('seeked', onSeeked, { once: true });
-      try {
-        vid.currentTime = targetTime;
-      } catch (e) {
-        finish();
-      }
-    });
-  }
-
-  // Immediate Responsive Cancel Handler
+  // Immediate Responsive Cancel Handler (Aborts pipeline, resets/closes codecs, clears RAM within <200ms)
   function cancelExport() {
     isExportCancelled = true;
     state.abortExport = true;
@@ -2700,20 +2803,48 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       exportAbortController = null;
     }
 
+    if (activeVideoDecoder) {
+      try {
+        if (activeVideoDecoder.state !== 'closed') {
+          activeVideoDecoder.reset();
+          activeVideoDecoder.close();
+        }
+      } catch (e) {}
+      activeVideoDecoder = null;
+    }
+
     if (activeVideoEncoder) {
       try {
-        activeVideoEncoder.reset();
-        activeVideoEncoder.close();
+        if (activeVideoEncoder.state !== 'closed') {
+          activeVideoEncoder.reset();
+          activeVideoEncoder.close();
+        }
       } catch (e) {}
       activeVideoEncoder = null;
     }
 
     if (activeAudioEncoder) {
       try {
-        activeAudioEncoder.reset();
-        activeAudioEncoder.close();
+        if (activeAudioEncoder.state !== 'closed') {
+          activeAudioEncoder.reset();
+          activeAudioEncoder.close();
+        }
       } catch (e) {}
       activeAudioEncoder = null;
+    }
+
+    if (activeMediaRecorder) {
+      try {
+        if (activeMediaRecorder.state !== 'inactive') {
+          activeMediaRecorder.stop();
+        }
+      } catch (e) {}
+      activeMediaRecorder = null;
+    }
+
+    if (activeExportAudioCtx) {
+      try { activeExportAudioCtx.close(); } catch (e) {}
+      activeExportAudioCtx = null;
     }
 
     if (activeExportVideo) {
@@ -2729,7 +2860,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     }
 
     cleanupExportUI();
-    showToast(getTranslation('exportCancelled'));
+    showToast(getTranslation('exportCancelled'), false);
   }
 
   function formatSecondsToTime(seconds) {
@@ -2739,47 +2870,1113 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   }
 
-  function updateExportProgress(pct, currentTime, totalDuration) {
+  function setExportEngineBadge(mode) {
+    const badge = document.getElementById('exportModalBadge');
+    if (!badge) return;
+    if (mode === 'gpu') {
+      badge.textContent = getTranslation('engineGpuTurbo');
+      badge.className = 'status-badge status-cached';
+    } else {
+      badge.textContent = getTranslation('engineCompatMode');
+      badge.className = 'status-badge status-ready';
+    }
+  }
+
+  function updateExportProgress(pct, currentTime, totalDuration, opts = {}) {
+    const clampedPct = Math.max(0, Math.min(100, Math.round(pct || 0)));
     const progressFill = document.getElementById('burnProgressFill');
     const progressText = document.getElementById('burnProgressText');
     const modalProgressFill = document.getElementById('exportModalProgressFill');
+    const modalProgressBar = document.getElementById('exportModalProgressBar');
     const modalProgressText = document.getElementById('exportModalProgressText');
+    const modalSpeedText = document.getElementById('exportModalSpeedText');
     const modalTimeText = document.getElementById('exportModalTimeText');
 
-    const curStr = formatSecondsToTime(currentTime);
-    const totStr = formatSecondsToTime(totalDuration);
+    const safeCurrent = Number.isFinite(currentTime) && currentTime >= 0 ? currentTime : 0;
+    const safeTotal = Number.isFinite(totalDuration) && totalDuration > 0 ? totalDuration : Math.max(1, safeCurrent);
+    const curStr = formatSecondsToTime(safeCurrent);
+    const totStr = formatSecondsToTime(safeTotal);
+    const stageText = opts.stageText || `${getTranslation('exportStageEncoding')}: ${clampedPct}%`;
 
-    if (progressFill) progressFill.style.width = pct + '%';
+    if (progressFill) progressFill.style.width = clampedPct + '%';
     if (progressText) {
-      progressText.textContent = `${getTranslation('burnProgress')} ${pct}% (${currentTime.toFixed(1)}s / ${totalDuration.toFixed(1)}s)`;
+      progressText.textContent = opts.stageText
+        ? `${opts.stageText} (${clampedPct}%)`
+        : `${getTranslation('burnProgress')}${clampedPct}% (${safeCurrent.toFixed(1)}s / ${safeTotal.toFixed(1)}s)`;
     }
-    if (modalProgressFill) modalProgressFill.style.width = pct + '%';
-    if (modalProgressText) {
-      modalProgressText.textContent = `Encoding: ${pct}% (4x Turbo)`;
+    if (modalProgressFill) modalProgressFill.style.width = clampedPct + '%';
+    if (modalProgressBar) modalProgressBar.setAttribute('aria-valuenow', String(clampedPct));
+    if (modalProgressText) modalProgressText.textContent = stageText;
+
+    if (modalSpeedText) {
+      if (typeof opts.fps === 'number' && Number.isFinite(opts.fps) && opts.fps > 0) {
+        const fpsInt = Math.round(opts.fps);
+        const speedStr = (typeof opts.speedX === 'number' && Number.isFinite(opts.speedX) && opts.speedX > 0)
+          ? ` • ${opts.speedX.toFixed(1)}x`
+          : '';
+        modalSpeedText.textContent = `${fpsInt} fps${speedStr}`;
+      } else if (opts.speedLabel) {
+        modalSpeedText.textContent = opts.speedLabel;
+      }
     }
+
     if (modalTimeText) {
       modalTimeText.textContent = `${curStr} / ${totStr}`;
     }
   }
 
+  /* --------------------------------------------------------------------------
+     TIER 1A: STREAMING RAM DEMUXING WITH LOCAL mp4box.all.min.js
+     -------------------------------------------------------------------------- */
+  async function demuxMp4WithMP4Box(file, signal) {
+    if (!window.MP4Box || typeof window.MP4Box.createFile !== 'function') {
+      throw createFallbackError('MP4Box library unavailable');
+    }
+    if (!file || !(file instanceof Blob) || file.size < 16) {
+      throw createFallbackError('Invalid or missing source video file');
+    }
+
+    // Fast magic-byte sniff: detect WebM/MKV EBML header immediately
+    const headBuf = await file.slice(0, 16).arrayBuffer();
+    const head = new Uint8Array(headBuf);
+    if (head[0] === 0x1A && head[1] === 0x45 && head[2] === 0xDF && head[3] === 0xA3) {
+      throw createFallbackError('WebM/MKV container detected — routing to Compatibility Mode');
+    }
+
+    const DataStreamCtor = (window.MP4Box && window.MP4Box.DataStream) || window.DataStream;
+    const mp4boxfile = window.MP4Box.createFile();
+
+    let readyInfo = null;
+    let videoTrackInfo = null;
+    let audioTrackInfo = null;
+    let videoDescription = null;
+    let pendingVideoConfigBox = null;
+    let audioDescription = null;
+    let videoRotation = 0;
+    const videoSamples = [];
+    const audioSamples = [];
+    let mp4Error = null;
+
+    mp4boxfile.onError = (e) => {
+      mp4Error = e;
+    };
+
+    mp4boxfile.onReady = (info) => {
+      readyInfo = info;
+      if (!info || !info.videoTracks || info.videoTracks.length === 0) {
+        mp4Error = new Error('No video track found inside MP4 container');
+        return;
+      }
+      videoTrackInfo = info.videoTracks[0];
+      audioTrackInfo = (info.audioTracks && info.audioTracks.length > 0) ? info.audioTracks[0] : null;
+
+      const vTrak = mp4boxfile.getTrackById(videoTrackInfo.id);
+      if (vTrak) {
+        // Detect display rotation matrix from tkhd (common in portrait mobile MOV/MP4 files)
+        if (vTrak.tkhd && Array.isArray(vTrak.tkhd.matrix) && vTrak.tkhd.matrix.length >= 6) {
+          const m = vTrak.tkhd.matrix;
+          const a = m[0] / 65536;
+          const b = m[1] / 65536;
+          const deg = Math.round(Math.atan2(b, a) * (180 / Math.PI));
+          const normDeg = ((deg % 360) + 360) % 360;
+          if (normDeg === 90 || normDeg === 180 || normDeg === 270) {
+            videoRotation = normDeg;
+          }
+        }
+
+        // Extract binary video decoder description box (avcC / hvcC / vpcC / av1C) via DataStream
+        const vEntries = (vTrak.mdia && vTrak.mdia.minf && vTrak.mdia.minf.stbl && vTrak.mdia.minf.stbl.stsd)
+          ? vTrak.mdia.minf.stbl.stsd.entries
+          : [];
+        for (let ei = 0; ei < vEntries.length; ei++) {
+          const entry = vEntries[ei];
+          const configBox = entry.avcC || entry.hvcC || entry.vpcC || entry.av1C;
+          if (configBox) {
+            if (DataStreamCtor && typeof configBox.write === 'function') {
+              try {
+                const stream = new DataStreamCtor(undefined, 0, DataStreamCtor.BIG_ENDIAN);
+                configBox.write(stream);
+                if (stream.buffer && stream.buffer.byteLength > 8) {
+                  videoDescription = new Uint8Array(stream.buffer, 8).slice();
+                }
+              } catch (writeErr) {
+                console.warn('MP4Box DataStream write fallback:', writeErr);
+              }
+            }
+            if (!videoDescription) {
+              pendingVideoConfigBox = configBox;
+            }
+            break;
+          }
+        }
+      }
+
+      // Extract raw MPEG-4 AudioSpecificConfig (TAG 5 DecoderSpecificInfo) from audio track esds
+      if (audioTrackInfo) {
+        const aTrak = mp4boxfile.getTrackById(audioTrackInfo.id);
+        const aEntries = (aTrak && aTrak.mdia && aTrak.mdia.minf && aTrak.mdia.minf.stbl && aTrak.mdia.minf.stbl.stsd)
+          ? aTrak.mdia.minf.stbl.stsd.entries
+          : [];
+        for (let ai = 0; ai < aEntries.length; ai++) {
+          const entry = aEntries[ai];
+          if (entry.esds && entry.esds.esd && Array.isArray(entry.esds.esd.descs)) {
+            for (const desc of entry.esds.esd.descs) {
+              if (desc && Array.isArray(desc.descs)) {
+                for (const sub of desc.descs) {
+                  if (sub && sub.data && sub.data.byteLength >= 2 && sub.data.byteLength <= 32) {
+                    audioDescription = new Uint8Array(sub.data).slice();
+                    break;
+                  }
+                }
+              }
+              if (audioDescription) break;
+            }
+          }
+          if (audioDescription) break;
+        }
+      }
+
+      mp4boxfile.setExtractionOptions(videoTrackInfo.id, 'video', { nbSamples: 2000 });
+      if (audioTrackInfo) {
+        mp4boxfile.setExtractionOptions(audioTrackInfo.id, 'audio', { nbSamples: 4000 });
+      }
+      mp4boxfile.start();
+    };
+
+    mp4boxfile.onSamples = (trackId, user, samples) => {
+      if (!samples || samples.length === 0) return;
+      if (user === 'video') {
+        const fallbackScale = videoTrackInfo ? videoTrackInfo.timescale : 90000;
+        for (let i = 0; i < samples.length; i++) {
+          const s = samples[i];
+          videoSamples.push({
+            data: s.data instanceof Uint8Array ? s.data : new Uint8Array(s.data),
+            is_sync: !!s.is_sync,
+            cts: s.cts,
+            dts: s.dts,
+            duration: s.duration,
+            timescale: s.timescale || fallbackScale
+          });
+        }
+        try { mp4boxfile.releaseUsedSamples(trackId, samples[samples.length - 1].number); } catch (e) {}
+      } else if (user === 'audio') {
+        const fallbackScale = audioTrackInfo ? audioTrackInfo.timescale : 48000;
+        for (let i = 0; i < samples.length; i++) {
+          const s = samples[i];
+          audioSamples.push({
+            data: s.data instanceof Uint8Array ? s.data : new Uint8Array(s.data),
+            is_sync: !!s.is_sync,
+            cts: s.cts,
+            dts: s.dts,
+            duration: s.duration,
+            timescale: s.timescale || fallbackScale
+          });
+        }
+        try { mp4boxfile.releaseUsedSamples(trackId, samples[samples.length - 1].number); } catch (e) {}
+      }
+    };
+
+    // Stream file sequentially in 4 MB chunks into RAM so both faststart & moov-at-end MP4s demux reliably
+    const CHUNK_SIZE = 4 * 1024 * 1024;
+    let offset = 0;
+    while (offset < file.size) {
+      if (isExportCancelled || state.abortExport || (signal && signal.aborted)) {
+        throw new Error('EXPORT_CANCELLED');
+      }
+      const end = Math.min(offset + CHUNK_SIZE, file.size);
+      const chunkBuf = await file.slice(offset, end).arrayBuffer();
+      chunkBuf.fileStart = offset;
+      mp4boxfile.appendBuffer(chunkBuf);
+      if (mp4Error) {
+        throw createFallbackError('MP4Box parse error: ' + (mp4Error.message || String(mp4Error)));
+      }
+      offset = end;
+      await sleep(0);
+    }
+
+    mp4boxfile.flush();
+    if (mp4Error) {
+      throw createFallbackError('MP4Box flush error: ' + (mp4Error.message || String(mp4Error)));
+    }
+
+    // Raw-box byte fallback for hvcC / vpcC / av1C when mp4box box.write() omits payload
+    if (!videoDescription && pendingVideoConfigBox && typeof pendingVideoConfigBox.start === 'number' && typeof pendingVideoConfigBox.size === 'number') {
+      const hdrSize = pendingVideoConfigBox.hdr_size || 8;
+      const payloadStart = pendingVideoConfigBox.start + hdrSize;
+      const payloadEnd = pendingVideoConfigBox.start + pendingVideoConfigBox.size;
+      if (payloadEnd > payloadStart && payloadEnd <= file.size) {
+        const rawSlice = await file.slice(payloadStart, payloadEnd).arrayBuffer();
+        videoDescription = new Uint8Array(rawSlice);
+      }
+    }
+
+    if (!readyInfo || !videoTrackInfo || videoSamples.length === 0) {
+      throw createFallbackError('No decodable MP4 video samples extracted');
+    }
+
+    return {
+      info: readyInfo,
+      videoTrack: videoTrackInfo,
+      audioTrack: audioTrackInfo,
+      videoDescription,
+      audioDescription,
+      videoRotation,
+      videoSamples,
+      audioSamples
+    };
+  }
+
+  /* --------------------------------------------------------------------------
+     TIER 1B: SMART H.264 CODEC & HARDWARE NEGOTIATION
+     -------------------------------------------------------------------------- */
+  async function negotiateVideoEncoderConfig(evenWidth, evenHeight, estimatedFps) {
+    const maxDim = Math.max(evenWidth, evenHeight);
+    const pixels = evenWidth * evenHeight;
+    let bitrate = 5_000_000; // 720p & below
+    if (maxDim >= 3840 || pixels >= 3840 * 2160 * 0.75) {
+      bitrate = 16_000_000; // 4K
+    } else if (maxDim >= 1920 || pixels >= 1920 * 1080 * 0.75) {
+      bitrate = 8_000_000; // 1080p
+    } else if (maxDim >= 1280 || pixels >= 1280 * 720 * 0.75) {
+      bitrate = 5_000_000; // 720p
+    }
+
+    const candidates = [
+      { codec: 'avc1.64002a', hardwareAcceleration: 'prefer-hardware' }, // High Level 4.2 (1080p60/4K)
+      { codec: 'avc1.640028', hardwareAcceleration: 'prefer-hardware' }, // High Level 4.0
+      { codec: 'avc1.4d002a', hardwareAcceleration: 'no-preference' },   // Main Level 4.2
+      { codec: 'avc1.420028', hardwareAcceleration: 'no-preference' }    // Baseline Level 4.0
+    ];
+
+    if (maxDim > 2048) {
+      candidates.push(
+        { codec: 'avc1.640033', hardwareAcceleration: 'prefer-hardware' }, // High Level 5.1 for 4K
+        { codec: 'avc1.640033', hardwareAcceleration: 'no-preference' }
+      );
+    }
+
+    candidates.push(
+      { codec: 'avc1.64002a', hardwareAcceleration: 'no-preference' },
+      { codec: 'avc1.42E01E', hardwareAcceleration: 'no-preference' }
+    );
+
+    if (typeof VideoEncoder.isConfigSupported !== 'function') {
+      return {
+        codec: 'avc1.64002a',
+        width: evenWidth,
+        height: evenHeight,
+        bitrate: bitrate,
+        framerate: estimatedFps,
+        hardwareAcceleration: 'prefer-hardware',
+        avc: { format: 'avc' }
+      };
+    }
+
+    for (let i = 0; i < candidates.length; i++) {
+      const cand = candidates[i];
+      const testCfg = {
+        codec: cand.codec,
+        width: evenWidth,
+        height: evenHeight,
+        bitrate: bitrate,
+        framerate: estimatedFps,
+        hardwareAcceleration: cand.hardwareAcceleration,
+        avc: { format: 'avc' }
+      };
+      try {
+        const res = await VideoEncoder.isConfigSupported(testCfg);
+        if (res && res.supported) {
+          const accepted = Object.assign({}, res.config || testCfg);
+          accepted.width = evenWidth;
+          accepted.height = evenHeight;
+          accepted.avc = { format: 'avc' };
+          return accepted;
+        }
+      } catch (e) {}
+    }
+
+    throw createFallbackError('No supported H.264 VideoEncoder profile found on this browser');
+  }
+
+  /* --------------------------------------------------------------------------
+     TIER 1: OFFLINE HARDWARE WEBCODECS ENGINE (FASTER THAN REAL-TIME)
+     -------------------------------------------------------------------------- */
+  async function exportWithWebCodecsMp4(sourceFile, liveStyleState) {
+    const hasWebCodecs = typeof window.VideoDecoder === 'function' &&
+      typeof window.VideoEncoder === 'function' &&
+      typeof window.VideoFrame === 'function' &&
+      typeof window.EncodedVideoChunk === 'function' &&
+      typeof window.Mp4Muxer !== 'undefined' &&
+      typeof window.MP4Box !== 'undefined';
+
+    if (!hasWebCodecs) {
+      throw createFallbackError('WebCodecs API or MP4Box/Mp4Muxer not available');
+    }
+
+    setExportEngineBadge('gpu');
+    const approxDuration = state.videoDuration || 1.0;
+    updateExportProgress(0, 0, approxDuration, {
+      stageText: getTranslation('exportStageDemux'),
+      speedLabel: 'MP4Box'
+    });
+
+    // A. Demux MP4/MOV container in browser RAM
+    const demuxed = await demuxMp4WithMP4Box(sourceFile, exportAbortController ? exportAbortController.signal : null);
+    if (isExportCancelled || state.abortExport) return false;
+
+    const {
+      videoTrack,
+      audioTrack,
+      videoDescription,
+      audioDescription,
+      videoRotation,
+      videoSamples,
+      audioSamples
+    } = demuxed;
+
+    const rawCodedWidth = (videoTrack.video && videoTrack.video.width) || state.videoWidth || 1280;
+    const rawCodedHeight = (videoTrack.video && videoTrack.video.height) || state.videoHeight || 720;
+    const displayW = (videoRotation === 90 || videoRotation === 270) ? rawCodedHeight : rawCodedWidth;
+    const displayH = (videoRotation === 90 || videoRotation === 270) ? rawCodedWidth : rawCodedHeight;
+
+    // Force strictly even pixel dimensions (H.264 rejects odd widths/heights!)
+    const exportWidth = Math.max(2, Math.floor(displayW) & ~1);
+    const exportHeight = Math.max(2, Math.floor(displayH) & ~1);
+
+    const trackDurSec = (videoTrack.duration && videoTrack.timescale)
+      ? (videoTrack.duration / videoTrack.timescale)
+      : (state.videoDuration || 1.0);
+    const totalDuration = (Number.isFinite(trackDurSec) && trackDurSec > 0) ? trackDurSec : (state.videoDuration || 1.0);
+    const estimatedFps = Math.max(15, Math.min(60, Math.round(videoSamples.length / Math.max(0.1, totalDuration)) || 30));
+    const defaultFrameDurUs = Math.round(1_000_000 / estimatedFps);
+
+    // Verify VideoDecoder supports the input video codec
+    const decoderConfig = {
+      codec: videoTrack.codec,
+      codedWidth: rawCodedWidth,
+      codedHeight: rawCodedHeight,
+      optimizeForLatency: false
+    };
+    if (videoDescription && videoDescription.byteLength > 0) {
+      decoderConfig.description = videoDescription;
+    }
+
+    if (typeof VideoDecoder.isConfigSupported === 'function') {
+      const decSupport = await VideoDecoder.isConfigSupported(decoderConfig);
+      if (!decSupport || !decSupport.supported) {
+        throw createFallbackError('VideoDecoder does not support input codec: ' + videoTrack.codec);
+      }
+    }
+
+    // B. Probe best H.264 hardware VideoEncoder config
+    const encoderConfig = await negotiateVideoEncoderConfig(exportWidth, exportHeight, estimatedFps);
+
+    // Check audio strategy: Direct Raw AAC Passthrough vs Non-AAC AudioEncoder vs Silent
+    const hasAudioTrack = !!(audioTrack && audioSamples.length > 0);
+    const isSourceAac = hasAudioTrack && /^mp4a/i.test(audioTrack.codec || '');
+    let decodedNonAacBuffer = null;
+    let audioEncoderConfig = null;
+
+    if (hasAudioTrack && !isSourceAac) {
+      const hasAudioEnc = typeof window.AudioEncoder === 'function' && typeof window.AudioData === 'function';
+      if (!hasAudioEnc) {
+        throw createFallbackError('AudioEncoder unsupported for non-AAC audio (' + audioTrack.codec + ')');
+      }
+      updateExportProgress(2, 0, totalDuration, {
+        stageText: getTranslation('exportStageAudio')
+      });
+      decodedNonAacBuffer = await getFullFidelityAudioBuffer(sourceFile);
+      if (isExportCancelled || state.abortExport) return false;
+      if (decodedNonAacBuffer && decodedNonAacBuffer.numberOfChannels > 0) {
+        const candidateAudioCfg = {
+          codec: 'mp4a.40.2',
+          sampleRate: decodedNonAacBuffer.sampleRate,
+          numberOfChannels: Math.min(2, decodedNonAacBuffer.numberOfChannels),
+          bitrate: 192_000
+        };
+        if (typeof AudioEncoder.isConfigSupported === 'function') {
+          const aSup = await AudioEncoder.isConfigSupported(candidateAudioCfg);
+          if (!aSup || !aSup.supported) {
+            throw createFallbackError('AudioEncoder AAC not supported on host OS — routing to Compatibility Mode');
+          }
+          audioEncoderConfig = aSup.config || candidateAudioCfg;
+        } else {
+          audioEncoderConfig = candidateAudioCfg;
+        }
+      }
+    }
+
+    // Prepare native-resolution export canvas & modal preview canvas
+    const exportCanvas = document.createElement('canvas');
+    exportCanvas.width = exportWidth;
+    exportCanvas.height = exportHeight;
+    const exportCtx = exportCanvas.getContext('2d', { alpha: false, desynchronized: true });
+    const modalCanvas = document.getElementById('exportLivePreviewCanvas');
+    const modalCtx = modalCanvas ? modalCanvas.getContext('2d') : null;
+
+    // Initialize MP4 Muxer with fastStart: 'in-memory' for instant seeking in all players
+    const muxerTarget = new window.Mp4Muxer.ArrayBufferTarget();
+    const muxerOptions = {
+      target: muxerTarget,
+      video: {
+        codec: 'avc',
+        width: exportWidth,
+        height: exportHeight
+      },
+      fastStart: 'in-memory',
+      firstTimestampBehavior: 'offset'
+    };
+
+    if (isSourceAac) {
+      muxerOptions.audio = {
+        codec: 'aac',
+        numberOfChannels: (audioTrack.audio && audioTrack.audio.channel_count) || 2,
+        sampleRate: (audioTrack.audio && audioTrack.audio.sample_rate) || 48000
+      };
+    } else if (decodedNonAacBuffer && audioEncoderConfig) {
+      muxerOptions.audio = {
+        codec: 'aac',
+        numberOfChannels: audioEncoderConfig.numberOfChannels,
+        sampleRate: audioEncoderConfig.sampleRate
+      };
+    }
+
+    const mp4Muxer = new window.Mp4Muxer.Muxer(muxerOptions);
+
+    let videoDecoder = null;
+    let videoEncoder = null;
+    let audioEncoder = null;
+    let fatalError = null;
+    let encodedVideoChunkCount = 0;
+
+    try {
+      // C. Audio Track Handling (Direct Raw AAC Passthrough OR Gated Non-AAC AudioEncoder)
+      if (isSourceAac) {
+        updateExportProgress(3, 0, totalDuration, {
+          stageText: getTranslation('exportStageAudio')
+        });
+
+        const aSampleRate = (audioTrack.audio && audioTrack.audio.sample_rate) || 48000;
+        const aChannels = (audioTrack.audio && audioTrack.audio.channel_count) || 2;
+        const aTimescale = audioTrack.timescale || aSampleRate;
+        const audioMeta = (audioDescription && audioDescription.byteLength >= 2 && audioDescription.byteLength <= 32)
+          ? {
+              decoderConfig: {
+                codec: audioTrack.codec || 'mp4a.40.2',
+                numberOfChannels: aChannels,
+                sampleRate: aSampleRate,
+                description: audioDescription
+              }
+            }
+          : undefined;
+
+        const firstAudioCts = audioSamples.length > 0 ? audioSamples[0].cts : 0;
+        let lastAudioTsUs = -1;
+        const defaultAudioDurUs = Math.round((1024 * 1_000_000) / aSampleRate);
+
+        for (let ai = 0; ai < audioSamples.length; ai++) {
+          if (isExportCancelled || state.abortExport) return false;
+          const s = audioSamples[ai];
+          const tsScale = s.timescale || aTimescale || aSampleRate;
+          let tsUs = Math.round(((s.cts - firstAudioCts) * 1_000_000) / tsScale);
+          if (!Number.isFinite(tsUs) || tsUs < 0) tsUs = 0;
+          if (lastAudioTsUs >= 0 && tsUs < lastAudioTsUs) {
+            tsUs = lastAudioTsUs;
+          }
+          const durUs = Math.max(0, Math.round((s.duration * 1_000_000) / tsScale) || defaultAudioDurUs);
+          mp4Muxer.addAudioChunkRaw(
+            s.data,
+            'key',
+            tsUs,
+            durUs,
+            ai === 0 ? audioMeta : undefined
+          );
+          lastAudioTsUs = tsUs;
+          audioSamples[ai] = null;
+        }
+      } else if (decodedNonAacBuffer && audioEncoderConfig) {
+        audioEncoder = new AudioEncoder({
+          output: (chunk, metadata) => {
+            if (!isExportCancelled && mp4Muxer) {
+              try { mp4Muxer.addAudioChunk(chunk, metadata); } catch (e) { fatalError = fatalError || e; }
+            }
+          },
+          error: (e) => { fatalError = fatalError || e; }
+        });
+        activeAudioEncoder = audioEncoder;
+        audioEncoder.configure(audioEncoderConfig);
+
+        const totalAudioFrames = decodedNonAacBuffer.length;
+        const sampleRate = decodedNonAacBuffer.sampleRate;
+        const channels = audioEncoderConfig.numberOfChannels;
+        const channelDataList = [];
+        for (let c = 0; c < channels; c++) {
+          channelDataList.push(decodedNonAacBuffer.getChannelData(Math.min(c, decodedNonAacBuffer.numberOfChannels - 1)));
+        }
+
+        const audioChunkSize = 2048;
+        for (let offset = 0; offset < totalAudioFrames; offset += audioChunkSize) {
+          if (isExportCancelled || state.abortExport || fatalError) break;
+          while (!isExportCancelled && !state.abortExport && !fatalError && audioEncoder.encodeQueueSize > 10) {
+            await sleep(4);
+          }
+          if (isExportCancelled || state.abortExport || fatalError) break;
+
+          const framesInChunk = Math.min(audioChunkSize, totalAudioFrames - offset);
+          const planarData = new Float32Array(framesInChunk * channels);
+          for (let c = 0; c < channels; c++) {
+            planarData.set(channelDataList[c].subarray(offset, offset + framesInChunk), c * framesInChunk);
+          }
+
+          const timestampUs = Math.round((offset / sampleRate) * 1_000_000);
+          const audioData = new AudioData({
+            format: 'f32-planar',
+            sampleRate: sampleRate,
+            numberOfFrames: framesInChunk,
+            numberOfChannels: channels,
+            timestamp: timestampUs,
+            data: planarData
+          });
+          try {
+            audioEncoder.encode(audioData);
+          } finally {
+            audioData.close();
+          }
+        }
+
+        if (isExportCancelled || state.abortExport) return false;
+        if (fatalError) throw createFallbackError('AudioEncoder failed: ' + (fatalError.message || String(fatalError)));
+        await safeFlushCodec(audioEncoder, 'AudioEncoder', 5000);
+        try { if (audioEncoder.state !== 'closed') audioEncoder.close(); } catch (e) {}
+        activeAudioEncoder = null;
+        audioEncoder = null;
+        decodedNonAacBuffer = null;
+      }
+
+      if (isExportCancelled || state.abortExport) return false;
+
+      // D. Offline GPU Frame-by-Frame Burn-In Loop (Zero Seeking, Zero Black Frames)
+      videoEncoder = new VideoEncoder({
+        output: (chunk, metadata) => {
+          if (!isExportCancelled && mp4Muxer) {
+            try {
+              mp4Muxer.addVideoChunk(chunk, metadata);
+              encodedVideoChunkCount++;
+            } catch (e) {
+              fatalError = fatalError || e;
+            }
+          }
+        },
+        error: (e) => {
+          fatalError = fatalError || e;
+        }
+      });
+      activeVideoEncoder = videoEncoder;
+      videoEncoder.configure(encoderConfig);
+
+      // Normalize initial video presentation offset so frame 0 matches preview time 0.0s
+      let firstKeyIdx = videoSamples.findIndex(s => s && s.is_sync);
+      if (firstKeyIdx < 0) firstKeyIdx = 0;
+      const totalVideoSamples = Math.max(1, videoSamples.length - firstKeyIdx);
+
+      let minInitialCts = Infinity;
+      const probeLimit = Math.min(videoSamples.length, firstKeyIdx + 30);
+      for (let pi = firstKeyIdx; pi < probeLimit; pi++) {
+        if (videoSamples[pi] && videoSamples[pi].cts < minInitialCts) {
+          minInitialCts = videoSamples[pi].cts;
+        }
+      }
+      if (!Number.isFinite(minInitialCts)) minInitialCts = 0;
+
+      let processedFrames = 0;
+      let frameCount = 0;
+      let lastPtsUs = -1000;
+      const exportStartMs = performance.now();
+
+      videoDecoder = new VideoDecoder({
+        output: (decodedFrame) => {
+          let frameClosed = false;
+          try {
+            if (isExportCancelled || state.abortExport || fatalError) {
+              decodedFrame.close();
+              frameClosed = true;
+              return;
+            }
+
+            const rawTsUs = Number.isFinite(decodedFrame.timestamp)
+              ? decodedFrame.timestamp
+              : (processedFrames * defaultFrameDurUs);
+            const frameDurUs = (Number.isFinite(decodedFrame.duration) && decodedFrame.duration > 0)
+              ? Math.round(decodedFrame.duration)
+              : defaultFrameDurUs;
+            const timeSec = Math.max(0, rawTsUs / 1_000_000);
+
+            // 3. Draw raw GPU frame onto native-resolution exportCanvas
+            if (videoRotation === 0) {
+              exportCtx.drawImage(decodedFrame, 0, 0, exportWidth, exportHeight);
+            } else {
+              exportCtx.save();
+              exportCtx.translate(exportWidth / 2, exportHeight / 2);
+              exportCtx.rotate((videoRotation * Math.PI) / 180);
+              if (videoRotation === 90 || videoRotation === 270) {
+                exportCtx.drawImage(decodedFrame, -exportHeight / 2, -exportWidth / 2, exportHeight, exportWidth);
+              } else {
+                exportCtx.drawImage(decodedFrame, -exportWidth / 2, -exportHeight / 2, exportWidth, exportHeight);
+              }
+              exportCtx.restore();
+            }
+
+            // 4. Immediately release decoded GPU memory
+            decodedFrame.close();
+            frameClosed = true;
+
+            // 5. Burn captions & ALL active kinetic FX using unified deterministic renderer
+            renderCaptionsAtTime(exportCtx, exportWidth, exportHeight, timeSec, liveStyleState, false);
+
+            // 6. Enforce strictly monotonic microsecond timestamps
+            const ptsUs = Math.max(0, Math.max(lastPtsUs + 1000, Math.round(rawTsUs)));
+            lastPtsUs = ptsUs;
+
+            // 7. Create output VideoFrame, encode, and close immediately
+            const outFrame = new VideoFrame(exportCanvas, {
+              timestamp: ptsUs,
+              duration: frameDurUs
+            });
+            try {
+              videoEncoder.encode(outFrame, { keyFrame: (frameCount % 60 === 0) });
+            } finally {
+              outFrame.close();
+            }
+
+            frameCount++;
+            processedFrames++;
+
+            // 8. Update progress bar, FPS/speed indicator, and modal thumbnail every 10th frame
+            const pct = Math.min(99, Math.round((processedFrames / totalVideoSamples) * 100));
+            const elapsedSec = Math.max(0.05, (performance.now() - exportStartMs) / 1000);
+            const currentFps = processedFrames / elapsedSec;
+            const mediaElapsed = Math.max(timeSec, processedFrames / estimatedFps);
+            const speedX = mediaElapsed / elapsedSec;
+
+            if (processedFrames === 1 || processedFrames % 5 === 0 || processedFrames === totalVideoSamples) {
+              updateExportProgress(pct, timeSec, totalDuration, {
+                fps: currentFps,
+                speedX: speedX
+              });
+            }
+
+            if ((frameCount === 1 || frameCount % 10 === 0) && modalCtx && modalCanvas) {
+              drawContainedPreview(modalCtx, modalCanvas, exportCanvas);
+            }
+          } catch (cbErr) {
+            fatalError = fatalError || cbErr;
+          } finally {
+            if (!frameClosed) {
+              try { decodedFrame.close(); } catch (e) {}
+            }
+          }
+        },
+        error: (e) => {
+          fatalError = fatalError || e;
+        }
+      });
+      activeVideoDecoder = videoDecoder;
+      videoDecoder.configure(decoderConfig);
+
+      // Feed demuxed EncodedVideoChunk samples sequentially with strict backpressure gating
+      for (let i = firstKeyIdx; i < videoSamples.length; i++) {
+        if (isExportCancelled || state.abortExport || fatalError) break;
+
+        while (
+          !isExportCancelled &&
+          !state.abortExport &&
+          !fatalError &&
+          (videoDecoder.decodeQueueSize > 6 || videoEncoder.encodeQueueSize > 6)
+        ) {
+          await sleep(4);
+        }
+
+        if (isExportCancelled || state.abortExport || fatalError) break;
+
+        const s = videoSamples[i];
+        const tsScale = s.timescale || videoTrack.timescale || 90000;
+        const chunkTsUs = Math.round(((s.cts - minInitialCts) * 1_000_000) / tsScale);
+        const chunkDurUs = Math.max(1, Math.round((s.duration * 1_000_000) / tsScale) || defaultFrameDurUs);
+        const chunkType = (i === firstKeyIdx || s.is_sync) ? 'key' : 'delta';
+
+        const encodedChunk = new EncodedVideoChunk({
+          type: chunkType,
+          timestamp: chunkTsUs,
+          duration: chunkDurUs,
+          data: s.data
+        });
+        videoDecoder.decode(encodedChunk);
+        videoSamples[i] = null;
+
+        if ((i - firstKeyIdx) % 15 === 0) {
+          await sleep(0);
+        }
+      }
+
+      if (isExportCancelled || state.abortExport) return false;
+      if (fatalError) {
+        throw createFallbackError('WebCodecs decode/encode error: ' + (fatalError.message || String(fatalError)));
+      }
+
+      // E. Safe Finalization & Instant Download (Zero 100% Hang)
+      updateExportProgress(100, totalDuration, totalDuration, {
+        stageText: getTranslation('exportStageFinalizing')
+      });
+
+      await safeFlushCodec(videoDecoder, 'VideoDecoder', 5000);
+      if (isExportCancelled || state.abortExport) return false;
+      if (fatalError) {
+        throw createFallbackError('WebCodecs decoder flush error: ' + (fatalError.message || String(fatalError)));
+      }
+
+      await safeFlushCodec(videoEncoder, 'VideoEncoder', 5000);
+      if (isExportCancelled || state.abortExport) return false;
+      if (fatalError) {
+        throw createFallbackError('WebCodecs encoder flush error: ' + (fatalError.message || String(fatalError)));
+      }
+
+      try { if (videoDecoder && videoDecoder.state !== 'closed') videoDecoder.close(); } catch (e) {}
+      activeVideoDecoder = null;
+      videoDecoder = null;
+
+      try { if (videoEncoder && videoEncoder.state !== 'closed') videoEncoder.close(); } catch (e) {}
+      activeVideoEncoder = null;
+      videoEncoder = null;
+
+      if (encodedVideoChunkCount === 0) {
+        throw createFallbackError('WebCodecs produced zero encoded video frames');
+      }
+
+      mp4Muxer.finalize();
+
+      const outBuffer = muxerTarget && muxerTarget.buffer ? muxerTarget.buffer : null;
+      const blob = outBuffer ? new Blob([outBuffer], { type: 'video/mp4' }) : null;
+      if (!blob || blob.size <= 1024) {
+        throw createFallbackError(getTranslation('exportErrEmptyOutput'));
+      }
+
+      const baseName = getSanitizedVideoBaseName(sourceFile);
+      triggerBlobDownload(blob, `captioned_${baseName}.mp4`, getTranslation('exportComplete'));
+      return true;
+
+    } finally {
+      if (videoDecoder) {
+        try { if (videoDecoder.state !== 'closed') videoDecoder.close(); } catch (e) {}
+      }
+      if (videoEncoder) {
+        try { if (videoEncoder.state !== 'closed') videoEncoder.close(); } catch (e) {}
+      }
+      if (audioEncoder) {
+        try { if (audioEncoder.state !== 'closed') audioEncoder.close(); } catch (e) {}
+      }
+      activeVideoDecoder = null;
+      activeVideoEncoder = null;
+      activeAudioEncoder = null;
+      exportCanvas.width = 0;
+      exportCanvas.height = 0;
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     TIER 2: GUARANTEED FALLBACK (NON-MP4 / FIREFOX / UNSUPPORTED CODECS)
+     DOM-attached linear 1.0x <video> + canvas.captureStream(30) +
+     AudioContext.createMediaStreamDestination() -> MediaRecorder
+     -------------------------------------------------------------------------- */
+  async function exportWithMediaRecorderFallback(liveStyleState) {
+    if (typeof window.MediaRecorder === 'undefined') {
+      throw new Error(getTranslation('exportErrUnsupportedBrowser'));
+    }
+
+    setExportEngineBadge('compat');
+    const approxDuration = state.videoDuration || 1.0;
+    updateExportProgress(0, 0, approxDuration, {
+      stageText: getTranslation('exportStageEncoding') + ': 0%',
+      speedLabel: '1.0x'
+    });
+
+    const exportVideo = document.createElement('video');
+    exportVideo.style.cssText = 'position: fixed; top: 0; left: 0; width: 320px; height: 180px; opacity: 0.01; pointer-events: none; z-index: -9999;';
+    exportVideo.src = state.videoUrl;
+    exportVideo.playsInline = true;
+    exportVideo.preload = 'auto';
+    exportVideo.crossOrigin = 'anonymous';
+    exportVideo.playbackRate = 1.0;
+    exportVideo.muted = false;
+    exportVideo.volume = 1.0;
+    document.body.appendChild(exportVideo);
+    activeExportVideo = exportVideo;
+
+    let audioCtx = null;
+    let exportCanvas = null;
+    let combinedStream = null;
+    let recorder = null;
+
+    try {
+      await new Promise((resolve, reject) => {
+        const timeout = setTimeout(resolve, 5000);
+        const onReady = () => {
+          clearTimeout(timeout);
+          exportVideo.removeEventListener('loadeddata', onReady);
+          exportVideo.removeEventListener('canplay', onReady);
+          resolve();
+        };
+        exportVideo.addEventListener('loadeddata', onReady, { once: true });
+        exportVideo.addEventListener('canplay', onReady, { once: true });
+        exportVideo.onerror = () => {
+          clearTimeout(timeout);
+          reject(new Error('Failed to load video stream for Compatibility Mode export'));
+        };
+        if (exportVideo.readyState >= 2) {
+          clearTimeout(timeout);
+          resolve();
+        } else {
+          exportVideo.load();
+        }
+      });
+
+      if (isExportCancelled || state.abortExport) return false;
+
+      const rawW = exportVideo.videoWidth || state.videoWidth || 1280;
+      const rawH = exportVideo.videoHeight || state.videoHeight || 720;
+      const evenWidth = Math.max(2, Math.floor(rawW) & ~1);
+      const evenHeight = Math.max(2, Math.floor(rawH) & ~1);
+      const totalDuration = (Number.isFinite(exportVideo.duration) && exportVideo.duration > 0)
+        ? exportVideo.duration
+        : (state.videoDuration || 1.0);
+
+      exportCanvas = document.createElement('canvas');
+      exportCanvas.width = evenWidth;
+      exportCanvas.height = evenHeight;
+      const exportCtx = exportCanvas.getContext('2d', { alpha: false });
+      const modalCanvas = document.getElementById('exportLivePreviewCanvas');
+      const modalCtx = modalCanvas ? modalCanvas.getContext('2d') : null;
+
+      // Capture 30fps video track from exportCanvas
+      const canvasStream = exportCanvas.captureStream(30);
+      const tracks = [...canvasStream.getVideoTracks()];
+
+      // Route 1.0x audio cleanly through AudioContext.createMediaStreamDestination (silent to speakers, recorded in stream)
+      const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtxClass) {
+        try {
+          audioCtx = new AudioCtxClass();
+          activeExportAudioCtx = audioCtx;
+          if (audioCtx.state === 'suspended') {
+            await audioCtx.resume();
+          }
+          const sourceNode = audioCtx.createMediaElementSource(exportVideo);
+          const mediaDest = audioCtx.createMediaStreamDestination();
+          sourceNode.connect(mediaDest);
+          const audioTracks = mediaDest.stream.getAudioTracks();
+          if (audioTracks.length > 0) {
+            tracks.push(audioTracks[0]);
+          }
+        } catch (audioRouteErr) {
+          console.warn('Compatibility Mode audio routing fallback:', audioRouteErr);
+        }
+      }
+
+      combinedStream = new MediaStream(tracks);
+
+      // Select best supported MediaRecorder MIME (video/mp4 if supported, else video/webm;codecs=vp9,opus)
+      const mimeCandidates = [
+        'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+        'video/mp4;codecs=avc1',
+        'video/mp4',
+        'video/webm;codecs=vp9,opus',
+        'video/webm;codecs=vp8,opus',
+        'video/webm'
+      ];
+      let selectedMime = '';
+      if (typeof MediaRecorder.isTypeSupported === 'function') {
+        for (const m of mimeCandidates) {
+          if (MediaRecorder.isTypeSupported(m)) {
+            selectedMime = m;
+            break;
+          }
+        }
+      }
+
+      const maxDim = Math.max(evenWidth, evenHeight);
+      const videoBitsPerSecond = maxDim >= 3840 ? 16_000_000 : (maxDim >= 1920 ? 8_000_000 : 5_000_000);
+      const recorderOpts = selectedMime
+        ? { mimeType: selectedMime, videoBitsPerSecond }
+        : { videoBitsPerSecond };
+
+      recorder = new MediaRecorder(combinedStream, recorderOpts);
+      activeMediaRecorder = recorder;
+
+      const chunks = [];
+      recorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) chunks.push(e.data);
+      };
+
+      const stopPromise = new Promise((resolve, reject) => {
+        recorder.onstop = () => resolve();
+        recorder.onerror = (ev) => reject(ev.error || new Error('MediaRecorder encoding error'));
+      });
+
+      try { exportVideo.currentTime = 0; } catch (e) {}
+      recorder.start(250);
+
+      let frameCount = 0;
+      const startMs = performance.now();
+
+      const drawFrame = () => {
+        if (isExportCancelled || state.abortExport) return;
+        const curTime = exportVideo.currentTime || 0;
+        exportCtx.drawImage(exportVideo, 0, 0, evenWidth, evenHeight);
+        renderCaptionsAtTime(exportCtx, evenWidth, evenHeight, curTime, liveStyleState, false);
+        frameCount++;
+
+        if ((frameCount === 1 || frameCount % 10 === 0) && modalCtx && modalCanvas) {
+          drawContainedPreview(modalCtx, modalCanvas, exportCanvas);
+        }
+
+        const pct = Math.min(99, Math.round((curTime / Math.max(0.05, totalDuration)) * 100));
+        const elapsedSec = Math.max(0.05, (performance.now() - startMs) / 1000);
+        updateExportProgress(pct, curTime, totalDuration, {
+          fps: frameCount / elapsedSec,
+          speedX: curTime / elapsedSec
+        });
+      };
+
+      // Draw initial frame at t = 0
+      drawFrame();
+
+      await new Promise((resolve, reject) => {
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          if (activeExportTimer) {
+            clearInterval(activeExportTimer);
+            activeExportTimer = null;
+          }
+          try { exportVideo.pause(); } catch (e) {}
+          resolve();
+        };
+
+        exportVideo.onended = finish;
+        exportVideo.onerror = () => {
+          if (!done) {
+            done = true;
+            if (activeExportTimer) {
+              clearInterval(activeExportTimer);
+              activeExportTimer = null;
+            }
+            reject(new Error('Playback error during Compatibility Mode export'));
+          }
+        };
+
+        // 30fps non-throttled interval tick
+        activeExportTimer = setInterval(() => {
+          if (isExportCancelled || state.abortExport || exportVideo.ended || exportVideo.currentTime >= totalDuration - 0.03) {
+            if (!isExportCancelled && !state.abortExport) drawFrame();
+            finish();
+            return;
+          }
+          drawFrame();
+        }, 33);
+
+        exportVideo.playbackRate = 1.0;
+        exportVideo.play().catch(async (playErr) => {
+          // Graceful autoplay fallback if unmuted play is blocked
+          try {
+            exportVideo.muted = true;
+            await exportVideo.play();
+          } catch (e2) {
+            if (!done) {
+              done = true;
+              if (activeExportTimer) {
+                clearInterval(activeExportTimer);
+                activeExportTimer = null;
+              }
+              reject(playErr);
+            }
+          }
+        });
+      });
+
+      if (recorder.state !== 'inactive') {
+        try { recorder.stop(); } catch (e) {}
+      }
+      await stopPromise;
+
+      if (isExportCancelled || state.abortExport) return false;
+
+      const finalMime = (selectedMime || recorder.mimeType || 'video/webm').split(';')[0];
+      const blob = new Blob(chunks, { type: finalMime });
+      if (blob.size <= 1024) {
+        throw new Error(getTranslation('exportErrEmptyOutput'));
+      }
+
+      updateExportProgress(100, totalDuration, totalDuration, {
+        stageText: getTranslation('exportStageFinalizing')
+      });
+
+      const ext = finalMime.includes('mp4') ? 'mp4' : 'webm';
+      const baseName = getSanitizedVideoBaseName(state.videoFile);
+      triggerBlobDownload(blob, `captioned_${baseName}.${ext}`, getTranslation('exportComplete'));
+      return true;
+
+    } finally {
+      if (activeExportTimer) {
+        clearInterval(activeExportTimer);
+        activeExportTimer = null;
+      }
+      if (recorder && recorder.state !== 'inactive') {
+        try { recorder.stop(); } catch (e) {}
+      }
+      activeMediaRecorder = null;
+      if (combinedStream) {
+        try { combinedStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+      }
+      if (audioCtx) {
+        try { await audioCtx.close(); } catch (e) {}
+      }
+      activeExportAudioCtx = null;
+      if (exportVideo) {
+        try {
+          exportVideo.pause();
+          exportVideo.removeAttribute('src');
+          exportVideo.load();
+          if (exportVideo.parentNode) exportVideo.parentNode.removeChild(exportVideo);
+        } catch (e) {}
+      }
+      activeExportVideo = null;
+      if (exportCanvas) {
+        exportCanvas.width = 0;
+        exportCanvas.height = 0;
+      }
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     MASTER VIDEO EXPORT ORCHESTRATOR (100% CLIENT-SIDE, ZERO SERVER, NO .SRT FALLBACK)
+     -------------------------------------------------------------------------- */
   async function burnCaptionsToMp4() {
     if (state.isExporting) return;
     const video = document.getElementById('studioVideoPlayer');
     if (!state.videoFile && !state.videoUrl) {
-      showToast(getTranslation('errNoVideo'));
+      showToast(getTranslation('errNoVideo'), true);
       return;
     }
 
-    // Pause studio video preview to prevent audio contention & resource drain
+    // Pause studio preview player to avoid audio/decoder contention
     if (video && !video.paused) {
-      try { video.pause(); } catch(e) {}
+      try { video.pause(); } catch (e) {}
     }
 
     isExportCancelled = false;
     state.isExporting = true;
     state.abortExport = false;
     exportAbortController = new AbortController();
-    let isFinalizingExport = false;
 
     const burnBtn = document.getElementById('btnBurnMp4');
     const cancelBtn1 = document.getElementById('btnCancelExport');
@@ -2788,746 +3985,71 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     const progressFill = document.getElementById('burnProgressFill');
     const progressText = document.getElementById('burnProgressText');
     const exportModal = document.getElementById('exportProgressModal');
+    const exportModalTitle = document.getElementById('exportModalTitle');
 
     if (burnBtn) burnBtn.style.display = 'none';
     if (cancelBtn1) cancelBtn1.style.display = 'inline-flex';
     if (cancelBtn2) cancelBtn2.style.display = 'inline-flex';
     if (progressBar) progressBar.style.display = 'block';
     if (progressFill) progressFill.style.width = '0%';
-    if (progressText) progressText.textContent = `${getTranslation('burnProgress')} 0%`;
+    if (progressText) progressText.textContent = `${getTranslation('burnProgress')}0%`;
+    if (exportModalTitle) exportModalTitle.textContent = getTranslation('exportModalTitle');
     if (exportModal) exportModal.classList.add('show');
-    updateExportProgress(0, 0, state.videoDuration || 1.0);
+    updateExportProgress(0, 0, state.videoDuration || 1.0, { speedLabel: '0 fps • 0.0x' });
 
-    const exportModalTitle = document.getElementById('exportModalTitle');
-    const exportModalBadge = document.getElementById('exportModalBadge');
-
-    // -------------------------------------------------------------
-    // ENGINE 1: Local FFmpeg Turbo Burn-In (< 60s for 8-min video)
-    // -------------------------------------------------------------
-    let hasLocalTurbo = false;
-    if (state.videoFile) {
-      try {
-        const probeRes = await fetch('/api/burn-progress?probe=1', { signal: AbortSignal.timeout(1500) });
-        if (probeRes.ok) {
-          const probeData = await probeRes.json();
-          if (probeData && probeData.ok && probeData.ffmpegAvailable) {
-            hasLocalTurbo = true;
-          }
-        }
-      } catch (probeErr) {
-        hasLocalTurbo = false;
-      }
-    }
-
-    if (hasLocalTurbo) {
-      if (exportModalTitle) exportModalTitle.textContent = "FFmpeg Turbo Export (< 60s)...";
-      if (exportModalBadge) exportModalBadge.textContent = "⚡ Local FFmpeg Engine";
-
-      try {
-        syncStylingFromDOM();
-        const assText = generateStyledAssSubtitles(state.cues, state.styling, 1920, 1080);
-        const formData = new FormData();
-        formData.append('video', state.videoFile);
-        formData.append('subtitles', assText);
-        formData.append('ass', assText);
-        formData.append('duration', String(state.videoDuration || (video ? video.duration : 0) || 0));
-        if (state.customFontFile) {
-          formData.append('font', state.customFontFile, state.customFontFile.name);
-          formData.append('fontName', state.customFontFamily || state.customFontName || (state.styling && state.styling.customFontName) || state.customFontFile.name.replace(/\.[^.]+$/, ''));
-        }
-
-        const startRes = await fetch('/api/burn-captions', {
-          method: 'POST',
-          body: formData,
-          signal: exportAbortController.signal
-        });
-
-        if (!startRes.ok) {
-          throw new Error('Local server failed to start encode job');
-        }
-
-        const startData = await startRes.json();
-        const jobId = startData.id;
-        let lastReportedPct = 0;
-        const totalDur = state.videoDuration || (video ? video.duration : 60);
-
-        // Poll progress every 400ms
-        await new Promise((resolve, reject) => {
-          const pollTimer = setInterval(async () => {
-            if (isExportCancelled || state.abortExport) {
-              clearInterval(pollTimer);
-              try { await fetch(`/api/burn-cancel?id=${jobId}`, { method: 'POST' }); } catch(e) {}
-              resolve();
-              return;
-            }
-
-            try {
-              const progRes = await fetch(`/api/burn-progress?id=${jobId}`, { signal: AbortSignal.timeout(2000) });
-              if (!progRes.ok) return;
-              const progData = await progRes.json();
-
-              if (progData.status === 'encoding') {
-                const pct = Math.max(lastReportedPct, Math.min(99, progData.progress || 0));
-                lastReportedPct = pct;
-                const curMediaTime = (pct / 100) * totalDur;
-                updateExportProgress(pct, curMediaTime, totalDur);
-                if (progressText) progressText.textContent = `FFmpeg Turbo Encode: ${pct}% (Ultra-Fast)`;
-                const mText = document.getElementById('exportModalProgressText');
-                if (mText) mText.textContent = `Encoding: ${pct}% (FFmpeg Turbo)`;
-              } else if (progData.status === 'done') {
-                clearInterval(pollTimer);
-                updateExportProgress(100, totalDur, totalDur);
-                const mText = document.getElementById('exportModalProgressText');
-                if (mText) mText.textContent = `100% (Complete!)`;
-
-                const downloadUrl = `/api/burn-download?id=${jobId}`;
-                const dlLink = document.createElement('a');
-                dlLink.href = downloadUrl;
-                dlLink.download = `${(state.videoFile.name || 'video').replace(/\.[^/.]+$/, '')}-captions.mp4`;
-                document.body.appendChild(dlLink);
-                dlLink.click();
-                document.body.removeChild(dlLink);
-
-                showToast("Video exported with FFmpeg Turbo Engine!");
-                setTimeout(() => cleanupExportUI(), 800);
-                resolve();
-              } else if (progData.status === 'error') {
-                clearInterval(pollTimer);
-                reject(new Error(progData.error || 'FFmpeg encoding failed'));
-              }
-            } catch (pollErr) {
-              // Ignore temporary poll network glitch
-            }
-          }, 400);
-        });
-
-        return; // Finished local turbo export successfully!
-
-      } catch (turboErr) {
-        console.warn("Local FFmpeg Turbo failed or cancelled, evaluating browser fallback:", turboErr);
-        if (isExportCancelled || state.abortExport) {
-          cleanupExportUI();
-          return;
-        }
-        showToast("Local FFmpeg busy; running in-browser WebCodecs...");
-      }
-    }
-
-    // -------------------------------------------------------------
-    // ENGINE 2: Fallback In-Browser WebCodecs / MediaRecorder
-    // -------------------------------------------------------------
-    if (exportModalTitle) exportModalTitle.textContent = "Exporting 1080p Video...";
-    if (exportModalBadge) exportModalBadge.textContent = "Hardware WebCodecs";
-
-    // 1. Strict 1080p Resolution Preservation
-    const width = video ? (video.videoWidth || 1280) : 1280;
-    const height = video ? (video.videoHeight || 720) : 720;
-    const sourceWidth = state.videoWidth || width;
-    const sourceHeight = state.videoHeight || height;
-    const fps = 30;
-    const dt = 1 / fps;
-    const frameDurationMicros = Math.round((1 / fps) * 1_000_000);
-
-    // Offscreen render canvas
-    const offscreenCanvas = document.createElement('canvas');
-    offscreenCanvas.width = sourceWidth;
-    offscreenCanvas.height = sourceHeight;
-    const offCtx = offscreenCanvas.getContext('2d', { alpha: false, desynchronized: true });
-
-    // Live preview canvas inside modal
-    const modalCanvas = document.getElementById('exportLivePreviewCanvas');
-    const modalCtx = modalCanvas ? modalCanvas.getContext('2d') : null;
-
-    // Check WebCodecs availability
-    const hasWebCodecs = typeof window.VideoEncoder === 'function' && typeof window.VideoFrame === 'function' && typeof window.Mp4Muxer !== 'undefined';
-
-    if (hasWebCodecs) {
-      let videoEncoder = null;
-      let audioEncoder = null;
-      let exportVideo = null;
-      let muxer = null;
-
-      try {
-        // Step A: Offline 1.0x Audio Encoding (Zero Pitch Distortion)
-        let audioBuffer = null;
-        try {
-          audioBuffer = await getFullFidelityAudioBuffer(state.videoFile || state.videoUrl);
-        } catch (audioErr) {
-          console.warn("Audio decoding error:", audioErr);
-        }
-
-        const hasAudioEncoder = typeof window.AudioEncoder === 'function' && typeof window.AudioData === 'function';
-
-        // Step B: Setup Muxer with Video & Audio Tracks (Strict AVC + FastStart)
-        const muxerOptions = {
-          target: new window.Mp4Muxer.ArrayBufferTarget(),
-          video: {
-            codec: 'avc',
-            width: sourceWidth,
-            height: sourceHeight
-          },
-          fastStart: 'in-memory',
-          firstTimestampBehavior: 'offset'
-        };
-
-        if (audioBuffer && hasAudioEncoder) {
-          muxerOptions.audio = {
-            codec: 'aac',
-            numberOfChannels: audioBuffer.numberOfChannels,
-            sampleRate: audioBuffer.sampleRate
-          };
-        }
-
-        muxer = new window.Mp4Muxer.Muxer(muxerOptions);
-
-        // Step C: Setup Hardware VideoEncoder with AVC format
-        const candidateCodecs = [
-          'avc1.640028', // H.264 High Profile Level 4.0
-          'avc1.4d002a', // H.264 Main Profile Level 4.2
-          'avc1.42E01E'  // H.264 Baseline Level 3.0
-        ];
-
-        let selectedCodec = 'avc1.640028';
-        if (typeof VideoEncoder.isConfigSupported === 'function') {
-          for (const c of candidateCodecs) {
-            try {
-              const testCfg = {
-                codec: c,
-                width: sourceWidth,
-                height: sourceHeight,
-                bitrate: 8_000_000,
-                framerate: fps,
-                hardwareAcceleration: 'prefer-hardware',
-                avc: { format: 'avc' }
-              };
-              const check = await VideoEncoder.isConfigSupported(testCfg);
-              if (check && check.supported) {
-                selectedCodec = c;
-                break;
-              }
-            } catch (e) {}
-          }
-        }
-
-        videoEncoder = new VideoEncoder({
-          output: (chunk, metadata) => {
-            if (!isExportCancelled && muxer) {
-              muxer.addVideoChunk(chunk, metadata);
-            }
-          },
-          error: e => console.error("Hardware VideoEncoder error:", e)
-        });
-        activeVideoEncoder = videoEncoder;
-
-        const videoEncoderConfig = {
-          codec: selectedCodec,
-          width: sourceWidth,
-          height: sourceHeight,
-          bitrate: 8_000_000,
-          framerate: fps,
-          hardwareAcceleration: 'prefer-hardware',
-          avc: { format: 'avc' }
-        };
-        videoEncoder.configure(videoEncoderConfig);
-
-        // Step D: Encode all 1.0x Audio Offline in ~2 Seconds
-        if (audioBuffer && hasAudioEncoder) {
-          audioEncoder = new AudioEncoder({
-            output: (chunk, metadata) => {
-              if (!isExportCancelled && muxer) {
-                muxer.addAudioChunk(chunk, metadata);
-              }
-            },
-            error: e => console.error("Hardware AudioEncoder error:", e)
-          });
-          activeAudioEncoder = audioEncoder;
-
-          audioEncoder.configure({
-            codec: 'mp4a.40.2',
-            sampleRate: audioBuffer.sampleRate,
-            numberOfChannels: audioBuffer.numberOfChannels,
-            bitrate: 192_000
-          });
-
-          // Slice AudioBuffer PCM into 2048-frame planar AudioData chunks with native 1.0x timestamps
-          const totalAudioFrames = audioBuffer.length;
-          const sampleRate = audioBuffer.sampleRate;
-          const channels = audioBuffer.numberOfChannels;
-          const channelDataList = [];
-          for (let c = 0; c < channels; c++) {
-            channelDataList.push(audioBuffer.getChannelData(c));
-          }
-
-          const audioChunkSize = 2048;
-          for (let offset = 0; offset < totalAudioFrames; offset += audioChunkSize) {
-            if (isExportCancelled || state.abortExport) break;
-            const framesInChunk = Math.min(audioChunkSize, totalAudioFrames - offset);
-            const planarData = new Float32Array(framesInChunk * channels);
-            for (let c = 0; c < channels; c++) {
-              planarData.set(channelDataList[c].subarray(offset, offset + framesInChunk), c * framesInChunk);
-            }
-
-            const timestampMicros = Math.round((offset / sampleRate) * 1_000_000);
-            const audioData = new AudioData({
-              format: 'f32-planar',
-              sampleRate: sampleRate,
-              numberOfFrames: framesInChunk,
-              numberOfChannels: channels,
-              timestamp: timestampMicros,
-              data: planarData
-            });
-
-            audioEncoder.encode(audioData);
-            audioData.close();
-
-            // Mandatory backpressure: prevent AudioEncoder queue overflow hang on long videos
-            if (audioEncoder.encodeQueueSize > 12) {
-              while (audioEncoder.encodeQueueSize > 4 && !isExportCancelled && !state.abortExport) {
-                await new Promise(r => setTimeout(r, 10));
-              }
-            }
-
-            // Periodic main-thread yield every 200 chunks to keep UI responsive
-            if ((offset / audioChunkSize) % 200 === 0) {
-              await new Promise(r => setTimeout(r, 0));
-            }
-          }
-        }
-
-        if (isExportCancelled || state.abortExport) {
-          cancelExport();
-          return;
-        }
-
-        // Step E: Setup Attached Fast-Forward Video Element for Decoupled Turbo Frame Capture
-        exportVideo = document.createElement('video');
-        exportVideo.style.cssText = "position: fixed; top: 0; left: 0; width: 320px; height: 180px; opacity: 0.01; pointer-events: none; z-index: -9999;";
-        exportVideo.src = state.videoUrl;
-        exportVideo.muted = true;
-        exportVideo.defaultMuted = true;
-        exportVideo.playsInline = true;
-        exportVideo.crossOrigin = 'anonymous';
-        exportVideo.preload = 'auto';
-        const turboSpeed = 3.5;
-        exportVideo.playbackRate = turboSpeed;
-        document.body.appendChild(exportVideo);
-        activeExportVideo = exportVideo;
-
-        await new Promise((resolve, reject) => {
-          const timeout = setTimeout(() => resolve(), 5000);
-          const onReady = () => {
-            clearTimeout(timeout);
-            exportVideo.removeEventListener('loadeddata', onReady);
-            exportVideo.removeEventListener('canplay', onReady);
-            resolve();
-          };
-          exportVideo.addEventListener('loadeddata', onReady, { once: true });
-          exportVideo.addEventListener('canplay', onReady, { once: true });
-          exportVideo.onerror = (e) => { clearTimeout(timeout); reject(e); };
-          if (exportVideo.readyState >= 2) {
-            clearTimeout(timeout);
-            resolve();
-          } else {
-            exportVideo.load();
-          }
-        });
-
-        try {
-          exportVideo.currentTime = 0;
-          if (exportVideo.currentTime !== 0) {
-            await new Promise(r => {
-              exportVideo.addEventListener('seeked', r, { once: true });
-              setTimeout(r, 200);
-            });
-          }
-        } catch(e) {}
-
-        const totalDuration = (Number.isFinite(exportVideo.duration) && exportVideo.duration > 0)
-          ? exportVideo.duration
-          : (state.videoDuration || 1.0);
-        const totalFrames = Math.max(1, Math.ceil(totalDuration * fps));
-
-        // Step F: Decoupled 3.5x Turbo Frame Capture via 10ms Non-Throttled Timer
-        let usedTurboCapture = false;
-        try {
-          await new Promise(async (resolveCapture, rejectCapture) => {
-            let isCaptureFinished = false;
-            let lastEncodedMediaTime = -1;
-            let lastPtsMicroseconds = -1;
-            let encodedFrameCount = 0;
-            let isProcessingTick = false;
-
-            const finishCapture = () => {
-              if (isCaptureFinished) return;
-              isCaptureFinished = true;
-              if (activeExportTimer) {
-                clearInterval(activeExportTimer);
-                activeExportTimer = null;
-              }
-              if (activeWatchdogTimer) {
-                clearInterval(activeWatchdogTimer);
-                activeWatchdogTimer = null;
-              }
-              try { exportVideo.pause(); } catch(e) {}
-              resolveCapture();
-            };
-
-            exportVideo.onended = () => finishCapture();
-            exportVideo.onerror = (e) => {
-              if (!isCaptureFinished) {
-                isCaptureFinished = true;
-                if (activeExportTimer) {
-                  clearInterval(activeExportTimer);
-                  activeExportTimer = null;
-                }
-                if (activeWatchdogTimer) {
-                  clearInterval(activeWatchdogTimer);
-                  activeWatchdogTimer = null;
-                }
-                rejectCapture(e);
-              }
-            };
-
-            const captureTick = async () => {
-              if (isFinalizingExport || isCaptureFinished || isProcessingTick || isExportCancelled || state.abortExport || (exportAbortController && exportAbortController.signal.aborted)) {
-                if (isExportCancelled || state.abortExport || (exportAbortController && exportAbortController.signal.aborted)) {
-                  finishCapture();
-                }
-                return;
-              }
-
-              isProcessingTick = true;
-              try {
-                const mediaTime = exportVideo.currentTime;
-
-                // Capture and encode frame when mediaTime reaches next (1 / 30) slot
-                if (lastEncodedMediaTime < 0 || mediaTime >= lastEncodedMediaTime + (1 / fps)) {
-                  lastEncodedMediaTime = mediaTime;
-
-                  // 1. Draw decoded video frame FIRST onto 1080p canvas
-                  offCtx.drawImage(exportVideo, 0, 0, sourceWidth, sourceHeight);
-
-                  // 2. Composite styled captions & kinetic animations ON TOP (clearBeforeDraw = false)
-                  renderCaptionsOnContext(offCtx, sourceWidth, sourceHeight, mediaTime, false);
-
-                  // 3. Mirror onto active export modal live preview canvas every 3rd frame
-                  if (encodedFrameCount % 3 === 0 && modalCtx && modalCanvas) {
-                    modalCtx.drawImage(offscreenCanvas, 0, 0, modalCanvas.width, modalCanvas.height);
-                  }
-
-                  // 4. Strict monotonic timestamps and explicit duration to prevent VLC/PotPlayer freeze
-                  let ptsMicroseconds = Math.round(mediaTime * 1_000_000);
-                  if (ptsMicroseconds <= lastPtsMicroseconds) {
-                    ptsMicroseconds = lastPtsMicroseconds + frameDurationMicros;
-                  }
-                  lastPtsMicroseconds = ptsMicroseconds;
-
-                  const frame = new VideoFrame(offscreenCanvas, {
-                    timestamp: ptsMicroseconds,
-                    duration: frameDurationMicros
-                  });
-
-                  // Regular IDR keyframe every 60 frames (~2 seconds)
-                  const isKeyFrame = (encodedFrameCount === 0 || encodedFrameCount % 60 === 0);
-                  videoEncoder.encode(frame, { keyFrame: isKeyFrame });
-                  frame.close();
-                  encodedFrameCount++;
-
-                  // Update progress indicators (in-page bar & modal)
-                  const pct = Math.min(99, Math.round((mediaTime / totalDuration) * 100));
-                  updateExportProgress(pct, mediaTime, totalDuration);
-
-                  // 5. Backpressure Safety: If encoder queue backlog > 8, pause playback until drained <= 2
-                  if (videoEncoder && videoEncoder.encodeQueueSize > 8) {
-                    exportVideo.pause();
-                    while (videoEncoder && videoEncoder.encodeQueueSize > 2 && !isCaptureFinished && !isExportCancelled && !state.abortExport) {
-                      await new Promise(r => setTimeout(r, 10));
-                    }
-                    if (!isCaptureFinished && !isExportCancelled && !state.abortExport && !exportVideo.ended) {
-                      exportVideo.playbackRate = turboSpeed;
-                      try { await exportVideo.play(); } catch(e) {}
-                    }
-                  }
-
-                  // Micro-yield to keep main event loop & UI responsive
-                  if (encodedFrameCount % 12 === 0) {
-                    await new Promise(r => setTimeout(r, 0));
-                  }
-                }
-
-                if (exportVideo.ended || mediaTime >= totalDuration - 0.08) {
-                  finishCapture();
-                }
-              } catch (tickErr) {
-                console.error("Turbo capture tick error:", tickErr);
-                finishCapture();
-              } finally {
-                isProcessingTick = false;
-              }
-            };
-
-            // High-frequency non-throttled 10ms capture loop
-            activeExportTimer = setInterval(captureTick, 10);
-
-            // Watchdog timer: checks every 300ms for stalls, pauses, or completion
-            activeWatchdogTimer = setInterval(() => {
-              if (isFinalizingExport || isCaptureFinished || isExportCancelled || state.abortExport) {
-                if (activeWatchdogTimer) {
-                  clearInterval(activeWatchdogTimer);
-                  activeWatchdogTimer = null;
-                }
-                return;
-              }
-              if (exportVideo.ended || exportVideo.currentTime >= totalDuration - 0.08) {
-                finishCapture();
-              } else if (exportVideo.paused && (!videoEncoder || videoEncoder.encodeQueueSize <= 2) && !exportVideo.ended) {
-                exportVideo.playbackRate = turboSpeed;
-                exportVideo.play().catch(() => {});
-              }
-            }, 300);
-
-            exportVideo.playbackRate = turboSpeed;
-            await exportVideo.play();
-          });
-
-          usedTurboCapture = true;
-        } catch (captureErr) {
-          console.warn("High-speed playback capture had an issue, falling back to seek clock:", captureErr);
-          usedTurboCapture = false;
-        }
-
-        // Fallback frame clock seek loop if continuous turbo playback failed
-        if (!usedTurboCapture && !isExportCancelled && !state.abortExport) {
-          try { exportVideo.pause(); } catch(e) {}
-          exportVideo.currentTime = 0;
-          let lastPtsMicroseconds = -1;
-
-          for (let frameIndex = 0; frameIndex < totalFrames; frameIndex++) {
-            if (isExportCancelled || state.abortExport || (exportAbortController && exportAbortController.signal.aborted)) {
-              break;
-            }
-
-            const t = Math.min(totalDuration, frameIndex * dt);
-            await seekVideo(exportVideo, t, 250);
-
-            if (isExportCancelled || state.abortExport) break;
-
-            while (videoEncoder && videoEncoder.encodeQueueSize > 4) {
-              if (isExportCancelled || state.abortExport) break;
-              await new Promise(resolve => setTimeout(resolve, 10));
-            }
-
-            if (isExportCancelled || state.abortExport) break;
-
-            // Step A & B with clearBeforeDraw = false
-            offCtx.drawImage(exportVideo, 0, 0, sourceWidth, sourceHeight);
-            renderCaptionsOnContext(offCtx, sourceWidth, sourceHeight, t, false);
-
-            if (frameIndex % 3 === 0 && modalCtx && modalCanvas) {
-              modalCtx.drawImage(offscreenCanvas, 0, 0, modalCanvas.width, modalCanvas.height);
-            }
-
-            let ptsMicroseconds = Math.round(t * 1_000_000);
-            if (ptsMicroseconds <= lastPtsMicroseconds) {
-              ptsMicroseconds = lastPtsMicroseconds + frameDurationMicros;
-            }
-            lastPtsMicroseconds = ptsMicroseconds;
-
-            const frame = new VideoFrame(offscreenCanvas, {
-              timestamp: ptsMicroseconds,
-              duration: frameDurationMicros
-            });
-            const isKeyFrame = (frameIndex === 0 || frameIndex % 60 === 0);
-            videoEncoder.encode(frame, { keyFrame: isKeyFrame });
-            frame.close();
-
-            if (frameIndex % 3 === 0) {
-              await new Promise(r => setTimeout(r, 0));
-            }
-
-            const pct = Math.min(99, Math.round(((frameIndex + 1) / totalFrames) * 100));
-            updateExportProgress(pct, t, totalDuration);
-          }
-        }
-
-        if (isExportCancelled || state.abortExport || (exportAbortController && exportAbortController.signal.aborted)) {
-          cancelExport();
-          return;
-        }
-
-        // Finalize hardware encode with strict lock & fail-safe timeouts
-        if (isFinalizingExport) return;
-        isFinalizingExport = true;
-
-        // Immediately stop/kill timers and pause playback video BEFORE flushing encoders
-        if (activeExportTimer) {
-          clearInterval(activeExportTimer);
-          activeExportTimer = null;
-        }
-        if (activeWatchdogTimer) {
-          clearInterval(activeWatchdogTimer);
-          activeWatchdogTimer = null;
-        }
-        try { if (exportVideo) exportVideo.pause(); } catch(e) {}
-
-        updateExportProgress(100, totalDuration, totalDuration);
-        const pText = document.getElementById('burnProgressText');
-        if (pText) pText.textContent = `${getTranslation('burnProgress')} 100% (Finalizing MP4...)`;
-        const mText = document.getElementById('exportModalProgressText');
-        if (mText) mText.textContent = `100% (Finalizing MP4...)`;
-
-        try {
-          const safeFlush = async (encoder, label) => {
-            if (!encoder || encoder.state !== 'configured') return;
-            try {
-              await Promise.race([
-                encoder.flush(),
-                new Promise(resolve => setTimeout(resolve, 2500))
-              ]);
-            } catch (err) {
-              console.warn(label + ' flush warning:', err);
-            }
-          };
-
-          await safeFlush(videoEncoder, 'VideoEncoder');
-          try { if (videoEncoder && videoEncoder.state !== 'closed') videoEncoder.close(); } catch(e) {}
-          activeVideoEncoder = null;
-
-          if (audioEncoder) {
-            await safeFlush(audioEncoder, 'AudioEncoder');
-            try { if (audioEncoder && audioEncoder.state !== 'closed') audioEncoder.close(); } catch(e) {}
-            activeAudioEncoder = null;
-          }
-
-          try {
-            muxer.finalize();
-          } catch (muxErr) {
-            console.warn("muxer.finalize warning:", muxErr);
-          }
-
-          const buffer = muxer && muxer.target && muxer.target.buffer ? muxer.target.buffer : null;
-          if (buffer && buffer.byteLength > 0) {
-            const blob = new Blob([buffer], { type: 'video/mp4' });
-            const cleanName = (state.videoFile ? state.videoFile.name.replace(/\.[^/.]+$/, "") : "video") + "-captions.mp4";
-            triggerDownload(blob, cleanName, 'video/mp4');
-          } else {
-            throw new Error("Muxer buffer empty or invalid");
-          }
-        } catch (finalizeErr) {
-          console.warn("Hardware WebCodecs finalize failed, offering instant .ASS subtitles:", finalizeErr);
-          syncStylingFromDOM();
-          const ass = generateStyledAssSubtitles(state.cues, state.styling, sourceWidth, sourceHeight);
-          triggerDownload(ass, 'captions-styled.ass', 'text/plain;charset=utf-8');
-          showToast("Export completed (Instant .ASS subtitles generated)");
-        } finally {
-          cleanupExportUI();
-        }
-
-      } catch (err) {
-        if (!isExportCancelled && !state.abortExport) {
-          console.warn("Hardware WebCodecs export encountered an issue, falling back to MediaRecorder:", err);
-          if (videoEncoder && videoEncoder.state !== 'closed') {
-            try { videoEncoder.close(); } catch (e) {}
-          }
-          if (audioEncoder && audioEncoder.state !== 'closed') {
-            try { audioEncoder.close(); } catch (e) {}
-          }
-          await fallbackMediaRecorderBurn(video, offscreenCanvas, offCtx, fps, sourceWidth, sourceHeight);
-        }
-      } finally {
-        if (activeExportTimer) {
-          clearInterval(activeExportTimer);
-          activeExportTimer = null;
-        }
-        if (activeWatchdogTimer) {
-          clearInterval(activeWatchdogTimer);
-          activeWatchdogTimer = null;
-        }
-        if (exportVideo && exportVideo.parentNode) {
-          try {
-            exportVideo.pause();
-            exportVideo.removeAttribute('src');
-            exportVideo.load();
-            exportVideo.parentNode.removeChild(exportVideo);
-          } catch(e) {}
-        }
-        activeExportVideo = null;
-      }
-    } else {
-      // Fallback MediaRecorder pipeline
-      await fallbackMediaRecorderBurn(video, offscreenCanvas, offCtx, fps, sourceWidth, sourceHeight);
-    }
-
-    if (!isExportCancelled) {
-      cleanupExportUI();
-    }
-  }
-
-  async function fallbackMediaRecorderBurn(previewVideo, canvas, ctx, fps, sourceWidth, sourceHeight) {
-    const video = previewVideo || document.getElementById('studioVideoPlayer');
-    if (!video) return;
-
-    const stream = canvas.captureStream(fps);
-    let combinedStream = stream;
     try {
-      if (typeof video.captureStream === 'function') {
-        const audioStream = video.captureStream();
-        const aTracks = audioStream.getAudioTracks();
-        if (aTracks.length > 0) {
-          combinedStream = new MediaStream([...stream.getVideoTracks(), aTracks[0]]);
-        }
+      // Snapshot live styling state & ensure Cairo / custom uploaded fonts are ready
+      const currentLiveStyleState = Object.assign({}, syncStylingFromDOM());
+      await waitForFontsReady(1500);
+      if (isExportCancelled || state.abortExport) return;
+
+      // Resolve source File/Blob in RAM
+      let sourceFile = state.videoFile;
+      if (!sourceFile && state.videoUrl) {
+        const res = await fetch(state.videoUrl);
+        sourceFile = await res.blob();
       }
-    } catch(e) {}
 
-    const mime = MediaRecorder.isTypeSupported('video/mp4;codecs=avc1') ? 'video/mp4;codecs=avc1' : (MediaRecorder.isTypeSupported('video/mp4') ? 'video/mp4' : 'video/webm');
-    const recorder = new MediaRecorder(combinedStream, { mimeType: mime, videoBitsPerSecond: 8_000_000 });
-    const chunks = [];
-    recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
-
-    const recordPromise = new Promise(resolve => {
-      recorder.onstop = () => {
-        if (isExportCancelled || state.abortExport) {
-          resolve();
+      // Attempt Tier 1 (Offline Hardware WebCodecs MP4) first
+      let exported = false;
+      let tier1Error = null;
+      try {
+        exported = await exportWithWebCodecsMp4(sourceFile, currentLiveStyleState);
+      } catch (err) {
+        if (isExportCancelled || state.abortExport || (err && err.message === 'EXPORT_CANCELLED')) {
           return;
         }
-        const blob = new Blob(chunks, { type: mime });
-        const ext = mime.includes('mp4') ? 'mp4' : 'webm';
-        const cleanName = (state.videoFile ? state.videoFile.name.replace(/\.[^/.]+$/, "") : "video") + `-captions.${ext}`;
-        triggerDownload(blob, cleanName, mime);
-        resolve();
-      };
-    });
-
-    recorder.start();
-
-    const totalDur = video.duration || state.videoDuration || 1;
-    const dt = 1 / fps;
-    const totalFrames = Math.max(1, Math.ceil(totalDur * fps));
-    const progressFill = document.getElementById('burnProgressFill');
-    const progressText = document.getElementById('burnProgressText');
-
-    for (let frameIndex = 0; frameIndex < totalFrames; frameIndex++) {
-      if (isExportCancelled || state.abortExport) break;
-      const t = Math.min(totalDur, frameIndex * dt);
-      await seekVideo(video, t, 200);
-
-      if (isExportCancelled || state.abortExport) break;
-      ctx.drawImage(video, 0, 0, sourceWidth, sourceHeight);
-      renderCaptionsOnCanvas(ctx, sourceWidth, sourceHeight, t, false);
-
-      if (frameIndex % 3 === 0) {
-        await new Promise(r => setTimeout(r, 0));
+        tier1Error = err;
+        console.warn('Tier 1 WebCodecs MP4 unavailable for this input, routing to Tier 2 Compatibility Mode:', err);
       }
 
-      const pct = Math.min(99, Math.round(((frameIndex + 1) / totalFrames) * 100));
-      if (progressFill) progressFill.style.width = pct + '%';
-      if (progressText) {
-        progressText.textContent = `${getTranslation('burnProgress')} ${pct}% (${t.toFixed(1)}s / ${totalDur.toFixed(1)}s)`;
+      if (isExportCancelled || state.abortExport) return;
+
+      // Seamless automatic Tier 2 fallback (WebM/MKV, Firefox, or unsupported codec)
+      if (!exported) {
+        try {
+          exported = await exportWithMediaRecorderFallback(currentLiveStyleState);
+        } catch (tier2Err) {
+          if (isExportCancelled || state.abortExport) return;
+          const reason = (tier2Err && tier2Err.message)
+            || (tier1Error && tier1Error.message)
+            || getTranslation('exportErrUnsupportedBrowser');
+          console.error('Video export failed across both Tier 1 and Tier 2:', { tier1Error, tier2Err });
+          // Strictly NEVER fall back to silently downloading .srt or .ass!
+          showToast(getTranslation('exportErrorPrefix') + reason, true);
+        }
+      }
+    } catch (unexpectedErr) {
+      if (!isExportCancelled && !state.abortExport) {
+        const reason = (unexpectedErr && unexpectedErr.message) || 'Unknown export error';
+        console.error('Unexpected export error:', unexpectedErr);
+        showToast(getTranslation('exportErrorPrefix') + reason, true);
+      }
+    } finally {
+      if (!isExportCancelled) {
+        cleanupExportUI();
       }
     }
-
-    try { recorder.stop(); } catch(e) {}
-    await recordPromise;
   }
 
   function cleanupExportUI() {
@@ -3540,6 +4062,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     const progressBar = document.getElementById('burnProgressContainer');
     const progressFill = document.getElementById('burnProgressFill');
     const progressText = document.getElementById('burnProgressText');
+    const modalProgressFill = document.getElementById('exportModalProgressFill');
+    const modalProgressBar = document.getElementById('exportModalProgressBar');
+    const modalSpeedText = document.getElementById('exportModalSpeedText');
 
     if (burnBtn) {
       burnBtn.style.display = 'inline-flex';
@@ -3549,7 +4074,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     if (cancelBtn2) cancelBtn2.style.display = 'none';
     if (progressBar) progressBar.style.display = 'none';
     if (progressFill) progressFill.style.width = '0%';
-    if (progressText) progressText.textContent = `${getTranslation('burnProgress')} 0%`;
+    if (progressText) progressText.textContent = `${getTranslation('burnProgress')}0%`;
+    if (modalProgressFill) modalProgressFill.style.width = '0%';
+    if (modalProgressBar) modalProgressBar.setAttribute('aria-valuenow', '0');
+    if (modalSpeedText) modalSpeedText.textContent = '0 fps • 0.0x';
   }
 
   /* ==========================================================================
@@ -3589,13 +4117,25 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     renderTimelineCues();
   }
 
-  function showToast(msg) {
+  function showToast(msg, isError = false) {
     const toast = document.getElementById('toastNotification');
     const text = document.getElementById('toastMessage');
+    const icon = document.getElementById('toastIcon');
     if (!toast || !text) return;
+    if (toastTimeoutId) {
+      clearTimeout(toastTimeoutId);
+      toastTimeoutId = null;
+    }
     text.textContent = msg;
+    toast.classList.toggle('toast-error', !!isError);
+    if (icon) {
+      icon.setAttribute('stroke', isError ? '#ef4444' : '#10b981');
+    }
     toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 3200);
+    toastTimeoutId = setTimeout(() => {
+      toast.classList.remove('show');
+      toastTimeoutId = null;
+    }, isError ? 5200 : 3200);
   }
 
   function setStatus(msg, stepNum) {
@@ -4645,8 +5185,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       });
     }
 
-    // Keyboard Shortcuts: Ctrl+Z / Cmd+Z (Undo) and Ctrl+Y / Cmd+Shift+Z (Redo)
+    // Keyboard Shortcuts: Escape (Cancel active export), Ctrl+Z / Cmd+Z (Undo) and Ctrl+Y / Cmd+Shift+Z (Redo)
     document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && state.isExporting) {
+        e.preventDefault();
+        cancelExport();
+        return;
+      }
       if ((e.ctrlKey || e.metaKey) && (e.key === 'z' || e.key === 'Z')) {
         if (e.shiftKey) {
           const next = history.redo();
