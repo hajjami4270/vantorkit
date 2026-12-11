@@ -6,75 +6,43 @@
   <meta name="robots" content="noindex, nofollow">
   <script src="../i18n-bootstrap.js"></script>
 
-  <title>Auto Captions &amp; Subtitle Studio – Privacy-First Video Captioning</title>
-  <meta name="description" content="Generate animated karaoke subtitles, perform forced alignment on video transcripts, and burn MP4 captions client-side without cloud transmission.">
-  <meta name="keywords" content="auto captions, video subtitles, forced alignment, karaoke subtitles, burn subtitles mp4, client-side captions, tiktok captions, srt generator, vantorkit">
+  <title>Auto Captions &amp; Pro NLE Subtitle Studio – VantorKit</title>
+  <meta name="description" content="Pro browser-based NLE subtitle studio with GPU WebCodecs MP4 burn-in, multi-track waveform timeline, cinema color grading, forced alignment, and 100% client-side privacy.">
+  <meta name="keywords" content="auto captions, video subtitles, forced alignment, karaoke subtitles, burn subtitles mp4, client-side captions, browser video editor, srt generator, vantorkit">
   <link rel="canonical" href="https://vantorkit.com/tools/auto-captions.html">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../sidebar.css">
 
   <!-- Open Graph / Social Meta -->
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://vantorkit.com/og-image.svg">
-  <meta property="og:title" content="Auto Captions &amp; Subtitle Studio – VantorKit">
-  <meta property="og:description" content="Generate animated karaoke subtitles and burn captions directly in your browser without uploading your video.">
+  <meta property="og:title" content="Auto Captions &amp; Pro Subtitle Studio – VantorKit">
+  <meta property="og:description" content="Generate, style, grade, and burn animated captions into 1080p/4K MP4 video directly in your browser.">
   <meta property="og:url" content="https://vantorkit.com/tools/auto-captions.html">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Auto Captions &amp; Subtitle Studio | VantorKit">
-  <meta name="twitter:description" content="Client-side video captioning with forced alignment, karaoke animations, and zero server transmission.">
+  <meta name="twitter:title" content="Auto Captions &amp; Pro Subtitle Studio | VantorKit">
+  <meta name="twitter:description" content="Zero-backend browser NLE captioning studio with GPU WebCodecs MP4 burn-in.">
 
-  <!-- Google Fonts -->
+  <!-- Optional Creative Display Fonts for Subtitles (UI Chrome uses self-hosted Inter/Cairo/JetBrains Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Bebas+Neue&family=Inter:wght@400;600;700&family=Montserrat:wght@500;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Structured Data: WebApplication & FAQPage -->
+  <!-- Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebApplication",
-        "name": "VantorKit Auto Captions & Subtitle Studio",
+        "name": "VantorKit Auto Captions & Pro NLE Subtitle Studio",
         "url": "https://vantorkit.com/tools/auto-captions.html",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any",
         "browserRequirements": "Requires JavaScript, HTML5 Canvas, Web Audio API, and WebCodecs.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "description": "Client-side private video captioning studio with in-browser speech recognition, transcript forced alignment, customizable word-level karaoke styling, and pure-JS MP4 video burn-in."
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Are my video files or transcripts uploaded to any remote server?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. All audio extraction, AI speech recognition, sequence alignment, and video encoding occur 100% locally in your browser memory (volatile RAM). Zero video, audio, or transcript data is ever transmitted across the internet."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How does forced alignment differ from standard speech-to-text?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Forced alignment treats your pasted script as the absolute ground truth. Instead of letting speech recognition misspell names or jargon, dynamic programming aligns the acoustic timestamps directly to your exact words."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What subtitle formats can I export?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "You can instantly export standard SubRip (.SRT), WebVTT (.VTT), and Advanced SubStation Alpha (.ASS) files, or burn the styled animated captions directly into a downloadable MP4 video."
-            }
-          }
-        ]
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Client-side private NLE video captioning studio with GPU WebCodecs MP4 burn-in, interactive waveform timeline, cinema color grading, watermarks, and forced alignment."
       }
     ]
   }
@@ -82,484 +50,427 @@
 
   <style>
     :root {
-      --bg: #020617;
-      --card-bg: #0f172a;
-      --card-border: #1e293b;
-      --card-hover: #1e293b;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --accent: #06b6d4;
-      --accent-glow: rgba(6, 182, 212, 0.25);
-      --badge-bg: #1e293b;
-      --badge-text: #38bdf8;
-      --success: #10b981;
-      --danger: #ef4444;
-      --warning: #f59e0b;
+      --canvas: #08090B;
+      --bg: #08090B;
+      --panel: #111318;
+      --panel-deep: #0B0D11;
+      --surface-1: rgba(255, 255, 255, 0.03);
+      --surface-2: rgba(255, 255, 255, 0.055);
+      --surface-3: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #F1F2F4;
+      --text-main: #F1F2F4;
+      --text-secondary: #A1A6AE;
+      --text-muted: #7C828B;
+      --accent: #7C7FF2;
+      --accent-hover: #8E91F5;
+      --accent-cyan: #22D3EE;
+      --accent-glow: rgba(124, 127, 242, 0.24);
+      --success: #34D399;
+      --danger: #F87171;
+      --warning: #FBBF24;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 14px;
+      --nav-h: 56px;
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-ar: 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html {
+      font-family: var(--font-sans);
+      background: var(--canvas);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    html[lang="ar"], html[dir="rtl"] {
+      font-family: var(--font-ar);
     }
 
     body {
-      background-color: var(--bg);
-      background-image: 
-        radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.12) 0%, transparent 60%),
-        radial-gradient(circle at 85% 25%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
-        radial-gradient(circle at 15% 45%, rgba(168, 85, 247, 0.06) 0%, transparent 45%);
-      background-attachment: fixed;
-      color: var(--text-main);
+      background: var(--canvas);
+      color: var(--text-primary);
+      font-family: inherit;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      line-height: 1.5;
+      line-height: 1.45;
+      overflow-x: clip;
     }
 
-    /* Top Navigation */
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ======================================================================
+       TOP NLE COMMAND BAR (56px Sticky)
+       ====================================================================== */
     .top-nav {
-      height: 70px;
-      border-bottom: 1px solid var(--card-border);
+      height: var(--nav-h);
+      min-height: var(--nav-h);
+      border-bottom: 1px solid var(--border);
+      background: rgba(8, 9, 11, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 1.5rem;
-      background: rgba(2, 6, 23, 0.85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      padding: 0 14px;
+      gap: 10px;
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 200;
+      flex-shrink: 0;
+    }
+
+    .nav-left, .nav-center, .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
     }
 
     .back-link {
       display: inline-flex;
       align-items: center;
-      gap: .5rem;
-      color: var(--text-muted);
+      gap: 6px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-1);
+      color: var(--text-secondary);
       text-decoration: none;
-      font-size: .88rem;
-      font-weight: 600;
-      transition: all .2s ease;
-      padding: 6px 12px;
-      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
     }
     .back-link:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
     }
 
-    .nav-brand {
-      display: flex;
+    .nle-brand-pill {
+      display: inline-flex;
       align-items: center;
-      gap: .65rem;
-      text-decoration: none;
-      color: #fff;
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: -.02em;
+      gap: 7px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      white-space: nowrap;
     }
-    .nav-brand svg {
-      width: 32px;
-      height: 32px;
-      filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.4));
+    .nle-brand-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
     }
-    .nav-brand span span { color: var(--accent); }
+
+    .nle-specs-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      max-width: 300px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nle-autosave-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      padding: 0 8px;
+      white-space: nowrap;
+    }
+    .nle-autosave-pill.saved {
+      color: var(--success);
+    }
+
+    .nle-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+    .nle-icon-btn:hover:not(:disabled) {
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    .nle-icon-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+    .nle-icon-btn.active {
+      background: rgba(124, 127, 242, 0.16);
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .nle-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      background: var(--text-primary);
+      color: var(--canvas);
+      border: 1px solid transparent;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 150ms ease, transform 150ms ease;
+    }
+    .nle-cta-btn:hover:not(:disabled) {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
 
     /* Language Dropdown */
     .lang-dropdown { position: relative; }
     .lang-btn {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: .5rem;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      color: var(--text-main);
-      padding: .45rem .85rem;
-      border-radius: 999px;
+      gap: 6px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 500;
       cursor: pointer;
-      font-size: .84rem;
-      font-weight: 600;
-      transition: all .2s ease;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
     }
     .lang-btn:hover {
-      border-color: var(--accent);
-      background: var(--card-hover);
-      box-shadow: 0 0 12px var(--accent-glow);
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
     }
     .lang-menu {
       position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
-      width: 180px;
-      background: #0f172a;
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: .4rem;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, .6);
+      top: calc(100% + 6px);
+      inset-inline-end: 0;
+      width: 168px;
+      background: var(--panel);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
       display: none;
       flex-direction: column;
       gap: 2px;
-      z-index: 1000;
+      z-index: 500;
     }
     .lang-menu.show { display: flex; }
     .lang-option {
       background: transparent;
       border: none;
-      color: var(--text-muted);
-      padding: .5rem .75rem;
-      text-align: left;
-      border-radius: 8px;
+      color: var(--text-secondary);
+      padding: 7px 10px;
+      text-align: start;
+      border-radius: 7px;
       cursor: pointer;
-      font-size: .85rem;
+      font-size: 0.82rem;
       font-weight: 500;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: all .15s ease;
+      transition: background-color 140ms ease, color 140ms ease;
     }
     .lang-option:hover {
-      background: rgba(255, 255, 255, 0.06);
-      color: #fff;
+      background: var(--surface-2);
+      color: var(--text-primary);
     }
 
-    /* Main Container */
-    .main-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 2.5rem 1.5rem 4rem;
+    /* ======================================================================
+       PART 2: PRO NLE INDEPENDENT SPLIT-PANE WORKSPACE (DESKTOP >= 1024px)
+       ====================================================================== */
+    .nle-shell {
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - var(--nav-h));
+      min-height: 540px;
+      width: 100%;
+      overflow: hidden;
+      background: var(--canvas);
+      position: relative;
+    }
+
+    .nle-main-split {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: row;
+      overflow: hidden;
       width: 100%;
     }
 
-    .tool-header-block {
-      text-align: center;
-      margin-bottom: 2.5rem;
-    }
-    .privacy-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      background: rgba(6, 182, 212, 0.1);
-      border: 1px solid rgba(6, 182, 212, 0.25);
-      color: var(--accent);
-      font-size: .82rem;
-      font-weight: 700;
-      padding: 4px 14px;
-      border-radius: 999px;
-      margin-bottom: 1rem;
-      letter-spacing: .02em;
-    }
-    h1 {
-      font-size: 2.4rem;
-      font-weight: 800;
-      color: #fff;
-      letter-spacing: -.03em;
-      margin-bottom: .75rem;
-      line-height: 1.2;
-    }
-    .tool-subtitle {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    /* Workspace Grid */
-    .workspace-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      padding: 2rem;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
-      margin-bottom: 2rem;
-    }
-
-    /* Dropzone */
-    .auto-captions-dropzone {
-      border: 2px dashed rgba(6, 182, 212, 0.35);
-      background: rgba(2, 6, 23, 0.6);
-      border-radius: 16px;
-      padding: 2.5rem 1.5rem;
-      text-align: center;
-      cursor: pointer;
-      transition: all .2s ease;
+    /* LEFT PANE: PINNED VIDEO STAGE (NEVER SCROLLS OUT OF VIEW) */
+    .nle-stage-pane {
+      flex: 1 1 auto;
+      min-width: 340px;
+      min-height: 0;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: .75rem;
-    }
-    .auto-captions-dropzone:hover, .auto-captions-dropzone.drag-active {
-      border-color: var(--accent);
-      background: rgba(6, 182, 212, 0.05);
-      box-shadow: 0 0 24px var(--accent-glow);
-    }
-    .dropzone-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 14px;
-      background: rgba(6, 182, 212, 0.12);
-      border: 1px solid rgba(6, 182, 212, 0.3);
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .dropzone-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #fff;
-    }
-    .dropzone-subtitle {
-      font-size: .86rem;
-      color: var(--text-muted);
-      max-width: 480px;
-    }
-    .dropzone-actions {
-      display: flex;
-      gap: .75rem;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-top: .5rem;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
-      color: #fff;
-      border: none;
-      padding: .65rem 1.4rem;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: .9rem;
-      cursor: pointer;
-      transition: all .2s ease;
-      box-shadow: 0 4px 14px rgba(6, 182, 212, 0.35);
-    }
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(6, 182, 212, 0.5);
-    }
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--card-border);
-      color: var(--text-main);
-      padding: .65rem 1.25rem;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: .9rem;
-      cursor: pointer;
-      transition: all .2s ease;
-    }
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.2);
+      background: radial-gradient(60% 45% at 50% 0%, rgba(124, 127, 242, 0.08) 0%, transparent 70%), #050608;
+      overflow: hidden;
+      position: relative;
     }
 
-    .dropzone-privacy-badge {
-      font-size: .8rem;
-      color: var(--success);
-      margin-top: .5rem;
-      font-weight: 600;
-    }
-
-    .video-specs-readout {
-      background: rgba(6, 182, 212, 0.08);
-      border: 1px solid rgba(6, 182, 212, 0.25);
-      border-radius: 10px;
-      padding: .65rem 1rem;
-      font-size: .88rem;
-      font-family: 'JetBrains Mono', monospace;
-      color: #38bdf8;
-      margin-top: 1rem;
-      display: none;
-    }
-
-    .warning-banner {
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      color: #fbbf24;
-      border-radius: 10px;
-      padding: .75rem 1rem;
-      font-size: .86rem;
-      margin-top: 1rem;
-      display: none;
-    }
-
-    /* Step 2: Transcript & Model Card */
-    .step-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 1.5rem;
-      margin-top: 1.5rem;
-    }
-    .transcript-box {
-      display: flex;
-      flex-direction: column;
-      gap: .75rem;
-    }
-    .box-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: #fff;
-    }
-    .box-desc {
-      font-size: .84rem;
-      color: var(--text-muted);
-    }
-    textarea.transcript-textarea {
-      width: 100%;
-      height: 180px;
-      background: rgba(2, 6, 23, 0.7);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 1rem;
-      color: #fff;
-      font-size: .92rem;
-      line-height: 1.6;
-      resize: vertical;
-      outline: none;
-    }
-    textarea.transcript-textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 12px var(--accent-glow);
-    }
-
-    /* Model Control Card */
-    .model-card {
-      background: rgba(2, 6, 23, 0.7);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: .85rem;
-    }
-    .model-card-header {
+    .stage-toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(17, 19, 24, 0.72);
+      flex-shrink: 0;
+      flex-wrap: wrap;
     }
-    .status-badge {
-      font-size: .76rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-    .status-ready { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
-    .status-cached { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
-
-    .control-row {
+    .stage-toolbar-group {
       display: flex;
-      flex-direction: column;
-      gap: .35rem;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
-    .control-label {
-      font-size: .84rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-    select.studio-select, input.studio-input {
-      background: #0f172a;
-      border: 1px solid var(--card-border);
-      border-radius: 8px;
-      padding: .55rem .85rem;
-      color: #fff;
-      font-size: .88rem;
+
+    .stage-select {
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 7px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-size: 0.76rem;
+      font-weight: 500;
       outline: none;
-    }
-    select.studio-select:focus { border-color: var(--accent); }
-
-    .btn-sync {
-      background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
-      color: #fff;
-      border: none;
-      padding: .85rem 1.5rem;
-      border-radius: 12px;
-      font-weight: 800;
-      font-size: 1rem;
       cursor: pointer;
-      width: 100%;
-      margin-top: .5rem;
-      box-shadow: 0 6px 20px rgba(6, 182, 212, 0.4);
-      transition: all .2s ease;
     }
-    .btn-sync:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 25px rgba(6, 182, 212, 0.6);
-    }
-    .btn-sync:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
+    .stage-select:focus { border-color: var(--accent); }
 
-    /* Progress & Status */
-    .studio-status-box {
-      background: rgba(6, 182, 212, 0.08);
-      border: 1px solid rgba(6, 182, 212, 0.25);
-      border-radius: 12px;
-      padding: .85rem 1.25rem;
-      display: none;
-      align-items: center;
-      gap: .75rem;
-      margin-top: 1rem;
-      font-size: .9rem;
-      color: #38bdf8;
-      font-weight: 600;
-    }
-    .spinner {
-      width: 18px;
-      height: 18px;
-      border: 2px solid rgba(56, 189, 248, 0.3);
-      border-top-color: #38bdf8;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* Studio Section */
-    .studio-workspace {
-      display: none;
-      margin-top: 2rem;
-    }
-    .studio-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 1.5rem;
-    }
-
-    /* Video Player & Canvas Preview */
-    .studio-preview-card {
-      background: #020617;
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 1rem;
+    /* FULLSCREEN-CAPABLE STAGE WRAPPER (HOLDS VIDEO + CAPTION CANVAS + TRANSPORT) */
+    .nle-stage-viewport {
+      flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1rem;
+      justify-content: center;
+      padding: 12px 16px 10px;
+      position: relative;
+      overflow: hidden;
+      background: #050608;
     }
+
+    .nle-stage-viewport:fullscreen,
+    .nle-stage-viewport:-webkit-full-screen {
+      background: #000000;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+    }
+    .nle-stage-viewport:fullscreen .video-canvas-wrapper,
+    .nle-stage-viewport:-webkit-full-screen .video-canvas-wrapper {
+      max-width: 100vw !important;
+      max-height: calc(100vh - 56px) !important;
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
+    }
+    .nle-stage-viewport:fullscreen .cinema-transport-bar,
+    .nle-stage-viewport:-webkit-full-screen .cinema-transport-bar {
+      max-width: 100%;
+      width: 100%;
+      border-radius: 0;
+      border-inline: none;
+      border-bottom: none;
+      background: rgba(8, 9, 11, 0.92);
+    }
+
     .video-canvas-wrapper {
       position: relative;
       width: 100%;
-      max-width: 540px;
+      height: 100%;
+      max-width: 100%;
+      max-height: calc(100% - 54px);
       aspect-ratio: 16 / 9;
       background: #000;
       border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 1;
     }
     .video-canvas-wrapper[data-aspect="9:16"] {
       aspect-ratio: 9 / 16;
-      max-width: 320px;
+      width: auto;
+      height: 100%;
     }
     .video-canvas-wrapper[data-aspect="1:1"] {
       aspect-ratio: 1 / 1;
-      max-width: 420px;
+      width: auto;
+      height: 100%;
     }
     .video-canvas-wrapper[data-aspect="4:5"] {
       aspect-ratio: 4 / 5;
-      max-width: 360px;
+      width: auto;
+      height: 100%;
     }
+    .video-canvas-wrapper[data-aspect="16:9"] {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      height: auto;
+      max-height: calc(100% - 54px);
+    }
+
     video#studioVideoPlayer {
       width: 100%;
       height: 100%;
@@ -567,487 +478,988 @@
       display: block;
       position: relative;
       z-index: 1;
-      pointer-events: auto !important;
+      background: #000;
     }
+
     canvas#studioCaptionCanvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      pointer-events: none !important;
       z-index: 10;
+      cursor: grab;
+      touch-action: none;
+    }
+    canvas#studioCaptionCanvas.dragging-caption {
+      cursor: grabbing;
     }
 
-    /* Safe Zones Overlay */
+    /* Magnetic Snap Guides (Shown while dragging caption near center) */
+    .snap-guide {
+      position: absolute;
+      pointer-events: none;
+      z-index: 14;
+      opacity: 0;
+      transition: opacity 90ms ease;
+    }
+    .snap-guide.active { opacity: 1; }
+    .snap-guide-v {
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      border-left: 1px dashed var(--accent-cyan);
+      box-shadow: 0 0 8px rgba(34, 211, 238, 0.6);
+    }
+    .snap-guide-h {
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      border-top: 1px dashed var(--accent-cyan);
+      box-shadow: 0 0 8px rgba(34, 211, 238, 0.6);
+    }
+
+    /* Platform Safe-Zone Overlay (Visual guide only — NEVER burned into MP4) */
     .safe-zone-overlay {
       position: absolute;
-      top: 10%;
-      bottom: 22%;
-      left: 6%;
-      right: 18%;
-      border: 1px dashed rgba(6, 182, 212, 0.4);
+      inset: 0;
       pointer-events: none;
+      z-index: 12;
       display: none;
     }
-    .video-canvas-wrapper[data-aspect="9:16"] .safe-zone-overlay {
+    .safe-zone-overlay.visible { display: block; }
+    .safe-zone-box {
+      position: absolute;
+      top: 8%;
+      bottom: 18%;
+      left: 6%;
+      right: 16%;
+      border: 1px dashed rgba(34, 211, 238, 0.55);
+      border-radius: 8px;
+      background: transparent;
+    }
+    .safe-zone-overlay[data-mode="16:9"] .safe-zone-box,
+    .safe-zone-overlay[data-mode="original"] .safe-zone-box {
+      top: 6%;
+      bottom: 12%;
+      left: 5%;
+      right: 5%;
+    }
+    .safe-zone-overlay[data-mode="1:1"] .safe-zone-box {
+      top: 8%;
+      bottom: 14%;
+      left: 8%;
+      right: 8%;
+    }
+    .safe-zone-label {
+      position: absolute;
+      top: 6px;
+      inset-inline-start: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--accent-cyan);
+      background: rgba(8, 9, 11, 0.72);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+    .safe-zone-ui-hint {
+      position: absolute;
+      right: 3%;
+      bottom: 22%;
+      width: 10%;
+      height: 36%;
+      border: 1px dashed rgba(248, 113, 113, 0.45);
+      background: rgba(248, 113, 113, 0.08);
+      border-radius: 8px;
+      display: none;
+    }
+    .safe-zone-overlay[data-mode="9:16"] .safe-zone-ui-hint {
       display: block;
     }
 
-    /* Styling Controls Tab Panel */
-    .studio-controls-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 1.5rem;
+    /* Empty Stage Dropzone Overlay (Hidden once video loads) */
+    .stage-empty-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 40%, rgba(124, 127, 242, 0.08), rgba(8, 9, 11, 0.94));
+      cursor: pointer;
     }
-    .control-grid-2col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
+    .stage-empty-overlay.hidden { display: none; }
+    .stage-empty-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stage-empty-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .stage-empty-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      max-width: 360px;
     }
 
-    /* Animation & Motion FX Panel */
-    .motion-fx-panel {
-      background: rgba(2, 6, 23, 0.65);
-      border: 1px solid rgba(6, 182, 212, 0.28);
-      border-radius: 12px;
-      padding: 1.15rem;
+    /* Custom Cinema Transport Bar (Works in Normal, Theater & Fullscreen!) */
+    .cinema-transport-bar {
+      width: 100%;
+      max-width: 960px;
+      height: 46px;
+      margin-top: 8px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: rgba(17, 19, 24, 0.92);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+    .transport-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .transport-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--border);
+    }
+    .transport-btn.play-primary {
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+    }
+    input[type="range"].transport-seek {
+      flex: 1 1 auto;
+      width: auto;
+      height: 5px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      min-width: 120px;
+    }
+    .transport-time {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      direction: ltr;
+      unicode-bidi: isolate;
+      min-width: 98px;
+      text-align: center;
+    }
+    input[type="range"].transport-vol {
+      width: 68px;
+      flex: 0 0 68px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* DRAGGABLE VERTICAL SPLIT RESIZER */
+    .nle-resizer {
+      width: 6px;
+      background: transparent;
+      cursor: col-resize;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-inline-start: 1px solid var(--border);
+      transition: background-color 140ms ease;
+    }
+    .nle-resizer:hover,
+    .nle-resizer.resizing {
+      background: rgba(124, 127, 242, 0.25);
+    }
+    .nle-resizer::after {
+      content: '';
+      width: 2px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--border-strong);
+    }
+
+    /* RIGHT PANE: INDEPENDENT SCROLLABLE INSPECTOR */
+    .nle-inspector-pane {
+      width: 440px;
+      min-width: 320px;
+      max-width: 620px;
+      height: 100%;
       display: flex;
       flex-direction: column;
-      gap: 0.95rem;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+      background: var(--panel);
+      overflow: hidden;
+      flex-shrink: 0;
     }
-    .motion-fx-header {
+
+    /* Modern Accessible Tablist (Single Row, Border Indicator) */
+    .inspector-tablist {
+      display: flex;
+      align-items: stretch;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel-deep);
+      padding: 0 8px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .inspector-tablist::-webkit-scrollbar { display: none; }
+
+    .inspector-tab {
+      position: relative;
+      flex: 1 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 44px;
+      padding: 0 10px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 150ms ease, background-color 150ms ease;
+    }
+    .inspector-tab:hover {
+      color: var(--text-primary);
+      background: var(--surface-1);
+    }
+    .inspector-tab[aria-selected="true"] {
+      color: var(--text-primary);
+    }
+    .inspector-tab[aria-selected="true"]::after {
+      content: '';
+      position: absolute;
+      inset: auto 8px 0 8px;
+      border-block-end: 2px solid var(--accent);
+    }
+
+    /* Independent Scroll Container — NEVER moves the pinned video stage */
+    .nle-inspector-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+    .nle-inspector-scroll::-webkit-scrollbar { width: 6px; }
+    .nle-inspector-scroll::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+    }
+
+    .inspector-tabpanel[hidden] {
+      display: none !important;
+    }
+    .inspector-panel-inner {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Inspector Cards & Controls */
+    .insp-card {
+      background: var(--panel-deep);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .insp-card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      padding-bottom: .6rem;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .motion-title {
-      font-size: .92rem;
-      font-weight: 700;
-      color: #fff;
-      display: flex;
+    .insp-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: inline-flex;
       align-items: center;
       gap: 6px;
     }
-    .motion-title svg {
-      color: var(--accent);
+    .insp-desc {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
     }
 
-    /* Color picker button */
+    .control-grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .control-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+    .control-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .control-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .control-val {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      direction: ltr;
+    }
+
+    select.studio-select, input.studio-input {
+      width: 100%;
+      height: 36px;
+      background: #161920;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0 10px;
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      outline: none;
+    }
+    select.studio-select:focus, input.studio-input:focus {
+      border-color: var(--accent);
+    }
+
+    textarea.transcript-textarea {
+      width: 100%;
+      min-height: 128px;
+      background: #0D0F14;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      resize: vertical;
+      outline: none;
+    }
+    textarea.transcript-textarea:focus { border-color: var(--accent); }
+
     input[type="color"] {
       -webkit-appearance: none;
-      border: none;
+      border: 1px solid var(--border);
       width: 100%;
-      height: 38px;
-      border-radius: 8px;
+      height: 34px;
+      border-radius: var(--radius-sm);
       cursor: pointer;
-      background: #0f172a;
+      background: #161920;
+      padding: 2px;
     }
-
-    /* Range slider */
     input[type="range"] {
       width: 100%;
       accent-color: var(--accent);
+      cursor: pointer;
     }
 
-    /* Timeline Cues List */
-    .timeline-cues-container {
-      max-height: 280px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: .65rem;
-      padding-right: .5rem;
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: 1px solid transparent;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 150ms ease, transform 150ms ease;
     }
-    .timeline-cue-item {
-      background: rgba(2, 6, 23, 0.7);
-      border: 1px solid var(--card-border);
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-3);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-sync {
+      background: linear-gradient(135deg, #6366F1 0%, #7C7FF2 100%);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 14px;
       border-radius: 10px;
-      padding: .75rem;
-      display: flex;
-      flex-direction: column;
-      gap: .45rem;
-      transition: all .2s ease;
+      font-weight: 600;
+      font-size: 0.86rem;
       cursor: pointer;
-    }
-    .timeline-cue-item:hover {
-      border-color: rgba(6, 182, 212, 0.4);
-    }
-    .timeline-cue-item.active-cue {
-      border-color: var(--accent);
-      background: rgba(6, 182, 212, 0.08);
-      box-shadow: 0 0 16px rgba(6, 182, 212, 0.2);
-    }
-    .cue-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .cue-time-badges {
-      display: flex;
-      align-items: center;
-      gap: .4rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: .8rem;
-    }
-    .cue-time-pill {
-      background: rgba(56, 189, 248, 0.1);
-      color: #38bdf8;
-      padding: 2px 6px;
-      border-radius: 4px;
-      border: 1px solid rgba(56, 189, 248, 0.2);
-    }
-    .cue-dur-tag {
-      color: var(--text-muted);
-      font-size: .75rem;
-    }
-    .cue-actions {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .cue-btn-nudge, .cue-btn-split, .cue-btn-delete {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--card-border);
-      color: var(--text-muted);
-      border-radius: 4px;
-      padding: 2px 6px;
-      font-size: .72rem;
-      cursor: pointer;
-    }
-    .cue-btn-nudge:hover, .cue-btn-split:hover {
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.3);
-    }
-    .cue-btn-delete:hover {
-      color: var(--danger);
-      border-color: var(--danger);
-    }
-    .cue-text-input {
       width: 100%;
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid var(--card-border);
-      border-radius: 6px;
-      padding: .45rem .65rem;
-      color: #fff;
-      font-size: .86rem;
-      outline: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 150ms ease, transform 150ms ease;
     }
-    .cue-text-input:focus {
+    .btn-sync:hover:not(:disabled) {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+    .btn-sync:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Compact Dropzone in Text & Sync Tab */
+    .auto-captions-dropzone {
+      border: 1px dashed var(--border-strong);
+      background: var(--surface-1);
+      border-radius: 10px;
+      padding: 14px 12px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+    .auto-captions-dropzone:hover, .auto-captions-dropzone.drag-active {
       border-color: var(--accent);
+      background: rgba(124, 127, 242, 0.08);
     }
+    .dropzone-title { font-size: 0.84rem; font-weight: 600; color: var(--text-primary); }
+    .dropzone-subtitle { font-size: 0.72rem; color: var(--text-muted); }
+    .dropzone-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
+    .dropzone-privacy-badge { font-size: 0.71rem; color: var(--success); font-weight: 500; }
 
-    /* Tap to Sync Panel */
-    .tap-sync-panel {
-      margin-top: 1rem;
-      background: rgba(2, 6, 23, 0.7);
-      border: 1px solid rgba(6, 182, 212, 0.3);
-      border-radius: 12px;
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: .75rem;
-    }
-    .tap-sync-header {
-      display: flex;
-      flex-direction: column;
-      gap: .35rem;
-    }
-    .tap-sync-title-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: .5rem;
-      flex-wrap: wrap;
-    }
-    .tap-sync-preview-box {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px dashed rgba(6, 182, 212, 0.4);
-      border-radius: 8px;
-      padding: .65rem .85rem;
-      color: #38bdf8;
-      font-size: .86rem;
-      min-height: 42px;
-      display: flex;
-      align-items: center;
-    }
-    .tap-sync-actions {
-      display: flex;
-      align-items: center;
-      gap: .65rem;
-      flex-wrap: wrap;
-    }
-    .btn-tap-space {
-      background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
-      font-weight: 800;
-      letter-spacing: .02em;
-    }
-
-    /* Cue Confidence Badges */
-    .cue-conf-badge {
-      font-size: .72rem;
-      padding: 2px 7px;
+    .status-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-weight: 700;
-      letter-spacing: .02em;
+      white-space: nowrap;
     }
-    .conf-high {
-      background: rgba(16, 185, 129, 0.15);
-      color: #10b981;
-      border: 1px solid rgba(16, 185, 129, 0.3);
+    .status-ready { background: rgba(124, 127, 242, 0.14); color: #A5B4FC; border: 1px solid rgba(124, 127, 242, 0.3); }
+    .status-cached { background: rgba(52, 211, 153, 0.14); color: var(--success); border: 1px solid rgba(52, 211, 153, 0.3); }
+
+    .warning-banner {
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      color: var(--warning);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      display: none;
     }
-    .conf-med {
-      background: rgba(245, 158, 11, 0.15);
-      color: #f59e0b;
-      border: 1px solid rgba(245, 158, 11, 0.3);
+    .studio-status-box {
+      background: rgba(124, 127, 242, 0.1);
+      border: 1px solid rgba(124, 127, 242, 0.3);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-primary);
     }
-    .conf-low {
-      background: rgba(239, 68, 68, 0.15);
-      color: #ef4444;
-      border: 1px solid rgba(239, 68, 68, 0.3);
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(124, 127, 242, 0.3);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Tap-to-Sync Compact Panel */
+    .tap-sync-preview-box {
+      background: var(--surface-1);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      color: var(--accent-cyan);
+      font-size: 0.78rem;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+    }
+    .tap-sync-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* Color Preset Pills & Corner Grid */
+    .preset-pills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+    .preset-pill-btn {
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: center;
+      transition: all 140ms ease;
+    }
+    .preset-pill-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    .preset-pill-btn.active {
+      background: rgba(124, 127, 242, 0.16);
+      border-color: var(--accent);
+      color: var(--text-primary);
     }
 
-    /* Global Timeline Shift Toolbar */
+    /* Timeline Cues List inside Text & Sync Tab */
     .timeline-shift-toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(15, 23, 42, 0.7);
-      border: 1px solid var(--card-border);
-      border-radius: 8px;
-      padding: .4rem .65rem;
-      font-size: .8rem;
-      gap: .5rem;
-      flex-wrap: wrap;
-      margin-top: .4rem;
-      margin-bottom: .4rem;
-    }
-    .shift-toolbar-label {
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: .78rem;
-    }
-    .shift-btn-group {
-      display: flex;
-      align-items: center;
-      gap: 4px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
+    .shift-toolbar-label { font-size: 0.72rem; color: var(--text-secondary); font-weight: 500; }
+    .shift-btn-group { display: flex; gap: 4px; flex-wrap: wrap; }
     .btn-shift-step {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--card-border);
-      color: var(--text-main);
-      border-radius: 4px;
-      padding: 3px 8px;
-      font-size: .74rem;
-      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 5px;
+      padding: 2px 6px;
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
       cursor: pointer;
-      font-family: 'JetBrains Mono', monospace;
-      transition: all .15s ease;
     }
-    .btn-shift-step:hover {
-      background: rgba(6, 182, 212, 0.2);
-      border-color: var(--accent);
-      color: #fff;
-    }
+    .btn-shift-step:hover { border-color: var(--accent); }
 
-    /* Export Section */
+    .timeline-cues-container {
+      max-height: 260px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-inline-end: 4px;
+    }
+    .timeline-cue-item {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+    .timeline-cue-item:hover { border-color: var(--border-strong); }
+    .timeline-cue-item.active-cue {
+      border-color: var(--accent);
+      background: rgba(124, 127, 242, 0.08);
+    }
+    .cue-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .cue-time-badges { display: flex; align-items: center; gap: 4px; font-family: var(--font-mono); font-size: 0.7rem; direction: ltr; }
+    .cue-time-pill { background: var(--surface-2); color: var(--accent-cyan); padding: 1px 5px; border-radius: 4px; border: 1px solid var(--border); }
+    .cue-dur-tag { color: var(--text-muted); font-size: 0.68rem; }
+    .cue-actions { display: flex; gap: 3px; }
+    .cue-btn-nudge, .cue-btn-split, .cue-btn-delete {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 4px;
+      padding: 2px 5px;
+      font-size: 0.68rem;
+      cursor: pointer;
+    }
+    .cue-btn-nudge:hover, .cue-btn-split:hover { color: var(--text-primary); border-color: var(--border-strong); }
+    .cue-btn-delete:hover { color: var(--danger); border-color: var(--danger); }
+    .cue-text-input {
+      width: 100%;
+      background: #0D0F14;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 8px;
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      outline: none;
+    }
+    .cue-text-input:focus { border-color: var(--accent); }
+    .cue-conf-badge { font-size: 0.65rem; padding: 1px 5px; border-radius: 999px; font-weight: 600; }
+    .conf-high { background: rgba(52, 211, 153, 0.14); color: var(--success); }
+    .conf-med { background: rgba(251, 191, 36, 0.14); color: var(--warning); }
+    .conf-low { background: rgba(248, 113, 113, 0.14); color: var(--danger); }
+    .empty-cues-hint { font-size: 0.76rem; color: var(--text-muted); text-align: center; padding: 14px 8px; }
+
+    /* Export Buttons Grid */
     .export-buttons-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: .75rem;
-      margin-top: .5rem;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
     }
     .btn-export-sub {
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid var(--card-border);
-      color: #fff;
-      padding: .75rem .5rem;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: .84rem;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 8px 6px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.78rem;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: .25rem;
-      transition: all .2s ease;
+      gap: 2px;
+      transition: border-color 150ms ease, background-color 150ms ease;
     }
     .btn-export-sub:hover {
       border-color: var(--accent);
-      background: rgba(6, 182, 212, 0.1);
-      transform: translateY(-1px);
+      background: rgba(124, 127, 242, 0.08);
     }
 
-    .burn-progress-container {
-      margin-top: 1rem;
-      display: none;
-    }
+    .burn-progress-container { margin-top: 8px; display: none; }
     .burn-progress-bar {
-      height: 10px;
-      background: rgba(255, 255, 255, 0.08);
+      height: 8px;
+      background: var(--surface-2);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: .5rem;
+      border: 1px solid var(--border);
     }
     .burn-progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #06b6d4, #3b82f6);
-      transition: width 0.1s linear;
+      background: linear-gradient(90deg, var(--accent), var(--accent-cyan));
+      transition: width 120ms linear;
     }
     .burn-progress-text {
-      font-size: .82rem;
-      color: #38bdf8;
-      font-family: 'JetBrains Mono', monospace;
+      margin-top: 6px;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
       text-align: center;
     }
 
-    /* Content Layer */
-    .tool-content-layer {
-      margin-top: 4rem;
-      border-top: 1px solid var(--card-border);
-      padding-top: 3rem;
-      color: var(--text-muted);
-      line-height: 1.7;
-    }
-    .tool-content-layer .lang-content-block { display: none; }
-    html[lang="en"] .tool-content-layer .lang-content-block[data-lang="en"],
-    html:not([lang]) .tool-content-layer .lang-content-block[data-lang="en"] { display: block; }
-    html[lang="ar"] .tool-content-layer .lang-content-block[data-lang="ar"] { display: block; }
-    html[lang="fr"] .tool-content-layer .lang-content-block[data-lang="fr"] { display: block; }
-    html[lang="it"] .tool-content-layer .lang-content-block[data-lang="it"] { display: block; }
-
-    .tool-content-layer h2 {
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: #f8fafc;
-      margin-top: 2rem;
-      margin-bottom: 0.75rem;
-      letter-spacing: -0.02em;
-    }
-    .tool-content-layer h3 {
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: #e2e8f0;
-      margin-top: 1.25rem;
-      margin-bottom: 0.5rem;
-    }
-    .tool-content-layer p { margin-bottom: 1rem; }
-    .tool-content-layer ol, .tool-content-layer ul {
-      margin-bottom: 1.25rem;
-      padding-inline-start: 1.5rem;
-    }
-    .tool-content-layer li { margin-bottom: 0.5rem; }
-
-    /* Footer */
-    .site-footer {
-      border-top: 1px solid var(--card-border);
-      text-align: center;
-      padding: 3rem 1.5rem;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      background: rgba(2, 6, 23, 0.95);
-      margin-top: auto;
-      width: 100%;
-    }
-    .footer-container {
-      max-width: 1200px;
-      margin: 0 auto;
+    /* ======================================================================
+       PART 3: INTERACTIVE MULTI-TRACK VISUAL TIMELINE (BOTTOM DOCK)
+       ====================================================================== */
+    .nle-timeline-dock {
+      height: 186px;
+      min-height: 186px;
+      border-top: 1px solid var(--border);
+      background: var(--panel-deep);
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 1.25rem;
+      flex-shrink: 0;
+      transition: height 180ms ease, min-height 180ms ease;
+      position: relative;
+      z-index: 40;
     }
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1.5rem;
+    .nle-timeline-dock.collapsed {
+      height: 38px;
+      min-height: 38px;
     }
-    .footer-link {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      transition: color 0.2s ease;
-    }
-    .footer-link:hover { color: var(--accent); }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 2rem;
-      right: 2rem;
-      background: rgba(15, 23, 42, 0.95);
-      border: 1px solid var(--accent);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px var(--accent-glow);
-      color: #fff;
-      padding: .75rem 1.25rem;
-      border-radius: 12px;
-      font-size: .88rem;
-      font-weight: 600;
+    .nle-timeline-dock.collapsed .nle-timeline-viewport {
       display: none;
-      align-items: center;
-      gap: .65rem;
-      z-index: 10000;
-      backdrop-filter: blur(12px);
-    }
-    .toast.show { display: flex; animation: toastIn .25s ease forwards; }
-    .toast.toast-error {
-      border-color: var(--danger);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(239, 68, 68, 0.35);
-      color: #fecaca;
-    }
-    @keyframes toastIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Export Progress Modal (Dedicated Active Preview to Prevent Browser Throttling) */
+    .timeline-dock-header {
+      height: 38px;
+      min-height: 38px;
+      padding: 0 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--panel);
+      flex-shrink: 0;
+    }
+    .timeline-dock-left, .timeline-dock-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .timeline-zoom-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+    .timeline-zoom-wrap input[type="range"] { width: 80px; }
+
+    .nle-timeline-viewport {
+      flex: 1;
+      min-height: 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      position: relative;
+      background: #090B0F;
+      user-select: none;
+      direction: ltr; /* Timeline time axis always advances left-to-right */
+    }
+    .timeline-canvas-stage {
+      position: relative;
+      height: 100%;
+      min-width: 100%;
+    }
+    .timeline-ruler {
+      height: 22px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      background: #0D1016;
+      cursor: pointer;
+    }
+    .timeline-tick {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-left: 1px solid var(--border);
+      padding-left: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      line-height: 20px;
+      pointer-events: none;
+    }
+
+    .timeline-track-cues {
+      height: 58px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.015);
+    }
+    .timeline-track-wave {
+      height: 66px;
+      position: relative;
+      background: #07080B;
+      cursor: pointer;
+    }
+    canvas#timelineWaveformCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Interactive Draggable / Trimmable Cue Blocks */
+    .tl-cue-block {
+      position: absolute;
+      top: 8px;
+      height: 42px;
+      border-radius: 7px;
+      background: rgba(124, 127, 242, 0.22);
+      border: 1px solid rgba(124, 127, 242, 0.55);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      cursor: grab;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+    .tl-cue-block:hover {
+      background: rgba(124, 127, 242, 0.32);
+      border-color: var(--accent);
+    }
+    .tl-cue-block.active {
+      background: rgba(34, 211, 238, 0.22);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35);
+    }
+    .tl-cue-block.dragging {
+      cursor: grabbing;
+      z-index: 25;
+      opacity: 0.92;
+    }
+    .tl-cue-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+      width: 100%;
+    }
+    .tl-trim-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 7px;
+      cursor: ew-resize;
+      background: rgba(255, 255, 255, 0.14);
+      opacity: 0;
+      transition: opacity 120ms ease;
+    }
+    .tl-cue-block:hover .tl-trim-handle,
+    .tl-cue-block.active .tl-trim-handle {
+      opacity: 1;
+    }
+    .tl-trim-handle.left { left: 0; border-radius: 6px 0 0 6px; }
+    .tl-trim-handle.right { right: 0; border-radius: 0 6px 6px 0; }
+
+    /* Scrubbable Playhead Needle */
+    .timeline-playhead {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 2px;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.7);
+      z-index: 30;
+      pointer-events: none;
+    }
+    .timeline-playhead::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -5px;
+      width: 12px;
+      height: 12px;
+      background: var(--accent-cyan);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    .timeline-drag-tooltip {
+      position: fixed;
+      z-index: 9999;
+      background: #181B22;
+      border: 1px solid var(--accent-cyan);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      pointer-events: none;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    /* THEATER / EXPAND MODE */
+    .nle-shell.theater-mode .nle-inspector-pane,
+    .nle-shell.theater-mode .nle-resizer,
+    .nle-shell.theater-mode .nle-timeline-dock {
+      display: none !important;
+    }
+    .nle-shell.theater-mode .nle-stage-pane {
+      flex: 1 1 100%;
+    }
+    .theater-exit-pill {
+      display: none;
+      position: absolute;
+      top: 12px;
+      inset-inline-end: 14px;
+      z-index: 50;
+      background: rgba(17, 19, 24, 0.92);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+    }
+    .nle-shell.theater-mode .theater-exit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* EXPORT PROGRESS MODAL */
     .export-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.88);
+      background: rgba(5, 6, 8, 0.86);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 10000;
-      padding: 1.5rem;
+      padding: 16px;
     }
-    .export-modal-backdrop.show {
-      display: flex;
-      animation: modalFadeIn 0.25s ease forwards;
-    }
-    @keyframes modalFadeIn {
-      from { opacity: 0; transform: scale(0.97); }
-      to { opacity: 1; transform: scale(1); }
-    }
+    .export-modal-backdrop.show { display: flex; }
     .export-modal-card {
-      background: #0f172a;
-      border: 1px solid rgba(6, 182, 212, 0.4);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85), 0 0 30px rgba(6, 182, 212, 0.25);
-      border-radius: 20px;
+      background: var(--panel);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+      border-radius: 16px;
       max-width: 520px;
       width: 100%;
-      padding: 1.75rem;
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
+      gap: 14px;
     }
     .export-modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .export-modal-preview-wrap {
@@ -1055,10 +1467,9 @@
       width: 100%;
       aspect-ratio: 16 / 9;
       background: #000;
-      border-radius: 12px;
+      border-radius: 10px;
       overflow: hidden;
-      border: 1px solid var(--card-border);
-      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.85);
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1072,38 +1483,128 @@
     .export-live-indicator {
       position: absolute;
       top: 10px;
-      left: 10px;
+      inset-inline-start: 10px;
       background: rgba(239, 68, 68, 0.9);
       color: #fff;
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
       padding: 2px 8px;
       border-radius: 999px;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 5px;
-      box-shadow: 0 0 10px rgba(239, 68, 68, 0.6);
       z-index: 10;
     }
-    html[dir="rtl"] .export-live-indicator {
-      left: auto;
-      right: 10px;
+    .export-telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .export-telemetry-box {
+      background: var(--panel-deep);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .export-telemetry-lbl {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .export-telemetry-val {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      direction: ltr;
+      unicode-bidi: isolate;
     }
 
-    /* RTL specific */
-    html[dir="rtl"] { text-align: right; }
-    html[dir="rtl"] .cue-time-badges,
-    html[dir="rtl"] #exportModalSpeedText,
-    html[dir="rtl"] #exportModalTimeText { direction: ltr; unicode-bidi: isolate; }
-    html[dir="rtl"] .top-nav { direction: rtl; }
-    html[dir="rtl"] .back-link svg { transform: rotate(180deg); }
+    /* TOAST */
+    .toast {
+      position: fixed;
+      top: 68px;
+      inset-inline-end: 20px;
+      background: var(--panel);
+      border: 1px solid var(--accent);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+      color: var(--text-primary);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      z-index: 11000;
+    }
+    .toast.show { display: flex; }
+    .toast.toast-error {
+      border-color: var(--danger);
+      color: #FECACA;
+    }
 
-    @media (max-width: 768px) {
-      h1 { font-size: 1.85rem; }
-      .step-grid, .studio-grid { grid-template-columns: 1fr; }
-      .export-buttons-grid { grid-template-columns: 1fr; }
-      .workspace-card { padding: 1.25rem; }
+    /* RTL Adjustments */
+    html[dir="rtl"] .back-link svg { transform: rotate(180deg); }
+    html[dir="rtl"] .export-telemetry-lbl { text-transform: none; letter-spacing: 0; }
+
+    /* ======================================================================
+       RESPONSIVE MOBILE & TABLET (< 1024px) — ZERO HORIZONTAL OVERFLOW
+       ====================================================================== */
+    @media (max-width: 1023px) {
+      .nle-shell {
+        height: auto;
+        min-height: calc(100vh - var(--nav-h));
+        overflow: visible;
+      }
+      .nle-main-split {
+        flex-direction: column;
+        overflow: visible;
+      }
+      .nle-stage-pane {
+        position: sticky;
+        top: var(--nav-h);
+        z-index: 50;
+        min-width: 0;
+        width: 100%;
+        border-bottom: 1px solid var(--border);
+      }
+      .nle-stage-viewport {
+        padding: 8px 10px;
+      }
+      .video-canvas-wrapper {
+        max-height: 36vh;
+      }
+      .nle-resizer { display: none; }
+      .nle-inspector-pane {
+        width: 100% !important;
+        min-width: 0;
+        max-width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+      .nle-inspector-scroll {
+        overflow: visible;
+      }
+      .nle-timeline-dock {
+        height: 174px;
+        min-height: 174px;
+      }
+      .nle-brand-pill, .nle-specs-pill, .nle-autosave-pill, .hide-mobile {
+        display: none !important;
+      }
+      .transport-vol { display: none; }
+      .transport-btn, .nle-icon-btn, .lang-btn, .inspector-tab {
+        min-height: 44px;
+      }
+      .control-grid-2col {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 
@@ -1111,509 +1612,767 @@
 </head>
 <body>
 
-  <!-- Top Navigation Header -->
+  <!-- Top NLE Command Bar (56px Sticky) -->
   <header class="top-nav" role="banner">
-    <a href="../index.html" class="back-link" id="backToHome">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-      <span data-i18n="backLink">← Back to Tools</span>
-    </a>
-
-    <div class="nav-right" style="display:flex;align-items:center;gap:.85rem">
+    <div class="nav-left">
       <button type="button" class="vk-sidebar-toggle" id="vkSidebarToggle" aria-label="Open menu" aria-expanded="false" aria-controls="vkSidebarDrawer">
-        <svg class="vk-sidebar-toggle-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="vk-sidebar-toggle-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="4" y1="6" x2="20" y2="6"></line>
           <line x1="4" y1="12" x2="20" y2="12"></line>
           <line x1="4" y1="18" x2="20" y2="18"></line>
         </svg>
       </button>
 
+      <a href="../index.html" class="back-link" id="backToHome">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        <span data-i18n="backLink">Tools</span>
+      </a>
+
+      <div class="nle-brand-pill">
+        <span class="dot" aria-hidden="true"></span>
+        <span data-i18n="toolTitle">Auto Captions Studio</span>
+      </div>
+
+      <div class="nle-specs-pill" id="videoLoadedSpecs"></div>
+    </div>
+
+    <div class="nav-right">
+      <span class="nle-autosave-pill hide-mobile" id="autoSaveBadge" data-i18n="autoSaveReady">Auto-Saved</span>
+
+      <button type="button" class="nle-icon-btn hide-mobile" id="btnTopUndo" title="Undo (Ctrl+Z)" disabled>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"></path><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path></svg>
+      </button>
+      <button type="button" class="nle-icon-btn hide-mobile" id="btnTopRedo" title="Redo (Ctrl+Y)" disabled>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 7v6h-6"></path><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"></path></svg>
+      </button>
+
+      <button type="button" class="nle-icon-btn hide-mobile" id="btnResetProject" title="Reset Project">
+        <span data-i18n="btnResetProject">Reset</span>
+      </button>
+
+      <button type="button" class="nle-icon-btn" id="btnTheaterMode" title="Theater / Expand Mode">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="15" y1="4" x2="15" y2="20"></line></svg>
+        <span class="hide-mobile" data-i18n="btnTheater">Theater</span>
+      </button>
+
+      <button type="button" class="nle-cta-btn" id="btnTopExport">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        <span data-i18n="btnTopExport">Export MP4</span>
+      </button>
+
       <div class="lang-dropdown">
-        <button class="lang-btn" id="langBtn" aria-expanded="false" aria-haspopup="true" aria-label="Select Language">
-          <svg class="globe-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+        <button type="button" class="lang-btn" id="langBtn" aria-expanded="false" aria-haspopup="true" aria-label="Select Language">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
           <span id="currentLangLabel">EN</span>
-          <svg class="chevron-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </button>
         <div class="lang-menu" id="langMenu" role="menu">
-          <button class="lang-option" data-lang="en">English</button>
-          <button class="lang-option" data-lang="ar">العربية (Arabic)</button>
-          <button class="lang-option" data-lang="fr">Français (French)</button>
-          <button class="lang-option" data-lang="it">Italiano (Italian)</button>
+          <button type="button" class="lang-option" data-lang="en">English</button>
+          <button type="button" class="lang-option" data-lang="ar">العربية (Arabic)</button>
+          <button type="button" class="lang-option" data-lang="fr">Français (French)</button>
+          <button type="button" class="lang-option" data-lang="it">Italiano (Italian)</button>
         </div>
       </div>
     </div>
   </header>
 
-  <main class="main-container">
-    <!-- Header Title & Privacy Pill -->
-    <div class="tool-header-block">
-      <div class="privacy-pill" data-i18n="privacyPill">Privacy-First • 100% In-Browser • Zero Video Uploads</div>
-      <h1 data-i18n="toolTitle">Auto Captions &amp; Subtitle Studio</h1>
-      <p class="tool-subtitle" data-i18n="toolSubtitle">Generate, style, and burn animated karaoke captions into video with client-side speech recognition &amp; forced alignment. 100% in-browser.</p>
-    </div>
+  <!-- PRO NLE LOCKED WORKSPACE SHELL -->
+  <main class="nle-shell" id="studioWorkspace">
+    <!-- Hidden File Inputs -->
+    <input type="file" id="videoFileInput" accept="video/mp4,video/webm,video/quicktime,video/mov" style="display:none;" />
+    <input type="file" id="srtFileInput" accept=".srt,.vtt,.ass,.ssa,.txt" style="display:none;" />
+    <input type="file" id="fontFileInput" accept=".ttf,.otf,.woff,.woff2" style="display:none;" />
+    <input type="file" id="watermarkFileInput" accept="image/png,image/svg+xml,image/webp" style="display:none;" />
 
-    <!-- Step 1 & 2 Workspace Card -->
-    <div class="workspace-card">
-      <!-- Drag & Drop Zone -->
-      <div class="auto-captions-dropzone" id="autoCaptionsDropzone" role="region" aria-label="Video File Drop Zone">
-        <input type="file" id="videoFileInput" accept="video/mp4,video/webm,video/quicktime,video/mov" style="display:none;" />
-        <div class="dropzone-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="2" y1="7" x2="7" y2="7"></line><line x1="2" y1="17" x2="7" y2="17"></line><line x1="17" y1="17" x2="22" y2="17"></line><line x1="17" y1="7" x2="22" y2="7"></line></svg>
-        </div>
-        <div class="dropzone-title" data-i18n="dropzoneTitle">Drop your video here, or browse files</div>
-        <div class="dropzone-subtitle" data-i18n="dropzoneSubtitle">Supports MP4, MOV, WebM • Up to 500 MB • All processing stays in volatile RAM</div>
-        <div class="dropzone-actions">
-          <button type="button" class="btn-primary" id="btnBrowseFiles" data-i18n="btnBrowse">Choose Video File</button>
-          <button type="button" class="btn-secondary" id="btnLoadDemoVideo" data-i18n="btnTestDemo">Test Demo Video</button>
-        </div>
-        <div class="dropzone-privacy-badge" data-i18n="privacyDropBadge">🔒 Zero Data Transmission: Video and audio never leave your device</div>
-      </div>
+    <!-- UPPER MAIN SPLIT AREA: PINNED VIDEO STAGE + INDEPENDENT SCROLLABLE INSPECTOR -->
+    <div class="nle-main-split" id="nleMainSplit">
 
-      <div class="video-specs-readout" id="videoLoadedSpecs"></div>
-      <div class="warning-banner" id="noAudioWarning" data-i18n="noAudioWarning">⚠️ No audio track detected. You can still manually type or paste a script to sync captions.</div>
+      <!-- LEFT PANE: PERMANENTLY PINNED VIDEO PREVIEW STAGE -->
+      <section class="nle-stage-pane" id="nleStagePane" aria-label="Video Preview Stage">
+        <button type="button" class="theater-exit-pill" id="btnExitTheater">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+          <span data-i18n="btnExitTheater">Exit Theater</span>
+        </button>
 
-      <!-- Step 2: Transcript & Model Card -->
-      <div class="step-grid">
-        <div class="transcript-box">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.45rem;flex-wrap:wrap;gap:.5rem;">
-            <div class="box-title" data-i18n="transcriptTitle" style="margin:0;">Script &amp; Alignment Input</div>
-            <div style="display:flex;align-items:center;gap:.5rem;">
-              <input type="file" id="srtFileInput" accept=".srt,.vtt,.ass,.ssa,.txt" style="display:none;" />
-              <button type="button" class="btn-secondary" id="btnUploadSrt" style="font-size:.82rem;padding:.4rem .85rem;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;" data-i18n="btnUploadSrt">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-                <span data-i18n="btnUploadSrt">📄 Import SRT Subtitles</span>
-              </button>
-            </div>
-          </div>
-          <div class="box-desc" data-i18n="transcriptDesc">Paste your raw transcript script below as the absolute source of truth. The AI will align user words without modifying your spelling.</div>
-          <textarea class="transcript-textarea" id="transcriptInput" data-i18n-placeholder="transcriptPlaceholder" placeholder="Paste your video script or transcript here..."></textarea>
-
-          <!-- Tap to Sync Interactive Panel -->
-          <div class="tap-sync-panel" id="tapSyncPanel">
-            <div class="tap-sync-header">
-              <div class="tap-sync-title-wrap">
-                <span class="box-title" style="font-size:.95rem;" data-i18n="tapSyncTitle">Interactive "Tap to Sync" Mode</span>
-                <span class="status-badge status-ready" id="tapSyncStatusBadge" data-i18n="tapSyncReady">Ready: Space to Tap</span>
-              </div>
-              <p class="box-desc" style="margin:0;font-size:.82rem;" data-i18n="tapSyncDesc">Play the recitation and tap Spacebar (or the button below) at the start of each line to record ground-truth timestamps instantly.</p>
-            </div>
-            <div class="tap-sync-preview-box" id="tapSyncQueuePreview">Paste a script and click Align to initialize Tap to Sync.</div>
-            <div class="tap-sync-actions">
-              <button type="button" class="btn-primary btn-tap-space" id="btnTapNextVerse" data-i18n="btnTapNext">Tap Next Verse (Spacebar)</button>
-              <button type="button" class="btn-secondary" id="btnUndoTap" data-i18n="btnUndoTap" disabled>↩ Undo Tap (Backspace)</button>
-              <button type="button" class="btn-secondary" id="btnResetTap" data-i18n="btnResetTap">Reset Taps</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="model-card">
-          <div class="model-card-header">
-            <span class="box-title" data-i18n="modelCardTitle">Multilingual AI Speech Engine</span>
-            <span class="status-badge status-ready" id="modelStatusBadge">AI Speech Model Ready (~73 MB)</span>
-          </div>
-          <p class="box-desc" data-i18n="modelCardDesc">Client-side Whisper speech recognition. Cached permanently in browser memory for offline use.</p>
-          
-          <div class="control-row">
-            <label class="control-label" for="whisperModelSelect" data-i18n="lblModelSelect">AI Model:</label>
-            <select class="studio-select" id="whisperModelSelect">
-              <option value="base" selected data-i18n="modelBase">Whisper Base (~73 MB) – High Accuracy (Arabic / Verse)</option>
-              <option value="tiny" data-i18n="modelTiny">Whisper Tiny (~34 MB) – Fast</option>
+        <!-- Compact Stage Toolbar -->
+        <div class="stage-toolbar">
+          <div class="stage-toolbar-group">
+            <select class="stage-select" id="aspectRatioSelect" aria-label="Aspect Ratio">
+              <option value="original" data-i18n="ratioOriginal">Original Ratio</option>
+              <option value="16:9" data-i18n="ratio169">16:9 YouTube</option>
+              <option value="9:16" data-i18n="ratio916">9:16 TikTok / Reels</option>
+              <option value="1:1" data-i18n="ratio11">1:1 Square</option>
+              <option value="4:5" data-i18n="ratio45">4:5 Portrait</option>
             </select>
+
+            <button type="button" class="nle-icon-btn" id="toggleSafeZones" style="height:30px;padding:0 9px;font-size:0.74rem;" aria-pressed="false">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="4 2"></rect></svg>
+              <span data-i18n="btnSafeZones">Safe Zones</span>
+            </button>
           </div>
 
-          <button type="button" class="btn-secondary" id="modelDownloadBtn" data-i18n="modelDownloadBtn">Download AI Model (~73 MB)</button>
-
-          <div class="control-row">
-            <label class="control-label" for="spokenLangSelect" data-i18n="langSelectLabel">Spoken Language:</label>
-            <select class="studio-select" id="spokenLangSelect">
-              <option value="auto" data-i18n="langAuto">Auto-Detect</option>
-              <option value="en" data-i18n="langEn">English</option>
-              <option value="ar" data-i18n="langAr">العربية (Arabic)</option>
-              <option value="fr" data-i18n="langFr">Français (French)</option>
-              <option value="it" data-i18n="langIt">Italiano (Italian)</option>
-            </select>
+          <div class="stage-toolbar-group">
+            <button type="button" class="nle-icon-btn" id="btnStageBrowse" style="height:30px;padding:0 9px;font-size:0.74rem;">
+              <span data-i18n="btnBrowse">Choose Video</span>
+            </button>
+            <button type="button" class="nle-icon-btn" id="btnFullscreenStage" style="height:30px;padding:0 9px;font-size:0.74rem;" title="Fullscreen (F)">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+              <span data-i18n="btnFullscreen">Fullscreen</span>
+            </button>
           </div>
-
-          <button type="button" class="btn-sync" id="btnSyncCaptions" data-i18n="btnSyncCaptions">Align &amp; Generate Captions</button>
         </div>
-      </div>
 
-      <!-- Live Processing Indicator -->
-      <div class="studio-status-box" id="studioStatusContainer">
-        <div class="spinner"></div>
-        <span id="studioStepBadge" class="status-badge status-ready">Step 1/3</span>
-        <span id="studioStatusText">Extracting &amp; resampling 16 kHz mono audio...</span>
-      </div>
-    </div>
+        <!-- FULLSCREEN CONTAINER: WRAPS VIDEO + LIVE CAPTION CANVAS + CINEMA TRANSPORT BAR -->
+        <div class="nle-stage-viewport" id="nleVideoStageWrapper">
+          <div class="video-canvas-wrapper" id="studioVideoWrap" data-aspect="original">
+            <video id="studioVideoPlayer" playsinline></video>
+            <canvas id="studioCaptionCanvas"></canvas>
 
-    <!-- Step 3: Interactive Caption Studio & Live Preview -->
-    <div class="studio-workspace" id="studioWorkspace">
-      <div class="workspace-card">
-        <h2 style="font-size:1.4rem;margin-bottom:1.25rem;" data-i18n="studioTitle">Caption Studio &amp; Live Preview</h2>
-        
-        <div class="studio-grid">
-          <!-- Live Preview Canvas & Player -->
-          <div class="studio-preview-card">
-            <div class="video-canvas-wrapper" id="studioVideoWrap" data-aspect="original">
-              <video id="studioVideoPlayer" playsinline controls></video>
-              <canvas id="studioCaptionCanvas"></canvas>
-              <div class="safe-zone-overlay"></div>
+            <!-- Magnetic Center Snap Guides -->
+            <div class="snap-guide snap-guide-v" id="snapGuideV" aria-hidden="true"></div>
+            <div class="snap-guide snap-guide-h" id="snapGuideH" aria-hidden="true"></div>
+
+            <!-- Toggleable Platform Safe-Zone Overlay (Guide Only — Never Exported) -->
+            <div class="safe-zone-overlay" id="safeZoneOverlay" data-mode="original" aria-hidden="true">
+              <div class="safe-zone-box">
+                <span class="safe-zone-label" id="safeZoneLabel">SAFE ZONE</span>
+              </div>
+              <div class="safe-zone-ui-hint"></div>
             </div>
 
-            <!-- Aspect Ratio & Safe Zone Selector -->
-            <div class="control-row" style="width:100%;max-width:420px;">
-              <label class="control-label" for="aspectRatioSelect" data-i18n="lblAspectRatio">Canvas Ratio &amp; Safe Zones:</label>
-              <select class="studio-select" id="aspectRatioSelect">
-                <option value="original" data-i18n="ratioOriginal">Original Video Ratio</option>
-                <option value="9:16" data-i18n="ratio916">9:16 (TikTok / Reels / Shorts)</option>
-                <option value="1:1" data-i18n="ratio11">1:1 (Square Feed)</option>
-                <option value="4:5" data-i18n="ratio45">4:5 (Portrait Feed)</option>
-                <option value="16:9" data-i18n="ratio169">16:9 (Landscape)</option>
-              </select>
+            <!-- Empty Dropzone Prompt on Stage -->
+            <div class="stage-empty-overlay" id="stageEmptyOverlay">
+              <div class="stage-empty-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line></svg>
+              </div>
+              <div class="stage-empty-title" data-i18n="dropzoneTitle">Drop your video here, or browse files</div>
+              <div class="stage-empty-sub" data-i18n="dropzoneSubtitle">Supports MP4, MOV, WebM • 100% Client-Side RAM • Zero Uploads</div>
+              <div class="dropzone-actions">
+                <button type="button" class="btn-primary" id="btnStageEmptyBrowse" data-i18n="btnBrowse">Choose Video File</button>
+                <button type="button" class="btn-secondary" id="btnStageEmptyDemo" data-i18n="btnTestDemo">Test Demo Video</button>
+              </div>
             </div>
           </div>
 
-          <!-- Styling & Timeline Studio -->
-          <div class="studio-controls-card">
-            <!-- Style Preset -->
-            <div class="control-row">
-              <label class="control-label" for="stylePresetSelect" data-i18n="lblPreset">Style Preset:</label>
-              <select class="studio-select" id="stylePresetSelect">
-                <option value="poetic" selected data-i18n="presetPoeticGlow">Classic Poetic Glow (شعر كلاسيكي سينمائي)</option>
-                <option value="typewriter" data-i18n="presetTypewriter">Canva Typewriter (كتابة تدريجية + مؤشر)</option>
-                <option value="tiktok" data-i18n="presetSubmagic">Viral TikTok / Submagic Pop (تيك توك بوب)</option>
-                <option value="karaoke" data-i18n="presetCapcut">CapCut Fluid Karaoke (تدفق لوني انسيابي)</option>
-                <option value="neon" data-i18n="presetNeon">نيون متوهج (Cyber Neon)</option>
-                <option value="clean" data-i18n="presetClean">مينيمال هادئ (Clean Minimal)</option>
-              </select>
-            </div>
+          <!-- Custom Cinema Transport Bar (Visible in Normal, Theater & Fullscreen!) -->
+          <div class="cinema-transport-bar" id="cinemaTransportBar">
+            <button type="button" class="transport-btn" id="btnTransportBack5" title="Back 5s (J)" aria-label="Back 5 seconds">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 19 2 12 11 5 11 19"></polygon><polygon points="22 19 13 12 22 5 22 19"></polygon></svg>
+            </button>
+            <button type="button" class="transport-btn play-primary" id="btnTransportPlay" title="Play / Pause (Space)" aria-label="Play or Pause">
+              <svg id="transportPlayIcon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            </button>
+            <button type="button" class="transport-btn" id="btnTransportFwd5" title="Forward 5s (L)" aria-label="Forward 5 seconds">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 19 22 12 13 5 13 19"></polygon><polygon points="2 19 11 12 2 5 2 19"></polygon></svg>
+            </button>
 
-            <!-- Font Family & Dynamic Font Upload -->
-            <div class="control-grid-2col">
-              <div class="control-row">
-                <label class="control-label" for="fontFamilySelect" data-i18n="lblFontFamily">Font Family:</label>
-                <select class="studio-select" id="fontFamilySelect">
-                  <option value="'Cairo', sans-serif" data-i18n="fontCairo">Cairo (Arabic / شعر)</option>
-                  <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
-                  <option value="'Inter', sans-serif">Inter</option>
-                  <option value="'Montserrat', sans-serif">Montserrat</option>
-                  <option value="'Poppins', sans-serif">Poppins</option>
-                  <option value="'Bebas Neue', sans-serif">Bebas Neue</option>
-                  <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
-                </select>
-              </div>
+            <input type="range" class="transport-seek" id="transportSeekBar" min="0" max="100" step="0.01" value="0" aria-label="Seek video timeline" />
+            <span class="transport-time" id="transportTimecode">00:00 / 00:00</span>
 
-              <div class="control-row" style="justify-content:flex-end;">
-                <input type="file" id="fontFileInput" accept=".ttf,.otf,.woff,.woff2" style="display:none;" />
-                <button type="button" class="btn-secondary" style="font-size:.78rem;padding:.55rem;" onclick="document.getElementById('fontFileInput').click();" data-i18n="btnUploadFont">+ Upload Font</button>
-              </div>
-            </div>
+            <button type="button" class="transport-btn" id="btnTransportMute" title="Mute / Unmute" aria-label="Mute or Unmute">
+              <svg id="transportVolIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            </button>
+            <input type="range" class="transport-vol" id="transportVolumeSlider" min="0" max="1" step="0.05" value="1" aria-label="Volume" />
 
-            <!-- Font Size & Position Slider -->
-            <div class="control-grid-2col">
-              <div class="control-row">
-                <label class="control-label" for="fontSizeSlider" data-i18n="lblFontSize">Font Size:</label>
-                <input type="range" id="fontSizeSlider" min="3" max="10" step="0.5" value="5.5" />
-              </div>
-              <div class="control-row">
-                <label class="control-label" for="positionYSlider" data-i18n="lblPosition">Vertical Position:</label>
-                <input type="range" id="positionYSlider" min="20" max="95" step="1" value="82" />
-              </div>
-            </div>
+            <button type="button" class="transport-btn" id="btnTransportFullscreen" title="Fullscreen (F)" aria-label="Toggle Fullscreen">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+            </button>
+          </div>
+        </div>
+      </section>
 
-            <!-- Text Colors -->
-            <div class="control-grid-2col">
-              <div class="control-row">
-                <label class="control-label" for="textColorPicker" data-i18n="lblTextColor">Text Color:</label>
-                <input type="color" id="textColorPicker" value="#fffdf5" />
-              </div>
-              <div class="control-row">
-                <label class="control-label" for="highlightColorPicker" data-i18n="lblHighlightColor">Active Word Highlight:</label>
-                <input type="color" id="highlightColorPicker" value="#fde047" />
-              </div>
-            </div>
+      <!-- DRAGGABLE VERTICAL SPLIT RESIZER HANDLE -->
+      <div class="nle-resizer" id="nleSplitResizer" role="separator" aria-orientation="vertical" aria-label="Resize video stage and inspector"></div>
 
-            <!-- Stroke / Outline Controls -->
-            <div class="control-grid-2col">
-              <div class="control-row">
-                <label class="control-label" for="strokeWidthSlider" data-i18n="lblStrokeWidth">Stroke Width (0 - 8px):</label>
-                <input type="range" id="strokeWidthSlider" min="0" max="8" step="0.5" value="3" />
-              </div>
-              <div class="control-row">
-                <label class="control-label" for="strokeColorPicker" data-i18n="lblStrokeColor">Stroke Color:</label>
-                <input type="color" id="strokeColorPicker" value="#000000" />
-              </div>
-            </div>
+      <!-- RIGHT PANE: INDEPENDENT SCROLLABLE INSPECTOR (4 TABS) -->
+      <aside class="nle-inspector-pane" id="nleInspectorPane" aria-label="Studio Inspector">
+        <div class="inspector-tablist" role="tablist" aria-label="Inspector Tabs" id="inspectorTablist">
+          <button type="button" class="inspector-tab" role="tab" id="tab-text" aria-selected="true" data-panel="panel-text">
+            <span data-i18n="tabTextSync">Text &amp; Sync</span>
+          </button>
+          <button type="button" class="inspector-tab" role="tab" id="tab-style" aria-selected="false" data-panel="panel-style">
+            <span data-i18n="tabStyleFx">Style &amp; FX</span>
+          </button>
+          <button type="button" class="inspector-tab" role="tab" id="tab-color" aria-selected="false" data-panel="panel-color">
+            <span data-i18n="tabColorLogo">Color &amp; Logo</span>
+          </button>
+          <button type="button" class="inspector-tab" role="tab" id="tab-export" aria-selected="false" data-panel="panel-export">
+            <span data-i18n="tabExport">Export</span>
+          </button>
+        </div>
 
-            <!-- Shadow & Cinematic Glow (Neon) -->
-            <div class="control-grid-2col">
-              <div class="control-row">
-                <div style="display:flex;align-items:center;justify-content:space-between;">
-                  <label class="control-label" for="glowRadiusSlider" data-i18n="lblGlowRadius">Cinematic Glow / Shadow:</label>
-                  <label style="font-size:.76rem;color:var(--text-muted);display:flex;align-items:center;gap:4px;cursor:pointer;">
-                    <input type="checkbox" id="toggleGlow" checked style="accent-color:var(--accent);">
-                    <span data-i18n="lblEnable">Active</span>
-                  </label>
+        <div class="nle-inspector-scroll" id="nleInspectorScroll">
+
+          <!-- ============================================================
+               TAB 1: TEXT & SYNC
+               ============================================================ -->
+          <div class="inspector-tabpanel" role="tabpanel" id="panel-text" aria-labelledby="tab-text">
+            <div class="inspector-panel-inner">
+              <!-- Compact Video Source Dropzone -->
+              <div class="auto-captions-dropzone" id="autoCaptionsDropzone" role="region" aria-label="Video File Drop Zone">
+                <div class="dropzone-title" data-i18n="dropzoneTitle">Drop your video here, or browse files</div>
+                <div class="dropzone-subtitle" data-i18n="dropzoneSubtitle">Supports MP4, MOV, WebM • Up to 500 MB • Volatile RAM</div>
+                <div class="dropzone-actions">
+                  <button type="button" class="btn-primary" id="btnBrowseFiles" data-i18n="btnBrowse">Choose Video File</button>
+                  <button type="button" class="btn-secondary" id="btnLoadDemoVideo" data-i18n="btnTestDemo">Test Demo Video</button>
                 </div>
-                <input type="range" id="glowRadiusSlider" min="0" max="20" step="1" value="12" />
+                <div class="dropzone-privacy-badge" data-i18n="privacyDropBadge">🔒 Zero Uploads: Video &amp; audio stay locally in RAM</div>
               </div>
-              <div class="control-row">
-                <label class="control-label" for="glowColorPicker" data-i18n="lblGlowColor">Glow / Neon Color:</label>
-                <input type="color" id="glowColorPicker" value="#d97706" />
+
+              <div class="warning-banner" id="noAudioWarning" data-i18n="noAudioWarning">⚠️ No audio track detected. You can still type or import subtitles to sync manually.</div>
+
+              <!-- Script & SRT Import Card -->
+              <div class="insp-card">
+                <div class="insp-card-head">
+                  <span class="insp-title" data-i18n="transcriptTitle">Script &amp; Alignment Input</span>
+                  <button type="button" class="btn-secondary" id="btnUploadSrt" style="padding:4px 9px;font-size:0.74rem;" data-i18n="btnUploadSrt">📄 Import SRT</button>
+                </div>
+                <textarea class="transcript-textarea" id="transcriptInput" data-i18n-placeholder="transcriptPlaceholder" placeholder="Paste your video script or transcript here..."></textarea>
+
+                <div class="control-grid-2col">
+                  <div class="control-row">
+                    <label class="control-label" for="spokenLangSelect" data-i18n="langSelectLabel">Spoken Language:</label>
+                    <select class="studio-select" id="spokenLangSelect">
+                      <option value="auto" data-i18n="langAuto">Auto-Detect</option>
+                      <option value="en" data-i18n="langEn">English</option>
+                      <option value="ar" data-i18n="langAr">العربية (Arabic)</option>
+                      <option value="fr" data-i18n="langFr">Français (French)</option>
+                      <option value="it" data-i18n="langIt">Italiano (Italian)</option>
+                    </select>
+                  </div>
+                  <div class="control-row">
+                    <label class="control-label" for="whisperModelSelect" data-i18n="lblModelSelect">AI Model:</label>
+                    <select class="studio-select" id="whisperModelSelect">
+                      <option value="base" selected data-i18n="modelBase">Whisper Base (~73 MB)</option>
+                      <option value="tiny" data-i18n="modelTiny">Whisper Tiny (~34 MB)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                  <span class="status-badge status-ready" id="modelStatusBadge">AI Speech Model Ready (~73 MB)</span>
+                  <button type="button" class="btn-secondary" id="modelDownloadBtn" style="padding:4px 9px;font-size:0.72rem;" data-i18n="modelDownloadBtn">Download AI Model</button>
+                </div>
+
+                <button type="button" class="btn-sync" id="btnSyncCaptions" data-i18n="btnSyncCaptions">Align &amp; Generate Captions</button>
+
+                <div class="studio-status-box" id="studioStatusContainer">
+                  <div class="spinner"></div>
+                  <span id="studioStepBadge" class="status-badge status-ready">Step 1/3</span>
+                  <span id="studioStatusText">Extracting audio...</span>
+                </div>
+              </div>
+
+              <!-- Interactive Tap-to-Sync Card -->
+              <div class="insp-card" id="tapSyncPanel">
+                <div class="insp-card-head">
+                  <span class="insp-title" data-i18n="tapSyncTitle">⏱️ Tap to Sync</span>
+                  <span class="status-badge status-ready" id="tapSyncStatusBadge" data-i18n="tapSyncReady">Ready</span>
+                </div>
+                <div class="tap-sync-preview-box" id="tapSyncQueuePreview">Paste a script and click Align to initialize Tap to Sync.</div>
+                <div class="tap-sync-actions">
+                  <button type="button" class="btn-primary" id="btnTapNextVerse" style="flex:1;" data-i18n="btnTapNext">Tap Next Verse</button>
+                  <button type="button" class="btn-secondary" id="btnUndoTap" data-i18n="btnUndoTap" disabled>↩ Undo</button>
+                  <button type="button" class="btn-secondary" id="btnResetTap" data-i18n="btnResetTap">Reset</button>
+                </div>
+              </div>
+
+              <!-- Cue List & Global Shift Card -->
+              <div class="insp-card">
+                <div class="insp-card-head">
+                  <span class="insp-title" data-i18n="timelineHeader">Subtitle Cues</span>
+                  <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                    <button type="button" class="btn-secondary" id="btnUploadSrtStudio" style="padding:3px 7px;font-size:0.72rem;" data-i18n="btnUploadSrtShort">SRT</button>
+                    <button type="button" class="btn-secondary" id="btnUndoCue" style="padding:3px 7px;font-size:0.72rem;" disabled>↩</button>
+                    <button type="button" class="btn-secondary" id="btnRedoCue" style="padding:3px 7px;font-size:0.72rem;" disabled>↪</button>
+                    <button type="button" class="btn-secondary" id="btnAddCue" style="padding:3px 8px;font-size:0.72rem;" data-i18n="btnAddCue">+ Cue</button>
+                  </div>
+                </div>
+
+                <div class="timeline-shift-toolbar" id="timelineShiftToolbar">
+                  <span class="shift-toolbar-label" data-i18n="lblShiftAll">Shift All:</span>
+                  <div class="shift-btn-group">
+                    <button type="button" class="btn-shift-step" data-shift="-5">-5s</button>
+                    <button type="button" class="btn-shift-step" data-shift="-1">-1s</button>
+                    <button type="button" class="btn-shift-step" data-shift="-0.2">-0.2s</button>
+                    <button type="button" class="btn-shift-step" data-shift="+0.2">+0.2s</button>
+                    <button type="button" class="btn-shift-step" data-shift="+1">+1s</button>
+                    <button type="button" class="btn-shift-step" data-shift="+5">+5s</button>
+                  </div>
+                </div>
+
+                <div class="timeline-cues-container" id="timelineCueList"></div>
               </div>
             </div>
+          </div>
 
-            <!-- Animation & Motion FX Section -->
-            <div class="motion-fx-panel">
-              <div class="motion-fx-header">
-                <span class="box-title motion-title">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                  <span data-i18n="lblAnimationSection">Animation &amp; Motion FX</span>
-                </span>
-                <span class="status-badge status-ready" style="font-size:.68rem;padding:2px 7px;">Pro Kinetic</span>
-              </div>
+          <!-- ============================================================
+               TAB 2: STYLE & FX
+               ============================================================ -->
+          <div class="inspector-tabpanel" role="tabpanel" id="panel-style" aria-labelledby="tab-style" hidden>
+            <div class="inspector-panel-inner">
+              <!-- Style Preset & Font Card -->
+              <div class="insp-card">
+                <div class="control-row">
+                  <label class="control-label" for="stylePresetSelect" data-i18n="lblPreset">Style Preset:</label>
+                  <select class="studio-select" id="stylePresetSelect">
+                    <option value="poetic" selected data-i18n="presetPoetic">Classic Poetic Glow (شعر كلاسيكي سينمائي)</option>
+                    <option value="ornate" data-i18n="presetOrnate">Royal Ornate Gold Frame (إطار ذهبي مزخرف)</option>
+                    <option value="typewriter" data-i18n="presetTypewriter">Canva Typewriter (كتابة تدريجية + مؤشر)</option>
+                    <option value="tiktok" data-i18n="presetTiktok">Viral TikTok / Submagic Pop (تيك توك بوب)</option>
+                    <option value="karaoke" data-i18n="presetKaraoke">CapCut Fluid Karaoke (تدفق لوني انسيابي)</option>
+                    <option value="neon" data-i18n="presetNeon">Cyber Neon (نيون متوهج)</option>
+                    <option value="clean" data-i18n="presetClean">Clean Minimal (مينيمال هادئ)</option>
+                  </select>
+                </div>
 
-              <!-- Animation Mode Dropdown -->
-              <div class="control-row">
-                <label class="control-label" for="animationModeSelect" data-i18n="lblAnimationMode">Animation Mode:</label>
-                <select class="studio-select" id="animationModeSelect">
-                  <option value="none" data-i18n="animModeNone">None (Static Display)</option>
-                  <option value="typewriter" data-i18n="animModeTypewriter">Canva Typewriter (كتابة تدريجية + مؤشر)</option>
-                  <option value="pop" data-i18n="animModePop">Submagic Word Pop (ارتداد الكلمة النشطة)</option>
-                  <option value="karaoke-sweep" data-i18n="animModeKaraokeSweep">CapCut Karaoke Sweep (تدفق لوني انسيابي)</option>
-                  <option value="slide-up" selected data-i18n="animModeSlideUp">Cinematic Slide-Up (صعود وتلاشٍ ناعم)</option>
-                  <option value="glass-pill" data-i18n="animModeGlassPill">Sliding Glass Pill (كبسولة زجاجية انسيابية)</option>
-                  <option value="extrusion" data-i18n="animModeExtrusion">3D Extrusion Shadow (ظل مجسم ثلاثي الأبعاد)</option>
-                </select>
-              </div>
+                <div class="control-grid-2col">
+                  <div class="control-row">
+                    <label class="control-label" for="fontFamilySelect" data-i18n="lblFontFamily">Font Family:</label>
+                    <select class="studio-select" id="fontFamilySelect">
+                      <option value="'Cairo', sans-serif" data-i18n="fontCairo">Cairo (Arabic / شعر)</option>
+                      <option value="'Inter', sans-serif">Inter</option>
+                      <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
+                      <option value="'Montserrat', sans-serif">Montserrat</option>
+                      <option value="'Poppins', sans-serif">Poppins</option>
+                      <option value="'Bebas Neue', sans-serif">Bebas Neue</option>
+                      <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+                    </select>
+                  </div>
+                  <div class="control-row" style="justify-content:flex-end;">
+                    <button type="button" class="btn-secondary" id="btnUploadFont" style="height:36px;" data-i18n="btnUploadFont">+ Upload Font</button>
+                  </div>
+                </div>
 
-              <!-- Sub-controls: Typewriter Caret & Slide-Up Toggles -->
-              <div class="control-grid-2col">
-                <div class="control-row" id="typewriterCursorRow">
-                  <label class="control-label" style="display:flex;align-items:center;gap:6px;cursor:pointer;">
-                    <input type="checkbox" id="toggleTypewriterCursor" checked style="accent-color:var(--accent);width:16px;height:16px;">
-                    <span data-i18n="lblTypewriterCursor">Blinking Cursor (|)</span>
-                  </label>
-                  <span style="font-size:.73rem;color:var(--text-muted);" data-i18n="descTypewriterCursor">Shows active typing caret</span>
+                <div class="control-grid-2col">
+                  <div class="control-row">
+                    <div class="control-label-row">
+                      <label class="control-label" for="fontSizeSlider" data-i18n="lblFontSize">Font Size:</label>
+                      <span class="control-val" id="fontSizeVal">5.5%</span>
+                    </div>
+                    <input type="range" id="fontSizeSlider" min="2.5" max="10" step="0.25" value="5.5" />
+                  </div>
+                  <div class="control-row">
+                    <div class="control-label-row">
+                      <label class="control-label" for="positionYSlider" data-i18n="lblPosition">Vertical Y:</label>
+                      <span class="control-val" id="posYVal">82%</span>
+                    </div>
+                    <input type="range" id="positionYSlider" min="10" max="95" step="1" value="82" />
+                  </div>
                 </div>
 
                 <div class="control-row">
+                  <div class="control-label-row">
+                    <label class="control-label" for="positionXSlider" data-i18n="lblPositionX">Horizontal X (or drag on video):</label>
+                    <span class="control-val" id="posXVal">50%</span>
+                  </div>
+                  <input type="range" id="positionXSlider" min="15" max="85" step="1" value="50" />
+                </div>
+              </div>
+
+              <!-- Colors, Outline & Cinematic Glow Card -->
+              <div class="insp-card">
+                <div class="control-grid-2col">
+                  <div class="control-row">
+                    <label class="control-label" for="textColorPicker" data-i18n="lblTextColor">Text Color:</label>
+                    <input type="color" id="textColorPicker" value="#fffdf5" />
+                  </div>
+                  <div class="control-row">
+                    <label class="control-label" for="highlightColorPicker" data-i18n="lblHighlightColor">Active Word:</label>
+                    <input type="color" id="highlightColorPicker" value="#fde047" />
+                  </div>
+                </div>
+
+                <div class="control-grid-2col">
+                  <div class="control-row">
+                    <div class="control-label-row">
+                      <label class="control-label" for="strokeWidthSlider" data-i18n="lblStrokeWidth">Stroke Width:</label>
+                      <span class="control-val" id="strokeWidthVal">3px</span>
+                    </div>
+                    <input type="range" id="strokeWidthSlider" min="0" max="8" step="0.5" value="3" />
+                  </div>
+                  <div class="control-row">
+                    <label class="control-label" for="strokeColorPicker" data-i18n="lblStrokeColor">Stroke Color:</label>
+                    <input type="color" id="strokeColorPicker" value="#000000" />
+                  </div>
+                </div>
+
+                <div class="control-grid-2col">
+                  <div class="control-row">
+                    <div class="control-label-row">
+                      <label class="control-label" for="glowRadiusSlider" data-i18n="lblGlowRadius">Glow / Shadow:</label>
+                      <label style="font-size:0.72rem;color:var(--text-secondary);display:flex;align-items:center;gap:4px;cursor:pointer;">
+                        <input type="checkbox" id="toggleGlow" checked style="accent-color:var(--accent);">
+                        <span data-i18n="lblEnable">On</span>
+                      </label>
+                    </div>
+                    <input type="range" id="glowRadiusSlider" min="0" max="20" step="1" value="12" />
+                  </div>
+                  <div class="control-row">
+                    <label class="control-label" for="glowColorPicker" data-i18n="lblGlowColor">Glow Color:</label>
+                    <input type="color" id="glowColorPicker" value="#d97706" />
+                  </div>
+                </div>
+
+                <!-- Background Box / Ornate Golden Frame -->
+                <div class="control-grid-2col">
+                  <div class="control-row">
+                    <label class="control-label" for="bgTypeSelect" data-i18n="lblBgStyle">Frame / Background:</label>
+                    <select class="studio-select" id="bgTypeSelect">
+                      <option value="pill" data-i18n="bgPill">Rounded Pill</option>
+                      <option value="ornate-gold" data-i18n="bgOrnateGold">Ornate Gold Frame</option>
+                      <option value="glass-box" data-i18n="bgGlassBox">Frosted Glass Box</option>
+                      <option value="rect" data-i18n="bgRect">Full Box</option>
+                      <option value="none" data-i18n="bgNone">None</option>
+                    </select>
+                  </div>
+                  <div class="control-row">
+                    <div class="control-label-row">
+                      <label class="control-label" for="bgOpacitySlider" data-i18n="lblBgOpacity">Box Opacity:</label>
+                      <span class="control-val" id="bgOpacityVal">60%</span>
+                    </div>
+                    <input type="range" id="bgOpacitySlider" min="0" max="1" step="0.05" value="0.6" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Kinetic Animation & Motion FX Card -->
+              <div class="insp-card">
+                <div class="insp-card-head">
+                  <span class="insp-title" data-i18n="lblAnimationSection">Animation &amp; Motion FX</span>
+                  <span class="status-badge status-ready">GPU Cached</span>
+                </div>
+
+                <div class="control-row">
+                  <label class="control-label" for="animationModeSelect" data-i18n="lblAnimationMode">Animation Mode:</label>
+                  <select class="studio-select" id="animationModeSelect">
+                    <option value="none" data-i18n="animModeNone">None (Static — Fastest)</option>
+                    <option value="slide-up" selected data-i18n="animModeSlideUp">Cinematic Slide-Up</option>
+                    <option value="typewriter" data-i18n="animModeTypewriter">Canva Typewriter (+ Caret)</option>
+                    <option value="pop" data-i18n="animModePop">Submagic Word Pop</option>
+                    <option value="karaoke-sweep" data-i18n="animModeKaraokeSweep">CapCut Karaoke Sweep</option>
+                    <option value="glass-pill" data-i18n="animModeGlassPill">Sliding Glass Pill</option>
+                    <option value="extrusion" data-i18n="animModeExtrusion">3D Extrusion Shadow</option>
+                  </select>
+                </div>
+
+                <div class="control-grid-2col">
+                  <label class="control-label" id="typewriterCursorRow" style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+                    <input type="checkbox" id="toggleTypewriterCursor" checked style="accent-color:var(--accent);">
+                    <span data-i18n="lblTypewriterCursor">Blinking Cursor (|)</span>
+                  </label>
                   <label class="control-label" style="display:flex;align-items:center;gap:6px;cursor:pointer;">
-                    <input type="checkbox" id="toggleSlideUp" checked style="accent-color:var(--accent);width:16px;height:16px;">
+                    <input type="checkbox" id="toggleSlideUp" checked style="accent-color:var(--accent);">
                     <span data-i18n="lblSlideUp">Slide Up / Fade</span>
                   </label>
-                  <span style="font-size:.73rem;color:var(--text-muted);" data-i18n="descSlideUp">Subtle smooth entry for line transitions</span>
                 </div>
-              </div>
 
-              <!-- Kinetic Bounce Intensity Slider -->
-              <div class="control-row" id="bounceIntensityRow">
-                <div style="display:flex;align-items:center;justify-content:space-between;width:100%;">
-                  <label class="control-label" for="bounceIntensitySlider" data-i18n="lblBounceIntensity">Kinetic Bounce Intensity:</label>
-                  <span id="bounceIntensityValue" style="font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--accent);font-weight:700;">1.15x</span>
+                <div class="control-row" id="bounceIntensityRow">
+                  <div class="control-label-row">
+                    <label class="control-label" for="bounceIntensitySlider" data-i18n="lblBounceIntensity">Bounce Intensity:</label>
+                    <span class="control-val" id="bounceIntensityValue">1.15x</span>
+                  </div>
+                  <input type="range" id="bounceIntensitySlider" min="1.05" max="1.30" step="0.01" value="1.15" />
                 </div>
-                <input type="range" id="bounceIntensitySlider" min="1.05" max="1.30" step="0.01" value="1.15" />
-              </div>
-            </div>
-
-            <!-- Background Box Style & Opacity -->
-            <div class="control-grid-2col">
-              <div class="control-row">
-                <label class="control-label" for="bgTypeSelect" data-i18n="lblBgStyle">Background Box:</label>
-                <select class="studio-select" id="bgTypeSelect">
-                  <option value="pill" data-i18n="bgPill">Rounded Pill</option>
-                  <option value="rect" data-i18n="bgRect">Full Box</option>
-                  <option value="none" data-i18n="bgNone">None</option>
-                </select>
-              </div>
-              <div class="control-row">
-                <label class="control-label" for="bgOpacitySlider" data-i18n="lblBgOpacity">Box Opacity:</label>
-                <input type="range" id="bgOpacitySlider" min="0" max="1" step="0.05" value="0.6" />
-              </div>
-            </div>
-
-            <!-- Timeline Cues Section -->
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:.5rem;">
-              <span class="box-title" data-i18n="timelineHeader">Subtitle Timeline Cues</span>
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <button type="button" class="btn-secondary" id="btnUploadSrtStudio" style="font-size:.78rem;padding:4px 8px;display:inline-flex;align-items:center;gap:4px;" title="Upload SRT / VTT" data-i18n="btnUploadSrtShort">📄 Import SRT</button>
-                <button type="button" class="btn-secondary" id="btnUndoCue" style="font-size:.78rem;padding:4px 8px;" title="Undo (Ctrl+Z)" disabled>↩ Undo</button>
-                <button type="button" class="btn-secondary" id="btnRedoCue" style="font-size:.78rem;padding:4px 8px;" title="Redo (Ctrl+Y)" disabled>↪ Redo</button>
-                <button type="button" class="btn-secondary" id="btnAddCue" style="font-size:.78rem;padding:4px 10px;" data-i18n="btnAddCue">+ Add New Cue</button>
-              </div>
-            </div>
-
-            <!-- Global Timeline Shift Toolbar -->
-            <div class="timeline-shift-toolbar" id="timelineShiftToolbar">
-              <span class="shift-toolbar-label" data-i18n="lblShiftAll">⚡ Shift All Cues:</span>
-              <div class="shift-btn-group">
-                <button type="button" class="btn-shift-step" data-shift="-5">-5s</button>
-                <button type="button" class="btn-shift-step" data-shift="-1">-1s</button>
-                <button type="button" class="btn-shift-step" data-shift="-0.2">-0.2s</button>
-                <button type="button" class="btn-shift-step" data-shift="+0.2">+0.2s</button>
-                <button type="button" class="btn-shift-step" data-shift="+1">+1s</button>
-                <button type="button" class="btn-shift-step" data-shift="+5">+5s</button>
-              </div>
-            </div>
-
-            <div class="timeline-cues-container" id="timelineCueList"></div>
-
-            <!-- Export Buttons -->
-            <div style="border-top:1px solid var(--card-border);padding-top:1rem;margin-top:.5rem;">
-              <span class="box-title" data-i18n="exportHeader">Export Options</span>
-              <div class="export-buttons-grid">
-                <button type="button" class="btn-export-sub" id="btnExportSrt">
-                  <span>📄 .SRT</span>
-                  <span style="font-size:.72rem;color:var(--text-muted);">SubRip UTF-8</span>
-                </button>
-                <button type="button" class="btn-export-sub" id="btnExportVtt">
-                  <span>🌐 .VTT</span>
-                  <span style="font-size:.72rem;color:var(--text-muted);">WebVTT</span>
-                </button>
-                <button type="button" class="btn-export-sub" id="btnExportAss">
-                  <span>🎨 .ASS</span>
-                  <span style="font-size:.72rem;color:var(--text-muted);">Advanced Alpha</span>
-                </button>
-                <button type="button" class="btn-export-sub" id="btnExportAssStyled" style="border-color:var(--accent);background:rgba(6,182,212,0.06);" title="Export High-Fidelity Styled Subtitles with all Kinetic FX">
-                  <span style="color:var(--accent);">⚡ .ASS FX</span>
-                  <span style="font-size:.72rem;color:var(--accent);" data-i18n="btnInstantAssDesc">Instant Styled FX</span>
-                </button>
-              </div>
-
-              <button type="button" class="btn-sync" id="btnBurnMp4" style="margin-top:1rem;" data-i18n="btnBurnMp4">Burn Captions &amp; Export MP4 Video</button>
-              <button type="button" class="btn-secondary" id="btnCancelExport" style="display:none;width:100%;margin-top:.5rem;color:var(--danger);border-color:var(--danger);" data-i18n="btnCancelBurn">Cancel Export</button>
-
-              <div class="burn-progress-container" id="burnProgressContainer">
-                <div class="burn-progress-bar">
-                  <div class="burn-progress-fill" id="burnProgressFill"></div>
-                </div>
-                <div class="burn-progress-text" id="burnProgressText">Encoding MP4 Video: 0%</div>
               </div>
             </div>
           </div>
+
+          <!-- ============================================================
+               TAB 3: COLOR GRADING & WATERMARK LOGO
+               ============================================================ -->
+          <div class="inspector-tabpanel" role="tabpanel" id="panel-color" aria-labelledby="tab-color" hidden>
+            <div class="inspector-panel-inner">
+              <!-- Cinema Color Grading Card -->
+              <div class="insp-card">
+                <div class="insp-card-head">
+                  <span class="insp-title" data-i18n="colorGradingTitle">Cinema Color Grading</span>
+                  <button type="button" class="btn-secondary" id="btnResetColorGrade" style="padding:3px 8px;font-size:0.72rem;" data-i18n="btnReset">Reset</button>
+                </div>
+                <div class="preset-pills-grid" id="colorPresetsGrid">
+                  <button type="button" class="preset-pill-btn active" data-color-preset="original" data-i18n="colorOriginal">Original</button>
+                  <button type="button" class="preset-pill-btn" data-color-preset="desert-gold" data-i18n="colorDesertGold">Desert Gold</button>
+                  <button type="button" class="preset-pill-btn" data-color-preset="moody-obsidian" data-i18n="colorMoodyObsidian">Moody Obsidian</button>
+                  <button type="button" class="preset-pill-btn" data-color-preset="crisp-daylight" data-i18n="colorCrispDaylight">Crisp Daylight</button>
+                  <button type="button" class="preset-pill-btn" data-color-preset="vintage-film" data-i18n="colorVintageFilm">Vintage Film</button>
+                </div>
+
+                <div class="control-row">
+                  <div class="control-label-row">
+                    <label class="control-label" for="cgBrightness" data-i18n="lblBrightness">Brightness</label>
+                    <span class="control-val" id="cgBrightnessVal">100%</span>
+                  </div>
+                  <input type="range" id="cgBrightness" min="60" max="140" step="1" value="100" />
+                </div>
+
+                <div class="control-row">
+                  <div class="control-label-row">
+                    <label class="control-label" for="cgContrast" data-i18n="lblContrast">Contrast</label>
+                    <span class="control-val" id="cgContrastVal">100%</span>
+                  </div>
+                  <input type="range" id="cgContrast" min="60" max="150" step="1" value="100" />
+                </div>
+
+                <div class="control-row">
+                  <div class="control-label-row">
+                    <label class="control-label" for="cgSaturation" data-i18n="lblSaturation">Saturation</label>
+                    <span class="control-val" id="cgSaturationVal">100%</span>
+                  </div>
+                  <input type="range" id="cgSaturation" min="0" max="180" step="1" value="100" />
+                </div>
+
+                <div class="control-row">
+                  <div class="control-label-row">
+                    <label class="control-label" for="cgWarmth" data-i18n="lblWarmth">Warmth / Temp</label>
+                    <span class="control-val" id="cgWarmthVal">0</span>
+                  </div>
+                  <input type="range" id="cgWarmth" min="-50" max="50" step="1" value="0" />
+                </div>
+
+                <div class="control-row">
+                  <div class="control-label-row">
+                    <label class="control-label" for="cgVignette" data-i18n="lblVignette">Cinema Vignette</label>
+                    <span class="control-val" id="cgVignetteVal">0%</span>
+                  </div>
+                  <input type="range" id="cgVignette" min="0" max="85" step="1" value="0" />
+                </div>
+              </div>
+
+              <!-- Channel Watermark / Logo Overlay Card -->
+              <div class="insp-card">
+                <div class="insp-card-head">
+                  <span class="insp-title" data-i18n="watermarkTitle">Channel Logo / Watermark</span>
+                  <button type="button" class="btn-secondary" id="btnRemoveWatermark" style="padding:3px 8px;font-size:0.72rem;display:none;color:var(--danger);" data-i18n="btnRemoveLogo">Remove</button>
+                </div>
+                <p class="insp-desc" data-i18n="watermarkDesc">Upload a transparent PNG or SVG logo. Pre-cached as a GPU ImageBitmap and baked cleanly into exported MP4 frames.</p>
+                <button type="button" class="btn-secondary" id="btnUploadWatermark" style="width:100%;" data-i18n="btnUploadLogo">+ Upload Logo (PNG / SVG)</button>
+                <div id="watermarkFileReadout" style="font-size:0.74rem;color:var(--success);display:none;"></div>
+
+                <div class="control-row">
+                  <label class="control-label" for="watermarkCornerSelect" data-i18n="lblLogoPosition">Logo Corner Position</label>
+                  <select class="studio-select" id="watermarkCornerSelect">
+                    <option value="top-right" selected data-i18n="cornerTopRight">Top-Right</option>
+                    <option value="top-left" data-i18n="cornerTopLeft">Top-Left</option>
+                    <option value="bottom-right" data-i18n="cornerBottomRight">Bottom-Right</option>
+                    <option value="bottom-left" data-i18n="cornerBottomLeft">Bottom-Left</option>
+                  </select>
+                </div>
+
+                <div class="control-grid-2col">
+                  <div class="control-row">
+                    <div class="control-label-row">
+                      <label class="control-label" for="watermarkSizeSlider" data-i18n="lblLogoSize">Logo Size</label>
+                      <span class="control-val" id="watermarkSizeVal">12%</span>
+                    </div>
+                    <input type="range" id="watermarkSizeSlider" min="4" max="32" step="1" value="12" />
+                  </div>
+                  <div class="control-row">
+                    <div class="control-label-row">
+                      <label class="control-label" for="watermarkOpacitySlider" data-i18n="lblLogoOpacity">Opacity</label>
+                      <span class="control-val" id="watermarkOpacityVal">85%</span>
+                    </div>
+                    <input type="range" id="watermarkOpacitySlider" min="0.1" max="1" step="0.05" value="0.85" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================================
+               TAB 4: EXPORT (ZERO-DECAY TURBO GPU MP4 + SUBTITLES)
+               ============================================================ -->
+          <div class="inspector-tabpanel" role="tabpanel" id="panel-export" aria-labelledby="tab-export" hidden>
+            <div class="inspector-panel-inner">
+              <!-- Video Export Speed & Quality Settings -->
+              <div class="insp-card">
+                <div class="insp-card-head">
+                  <span class="insp-title" data-i18n="videoExportTitle">Video Burn-In Export (MP4)</span>
+                  <span class="status-badge status-cached">GPU Turbo</span>
+                </div>
+
+                <div class="control-row">
+                  <label class="control-label" for="exportSpeedModeSelect" data-i18n="lblExportEngineMode">Encoder Preset:</label>
+                  <select class="studio-select" id="exportSpeedModeSelect">
+                    <option value="realtime" selected data-i18n="modeTurboGpu">⚡ Turbo GPU (Fastest — Hardware Realtime)</option>
+                    <option value="quality" data-i18n="modeStudioQuality">🎬 Studio Max Quality (Two-Pass / Quality)</option>
+                  </select>
+                </div>
+
+                <div class="control-grid-2col">
+                  <div class="control-row">
+                    <label class="control-label" for="exportFpsSelect" data-i18n="lblExportFps">Frame Rate:</label>
+                    <select class="studio-select" id="exportFpsSelect">
+                      <option value="original" selected data-i18n="fpsOriginal">Original FPS</option>
+                      <option value="30" data-i18n="fps30Fast">30 fps (2x Faster on 60fps)</option>
+                    </select>
+                  </div>
+
+                  <div class="control-row">
+                    <label class="control-label" for="exportResSelect" data-i18n="lblExportRes">Resolution:</label>
+                    <select class="studio-select" id="exportResSelect">
+                      <option value="original" selected data-i18n="resOriginal">Original (1080p / 4K)</option>
+                      <option value="720p" data-i18n="res720Fast">Fast HD (720p)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <label class="control-label" id="streamDiskRow" style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:6px 8px;background:var(--surface-1);border:1px solid var(--border);border-radius:7px;">
+                  <input type="checkbox" id="toggleStreamToDisk" style="accent-color:var(--accent);">
+                  <span data-i18n="lblStreamToDisk">Stream directly to disk (Zero-RAM for 10+ min 4K)</span>
+                </label>
+
+                <button type="button" class="btn-sync" id="btnBurnMp4" data-i18n="btnBurnMp4">Burn Captions &amp; Export MP4 Video</button>
+                <button type="button" class="btn-secondary" id="btnCancelExport" style="display:none;width:100%;color:var(--danger);border-color:var(--danger);" data-i18n="btnCancelBurn">Cancel Export</button>
+
+                <div class="burn-progress-container" id="burnProgressContainer">
+                  <div class="burn-progress-bar">
+                    <div class="burn-progress-fill" id="burnProgressFill"></div>
+                  </div>
+                  <div class="burn-progress-text" id="burnProgressText">Encoding MP4 Video: 0%</div>
+                </div>
+              </div>
+
+              <!-- Separate Subtitle Downloads Card -->
+              <div class="insp-card">
+                <span class="insp-title" data-i18n="exportHeader">Download Subtitles Only</span>
+                <div class="export-buttons-grid">
+                  <button type="button" class="btn-export-sub" id="btnExportSrt">
+                    <span>📄 .SRT</span>
+                    <span style="font-size:0.68rem;color:var(--text-muted);">SubRip UTF-8</span>
+                  </button>
+                  <button type="button" class="btn-export-sub" id="btnExportVtt">
+                    <span>🌐 .VTT</span>
+                    <span style="font-size:0.68rem;color:var(--text-muted);">WebVTT</span>
+                  </button>
+                  <button type="button" class="btn-export-sub" id="btnExportAss">
+                    <span>🎨 .ASS</span>
+                    <span style="font-size:0.68rem;color:var(--text-muted);">SubStation</span>
+                  </button>
+                  <button type="button" class="btn-export-sub" id="btnExportAssStyled" style="border-color:rgba(124,127,242,0.4);">
+                    <span style="color:var(--accent);">⚡ .ASS FX</span>
+                    <span style="font-size:0.68rem;color:var(--text-muted);" data-i18n="btnInstantAssDesc">Styled FX</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Keyboard Shortcuts Quick Reference -->
+              <div class="insp-card">
+                <span class="insp-title" data-i18n="shortcutsTitle">Pro Shortcuts</span>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:0.72rem;color:var(--text-secondary);">
+                  <div><kbd style="font-family:var(--font-mono);padding:1px 5px;border:1px solid var(--border);border-radius:4px;">Space</kbd> Play / Pause</div>
+                  <div><kbd style="font-family:var(--font-mono);padding:1px 5px;border:1px solid var(--border);border-radius:4px;">J / K / L</kbd> -5s / Pause / +5s</div>
+                  <div><kbd style="font-family:var(--font-mono);padding:1px 5px;border:1px solid var(--border);border-radius:4px;">← / →</kbd> ±1 Frame</div>
+                  <div><kbd style="font-family:var(--font-mono);padding:1px 5px;border:1px solid var(--border);border-radius:4px;">F</kbd> Fullscreen</div>
+                  <div><kbd style="font-family:var(--font-mono);padding:1px 5px;border:1px solid var(--border);border-radius:4px;">S</kbd> Split Cue</div>
+                  <div><kbd style="font-family:var(--font-mono);padding:1px 5px;border:1px solid var(--border);border-radius:4px;">Ctrl+Z</kbd> Undo</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
-      </div>
+      </aside>
     </div>
 
-    <!-- 8-Section Comprehensive Content Layer (EN, AR, FR, IT) -->
-    <section class="tool-content-layer">
-      <!-- English Content Block -->
-      <div class="lang-content-block" data-lang="en">
-        <h2>Client-Side Video Captioning &amp; Forced Alignment Architecture</h2>
-        <p>VantorKit Auto Captions provides an enterprise-grade, zero-cloud video subtitle and forced alignment workstation engineered directly within modern web browsers. Leveraging WebGPU-accelerated multilingual neural networks alongside WebCodecs hardware rendering, this utility solves the fundamental privacy and cost bottlenecks of traditional cloud speech-to-text APIs.</p>
+    <!-- BOTTOM DOCK: INTERACTIVE MULTI-TRACK VISUAL TIMELINE -->
+    <section class="nle-timeline-dock" id="nleTimelineDock" aria-label="Interactive Multi-Track Timeline">
+      <div class="timeline-dock-header">
+        <div class="timeline-dock-left">
+          <button type="button" class="nle-icon-btn" id="btnToggleTimelineDock" style="height:26px;padding:0 8px;font-size:0.72rem;">
+            <span id="timelineDockChevron">▾</span>
+            <span data-i18n="timelineDockTitle">Timeline</span>
+          </button>
+          <button type="button" class="nle-icon-btn" id="btnSplitAtPlayhead" style="height:26px;padding:0 8px;font-size:0.72rem;" title="Split Cue at Playhead (S)">
+            ✂ <span data-i18n="btnSplitPlayhead">Split (S)</span>
+          </button>
+          <button type="button" class="nle-icon-btn" id="btnTimelineAddCue" style="height:26px;padding:0 8px;font-size:0.72rem;">
+            + <span data-i18n="btnAddCueShort">Add Cue</span>
+          </button>
+          <button type="button" class="nle-icon-btn hide-mobile" id="btnMergeNextCue" style="height:26px;padding:0 8px;font-size:0.72rem;">
+            ⛓ <span data-i18n="btnMergeCue">Merge Next</span>
+          </button>
+        </div>
 
-        <h3>1. Zero Data Transmission Privacy Model</h3>
-        <p>Traditional cloud captioning platforms transmit your proprietary video footage, private audio tracks, and confidential draft transcripts across third-party remote servers. VantorKit operates under a strict Zero-Knowledge Client-Side paradigm: all video decoding, 16 kHz audio extraction, token alignment, and video re-muxing happen exclusively inside your computer or smartphone's volatile RAM. No pixels, audio frames, or text tokens ever cross the network wire.</p>
-
-        <h3>2. What is Forced Alignment and How Does It Differ From Raw ASR?</h3>
-        <p>Standard Automatic Speech Recognition (ASR) often hallucinates, omits punctuation, or misspells technical terminology, brand names, and regional accents. Forced alignment solves this by establishing your pasted transcript as the absolute ground truth. Using the Needleman-Wunsch dynamic programming algorithm, the acoustic speech energy and phoneme tokens extracted from your audio are aligned against your exact words, guaranteeing 100% spelling preservation while achieving millisecond-accurate timestamps.</p>
-
-        <h3>3. Dynamic Word-by-Word Karaoke Highlights</h3>
-        <p>Modern short-form video algorithms on TikTok, Instagram Reels, and YouTube Shorts favor high-retention visual hooks. Our dual-layer canvas preview renders dynamic, word-by-word karaoke color transitions, pop-scale micro-animations, and outline strokes at 60 FPS, ensuring maximum viewer engagement without requiring desktop editing suites.</p>
-
-        <h3>4. WebCodecs Hardware Accelerated MP4 Burn-In</h3>
-        <p>Rather than requiring memory-heavy WebAssembly FFmpeg builds with SharedArrayBuffer constraints, VantorKit utilizes the native W3C WebCodecs API paired with a pure-JavaScript ISO BMFF muxer. This architecture encodes H.264 video at native device speed without weakening Content Security Policies or triggering cross-origin isolation restrictions.</p>
+        <div class="timeline-dock-right">
+          <div class="timeline-zoom-wrap">
+            <span data-i18n="lblZoom">Zoom</span>
+            <input type="range" id="timelineZoomSlider" min="1" max="8" step="0.5" value="1" aria-label="Timeline Zoom" />
+            <span id="timelineZoomVal">1.0x</span>
+          </div>
+        </div>
       </div>
 
-      <!-- Arabic Content Block -->
-      <div class="lang-content-block" data-lang="ar" dir="rtl">
-        <h2>استوديو التسميات التوضيحية التلقائية والمحاذاة القسرية المحلي بالكامل</h2>
-        <p>توفر أداة التسميات التوضيحية التلقائية من فانتوركيت بيئة متكاملة لتوليد وتنسيق ودمج ترجمات الفيديو المتحركة ونصوص الكاريوكي التفاعلية محلياً بالكامل داخل متصفح الويب. بفضل تسريع WebGPU وتشفير WebCodecs العتادي، تحل هذه الأداة مخاوف الخصوصية وتكاليف واجهات برمجة التطبيقات السحابية التقليدية.</p>
-
-        <h3>1. معيار الخصوصية المطلق (صفر بايت يُرفع إلى الإنترنت)</h3>
-        <p>تقوم منصات الترجمة السحابية المعتادة برفع مقاطع الفيديو وسجلات الصوت ونصوص السيناريو الحساسة إلى خوادم خارجية غير موثوقة. تعمل فانتوركيت وفق نموذج الأمان المحلي الصارم: تتم قراءة ملفات الفيديو، واستخراج الصوت بتردد 16 كيلوهرتز، وتفكيك الكلمات، وتشفير الفيديو النهائي مباشرة في الذاكرة المؤقتة RAM لجهازك دون إرسال أي معلومة عبر الشبكة.</p>
-
-        <h3>2. ما هي المحاذاة القسرية (Forced Alignment) ولماذا تتفوق على التفريغ العادي؟</h3>
-        <p>يعاني التفريغ الصوتي التلقائي التقليدي من أخطاء متكررة في الكلمات غير الشائعة، وأسماء الأعلام، والمصطلحات التقنية. في المقابل، تعتمد المحاذاة القسرية على النص المكتوب الذي تلصقه كمصدر حقيقة مطلق لا يقبل التغيير؛ حيث تستخدم خوارزمية نييدلمان-وونش لمطابقة المقاطع الصوتية مع كلماتك الأصلية بدقة متناهية بالمللي ثانية دون المساس برسم الكلمات أو الإملاء.</p>
-
-        <h3>3. تأثيرات الكاريوكي الحية والخطوط العربية الأصيلة</h3>
-        <p>تدعم الأداة التشكيل الصحيح للخط العربي بالكامل، مع خط كايرو (Cairo) المدمج وإمكانية رفع أي خط مخصص (.ttf أو .woff2). يتم تلوين الكلمة المنطوقة لحظة نطقها مع تأثيرات القفز التفاعلي المتوافقة مع أبعاد تيك توك وإنستغرام ريلز والمناطق الآمنة.</p>
-      </div>
-
-      <!-- French Content Block -->
-      <div class="lang-content-block" data-lang="fr">
-        <h2>Architecture de Sous-Titrage Vidéo Client-Side &amp; Alignement Forcé</h2>
-        <p>VantorKit Auto Captions propose un studio professionnel de sous-titrage vidéo et d'alignement forcé fonctionnant intégralement dans le navigateur. Grâce à l'accélération WebGPU et à l'encodage matériel WebCodecs, cette solution élimine les risques de fuite de données et les coûts d'abonnement cloud.</p>
-
-        <h3>1. Garantie Absolue de Confidentialité</h3>
-        <p>Aucun flux vidéo, fichier audio ou texte de script n'est transmis sur des serveurs tiers. L'extraction audio 16 kHz, l'alignement des tokens et l'incrustation vidéo finale sont exécutés exclusivement dans la mémoire vive volatile de votre machine.</p>
-
-        <h3>2. Alignement Forcé : Respect Intégral de Votre Orthographe</h3>
-        <p>L'alignement forcé utilise votre transcription comme référence absolue de vérité. L'algorithme dynamique Needleman-Wunsch synchronise les marqueurs temporels acoustiques sur vos propres mots sans jamais altérer votre vocabulaire ni vos noms propres.</p>
-      </div>
-
-      <!-- Italian Content Block -->
-      <div class="lang-content-block" data-lang="it">
-        <h2>Studio di Sottotitolazione Video &amp; Allineamento Forzato Locale</h2>
-        <p>VantorKit Auto Captions offre una workstation completa per generare, personalizzare e incidere sottotitoli video animati stile karaoke direttamente nel browser, sfruttando WebGPU e WebCodecs con zero trasmissione cloud.</p>
-
-        <h3>1. Riservatezza Assoluta Locale</h3>
-        <p>Nessun dato multimediale o trascrizione lascia mai la memoria RAM del tuo dispositivo. L'intera elaborazione audio-video avviene senza dipendenze da server remoti.</p>
-
-        <h3>2. Allineamento Forzato ad Alta Precisione</h3>
-        <p>Grazie all'allineamento forzato Needleman-Wunsch, le parole che incolli rimangono intatte al 100%, sincronizzando i millisecondi audio sui tuoi termini esatti.</p>
+      <div class="nle-timeline-viewport" id="timelineViewport">
+        <div class="timeline-canvas-stage" id="timelineCanvasStage">
+          <div class="timeline-ruler" id="timelineRuler"></div>
+          <div class="timeline-track-cues" id="timelineCuesTrack"></div>
+          <div class="timeline-track-wave" id="timelineWaveTrack">
+            <canvas id="timelineWaveformCanvas" width="1200" height="66"></canvas>
+          </div>
+          <div class="timeline-playhead" id="timelinePlayhead"></div>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- Standard Site Footer -->
-  <footer class="site-footer" role="contentinfo">
-    <div class="footer-container">
-      <div class="footer-links">
-        <a href="../about.html" class="footer-link">About</a>
-        <a href="../privacy.html" class="footer-link">Privacy Policy</a>
-        <a href="../terms.html" class="footer-link">Terms of Service</a>
-        <a href="../contact.html" class="footer-link">Contact</a>
-        <a href="https://github.com/hajjami4270/vantorkit" target="_blank" rel="noopener noreferrer" class="footer-link" aria-label="View VantorKit on GitHub">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:middle"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
-      </div>
-      <p class="footer-copy" data-i18n="footerText">© 2026 VantorKit. Fast, private, and free client-side web utilities. All processing happens locally in your browser.</p>
-    </div>
-  </footer>
+  <div class="timeline-drag-tooltip" id="timelineDragTooltip">00:00.00</div>
 
-  <!-- Export Progress Modal (Active Foreground Canvas Preview) -->
+  <!-- Export Progress Modal (Live Telemetry: Engine Mode, FPS, Speed, Elapsed & ETA) -->
   <div class="export-modal-backdrop" id="exportProgressModal" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
     <div class="export-modal-card">
       <div class="export-modal-header">
         <div style="display:flex;align-items:center;gap:8px;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
-          <span class="box-title" id="exportModalTitle" data-i18n="exportModalTitle" style="margin:0;font-size:1.05rem;">Exporting Captioned Video...</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+          <span class="insp-title" id="exportModalTitle" data-i18n="exportModalTitle" style="font-size:0.96rem;">Exporting Captioned Video...</span>
         </div>
-        <span class="status-badge status-ready" id="exportModalBadge" style="font-size:.72rem;" data-i18n="engineGpuTurbo">⚡ GPU Turbo MP4</span>
+        <span class="status-badge status-cached" id="exportModalBadge" data-i18n="engineGpuTurbo">⚡ GPU Turbo MP4</span>
       </div>
 
       <div class="export-modal-preview-wrap">
         <div class="export-live-indicator">
-          <span style="width:6px;height:6px;border-radius:50%;background:#fff;display:inline-block;animation:pulse 1s infinite alternate;"></span>
+          <span style="width:6px;height:6px;border-radius:50%;background:#fff;display:inline-block;"></span>
           <span data-i18n="exportLiveIndicator">LIVE ENCODING</span>
         </div>
         <canvas id="exportLivePreviewCanvas" width="640" height="360"></canvas>
       </div>
 
-      <div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:.84rem;gap:8px;flex-wrap:wrap;">
-          <span id="exportModalProgressText" style="font-weight:700;color:var(--accent);" aria-live="polite">0%</span>
-          <span id="exportModalSpeedText" style="font-family:'JetBrains Mono',monospace;color:#38bdf8;font-size:.78rem;">0 fps • 0.0x</span>
-          <span id="exportModalTimeText" style="font-family:'JetBrains Mono',monospace;color:var(--text-muted);font-size:.8rem;">00:00 / 00:00</span>
+      <div class="export-telemetry-grid">
+        <div class="export-telemetry-box">
+          <span class="export-telemetry-lbl" data-i18n="lblSpeed">Speed</span>
+          <span class="export-telemetry-val" id="exportModalSpeedText">0 fps • 0.0x</span>
         </div>
-        <div class="burn-progress-bar" id="exportModalProgressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="exportModalProgressText" style="height:10px;border-radius:999px;background:rgba(255,255,255,0.06);overflow:hidden;border:1px solid rgba(255,255,255,0.1);">
-          <div class="burn-progress-fill" id="exportModalProgressFill" style="width:0%;height:100%;background:linear-gradient(90deg, #06b6d4, #3b82f6);transition:width 0.15s ease;"></div>
+        <div class="export-telemetry-box">
+          <span class="export-telemetry-lbl" data-i18n="lblElapsed">Elapsed</span>
+          <span class="export-telemetry-val" id="exportModalElapsedText">00:00</span>
+        </div>
+        <div class="export-telemetry-box">
+          <span class="export-telemetry-lbl" data-i18n="lblEta">ETA</span>
+          <span class="export-telemetry-val" id="exportModalEtaText">--:--</span>
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:0.8rem;gap:8px;">
+          <span id="exportModalProgressText" style="font-weight:600;color:var(--accent);" aria-live="polite">0%</span>
+          <span id="exportModalTimeText" style="font-family:var(--font-mono);color:var(--text-muted);font-size:0.75rem;direction:ltr;">00:00 / 00:00</span>
+        </div>
+        <div class="burn-progress-bar" id="exportModalProgressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="exportModalProgressText" style="height:10px;">
+          <div class="burn-progress-fill" id="exportModalProgressFill"></div>
         </div>
       </div>
 
       <div style="display:flex;gap:10px;justify-content:flex-end;align-items:center;">
-        <button type="button" class="btn-secondary" id="btnCancelModalExport" style="color:var(--danger);border-color:var(--danger);font-size:.85rem;padding:.5rem 1.25rem;" data-i18n="btnCancelBurn">Cancel Export</button>
+        <button type="button" class="btn-secondary" id="btnCancelModalExport" style="color:var(--danger);border-color:var(--danger);" data-i18n="btnCancelBurn">Cancel Export</button>
       </div>
     </div>
   </div>
 
   <!-- Toast Element -->
   <div class="toast" id="toastNotification" role="status" aria-live="polite">
-    <svg id="toastIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    <svg id="toastIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
     <span id="toastMessage">Done!</span>
   </div>
 
-  <!-- Scripts (100% Local Self-Hosted Bundle — Zero External CDN Failures) -->
+  <!-- Self-Hosted Scripts (Zero External CDN Failures) -->
   <script src="./js/mp4box.all.min.js" defer></script>
   <script src="./js/mp4-muxer.js" defer></script>
   <script src="./js/auto-captions.js" defer></script>

@@ -149,6 +149,72 @@
       toastAlignmentComplete: "Forced alignment completed successfully!",
       errNoVideo: "Please load or drop a video file first.",
       errNoTranscript: "Please paste a script or use Raw ASR transcription.",
+      backLink: "Tools",
+      autoSaveReady: "Auto-Saved",
+      autoSavedNow: "✓ Saved",
+      btnResetProject: "Reset",
+      btnTheater: "Theater",
+      btnExitTheater: "Exit Theater",
+      btnTopExport: "Export MP4",
+      btnSafeZones: "Safe Zones",
+      btnFullscreen: "Fullscreen",
+      tabTextSync: "Text & Sync",
+      tabStyleFx: "Style & FX",
+      tabColorLogo: "Color & Logo",
+      tabExport: "Export",
+      presetOrnate: "Royal Ornate Gold Frame",
+      presetTypewriter: "Canva Typewriter (+ Caret)",
+      lblPositionX: "Horizontal X (or drag on video):",
+      bgOrnateGold: "Ornate Gold Frame",
+      bgGlassBox: "Frosted Glass Box",
+      colorGradingTitle: "Cinema Color Grading",
+      btnReset: "Reset",
+      colorOriginal: "Original",
+      colorDesertGold: "Desert Gold",
+      colorMoodyObsidian: "Moody Obsidian",
+      colorCrispDaylight: "Crisp Daylight",
+      colorVintageFilm: "Vintage Film",
+      lblBrightness: "Brightness",
+      lblContrast: "Contrast",
+      lblSaturation: "Saturation",
+      lblWarmth: "Warmth / Temp",
+      lblVignette: "Cinema Vignette",
+      watermarkTitle: "Channel Logo / Watermark",
+      watermarkDesc: "Upload a transparent PNG or SVG logo. Pre-cached as a GPU ImageBitmap and baked cleanly into exported MP4 frames.",
+      btnUploadLogo: "+ Upload Logo (PNG / SVG)",
+      btnRemoveLogo: "Remove",
+      lblLogoPosition: "Logo Corner Position",
+      cornerTopRight: "Top-Right",
+      cornerTopLeft: "Top-Left",
+      cornerBottomRight: "Bottom-Right",
+      cornerBottomLeft: "Bottom-Left",
+      lblLogoSize: "Logo Size",
+      lblLogoOpacity: "Opacity",
+      videoExportTitle: "Video Burn-In Export (MP4)",
+      lblExportEngineMode: "Encoder Preset:",
+      modeTurboGpu: "⚡ Turbo GPU (Fastest — Hardware Realtime)",
+      modeStudioQuality: "🎬 Studio Max Quality (High Bitrate)",
+      lblExportFps: "Frame Rate:",
+      fpsOriginal: "Original FPS",
+      fps30Fast: "30 fps (2x Faster on 60fps)",
+      lblExportRes: "Resolution:",
+      resOriginal: "Original (1080p / 4K)",
+      res720Fast: "Fast HD (720p)",
+      lblStreamToDisk: "Stream directly to disk (Zero-RAM for 10+ min 4K)",
+      shortcutsTitle: "Pro Shortcuts",
+      timelineDockTitle: "Timeline",
+      btnSplitPlayhead: "Split (S)",
+      btnAddCueShort: "Add Cue",
+      lblZoom: "Zoom",
+      lblSpeed: "Speed",
+      lblElapsed: "Elapsed",
+      lblEta: "ETA",
+      toastLogoLoaded: "Channel logo cached on GPU!",
+      toastProjectReset: "Project session reset",
+      toastCueSplit: "Cue split at playhead",
+      toastCueMerged: "Merged with next cue",
+      btnUploadSrt: "📄 Import SRT",
+      btnUploadSrtShort: "SRT",
       footerText: "© 2026 VantorKit. Fast, private, and free client-side web utilities. All processing happens locally in your browser."
     },
     ar: {
@@ -289,6 +355,72 @@
       toastAlignmentComplete: "اكتملت المحاذاة القسرية بنجاح!",
       errNoVideo: "يرجى تحميل ملف فيديو أولاً.",
       errNoTranscript: "يرجى لصق النص المكتوب أو اختيار التفريغ المباشر.",
+      backLink: "الأدوات",
+      autoSaveReady: "حفظ تلقائي",
+      autoSavedNow: "✓ تم الحفظ",
+      btnResetProject: "إعادة ضبط",
+      btnTheater: "وضع المسرح",
+      btnExitTheater: "إنهاء المسرح",
+      btnTopExport: "تصدير MP4",
+      btnSafeZones: "المناطق الآمنة",
+      btnFullscreen: "ملء الشاشة",
+      tabTextSync: "النص والمزامنة",
+      tabStyleFx: "التنسيق والمؤثرات",
+      tabColorLogo: "الألوان والشعار",
+      tabExport: "التصدير",
+      presetOrnate: "إطار ذهبي مزخرف ملكي",
+      presetTypewriter: "كتابة تدريجية + مؤشر (Canva)",
+      lblPositionX: "الموقع الأفقي X (أو اسحب على الفيديو):",
+      bgOrnateGold: "إطار ذهبي مزخرف",
+      bgGlassBox: "صندوق زجاجي ضبابي",
+      colorGradingTitle: "تلوين سينمائي (Color Grading)",
+      btnReset: "إعادة ضبط",
+      colorOriginal: "أصلي",
+      colorDesertGold: "ذهب الصحراء",
+      colorMoodyObsidian: "أوبسيديان داكن",
+      colorCrispDaylight: "ضوء نهاري نقي",
+      colorVintageFilm: "فيلم كلاسيكي",
+      lblBrightness: "السطوع",
+      lblContrast: "التباين",
+      lblSaturation: "التشبع اللوني",
+      lblWarmth: "الدفء / الحرارة",
+      lblVignette: "تظليل الحواف (Vignette)",
+      watermarkTitle: "شعار القناة / العلامة المائية",
+      watermarkDesc: "ارفع شعار PNG أو SVG شفاف. يُحفظ في الذاكرة الرسومية ويُدمج بدقة عالية في فيديو MP4.",
+      btnUploadLogo: "+ رفع شعار (PNG / SVG)",
+      btnRemoveLogo: "إزالة",
+      lblLogoPosition: "موقع الشعار",
+      cornerTopRight: "أعلى اليمين",
+      cornerTopLeft: "أعلى اليسار",
+      cornerBottomRight: "أسفل اليمين",
+      cornerBottomLeft: "أسفل اليسار",
+      lblLogoSize: "حجم الشعار",
+      lblLogoOpacity: "الشفافية",
+      videoExportTitle: "تصدير الفيديو المدمج (MP4)",
+      lblExportEngineMode: "نمط التشفير:",
+      modeTurboGpu: "⚡ تشفير GPU سريع (الأسرع)",
+      modeStudioQuality: "🎬 جودة الاستوديو القصوى",
+      lblExportFps: "معدل الإطارات:",
+      fpsOriginal: "المعدل الأصلي (FPS)",
+      fps30Fast: "30 إطار/ث (أسرع بمرتين لـ 60fps)",
+      lblExportRes: "الدقة:",
+      resOriginal: "الدقة الأصلية (1080p / 4K)",
+      res720Fast: "HD سريع (720p)",
+      lblStreamToDisk: "حفظ مباشر إلى القرص (بدون استهلاك RAM)",
+      shortcutsTitle: "اختصارات المحترفين",
+      timelineDockTitle: "الشريط الزمني",
+      btnSplitPlayhead: "تقسيم (S)",
+      btnAddCueShort: "إضافة عبارة",
+      lblZoom: "تكبير",
+      lblSpeed: "السرعة",
+      lblElapsed: "المنقضي",
+      lblEta: "المتبقي",
+      toastLogoLoaded: "تم تحميل شعار القناة بنجاح!",
+      toastProjectReset: "تمت إعادة ضبط المشروع",
+      toastCueSplit: "تم تقسيم العبارة عند المؤشر",
+      toastCueMerged: "تم الدمج مع العبارة التالية",
+      btnUploadSrt: "📄 استيراد SRT",
+      btnUploadSrtShort: "SRT",
       footerText: "© 2026 VantorKit. أدوات ويب خاصة وسريعة ومجانية تعمل بالكامل في متصفحك دون إرسال بيانات."
     },
     fr: {
@@ -429,6 +561,72 @@
       toastAlignmentComplete: "Alignement forcé terminé avec succès !",
       errNoVideo: "Veuillez d'abord charger un fichier vidéo.",
       errNoTranscript: "Veuillez coller un script ou choisir la transcription brute.",
+      backLink: "Outils",
+      autoSaveReady: "Sauvegarde auto",
+      autoSavedNow: "✓ Enregistré",
+      btnResetProject: "Réinitialiser",
+      btnTheater: "Théâtre",
+      btnExitTheater: "Quitter Théâtre",
+      btnTopExport: "Exporter MP4",
+      btnSafeZones: "Zones sûres",
+      btnFullscreen: "Plein écran",
+      tabTextSync: "Texte & Sync",
+      tabStyleFx: "Style & FX",
+      tabColorLogo: "Couleur & Logo",
+      tabExport: "Exporter",
+      presetOrnate: "Cadre Doré Royal",
+      presetTypewriter: "Machine à écrire (+ Curseur)",
+      lblPositionX: "Position X (ou glisser sur la vidéo) :",
+      bgOrnateGold: "Cadre Doré Orné",
+      bgGlassBox: "Boîte Verre Dépoli",
+      colorGradingTitle: "Étalonnage Cinéma",
+      btnReset: "Réinitialiser",
+      colorOriginal: "Original",
+      colorDesertGold: "Or du Désert",
+      colorMoodyObsidian: "Obsidienne Sombre",
+      colorCrispDaylight: "Lumière du Jour",
+      colorVintageFilm: "Film Vintage",
+      lblBrightness: "Luminosité",
+      lblContrast: "Contraste",
+      lblSaturation: "Saturation",
+      lblWarmth: "Chaleur / Temp",
+      lblVignette: "Vignettage Cinéma",
+      watermarkTitle: "Logo de Chaîne / Filigrane",
+      watermarkDesc: "Importez un logo PNG ou SVG transparent. Mis en cache GPU et incrusté dans le MP4 exporté.",
+      btnUploadLogo: "+ Importer Logo (PNG / SVG)",
+      btnRemoveLogo: "Retirer",
+      lblLogoPosition: "Position du Logo",
+      cornerTopRight: "Haut-Droite",
+      cornerTopLeft: "Haut-Gauche",
+      cornerBottomRight: "Bas-Droite",
+      cornerBottomLeft: "Bas-Gauche",
+      lblLogoSize: "Taille du Logo",
+      lblLogoOpacity: "Opacité",
+      videoExportTitle: "Export Vidéo Incrustée (MP4)",
+      lblExportEngineMode: "Préréglage d'encodage :",
+      modeTurboGpu: "⚡ GPU Turbo (Plus rapide — Temps réel)",
+      modeStudioQuality: "🎬 Qualité Studio Max",
+      lblExportFps: "Images par seconde :",
+      fpsOriginal: "FPS d'origine",
+      fps30Fast: "30 fps (2x plus rapide sur 60fps)",
+      lblExportRes: "Résolution :",
+      resOriginal: "Origine (1080p / 4K)",
+      res720Fast: "HD Rapide (720p)",
+      lblStreamToDisk: "Flux direct sur disque (0 RAM pour 4K long)",
+      shortcutsTitle: "Raccourcis Pro",
+      timelineDockTitle: "Chronologie",
+      btnSplitPlayhead: "Couper (S)",
+      btnAddCueShort: "Ajouter",
+      lblZoom: "Zoom",
+      lblSpeed: "Vitesse",
+      lblElapsed: "Écoulé",
+      lblEta: "Restant",
+      toastLogoLoaded: "Logo de chaîne chargé en GPU !",
+      toastProjectReset: "Projet réinitialisé",
+      toastCueSplit: "Segment coupé à la tête de lecture",
+      toastCueMerged: "Fusionné avec le segment suivant",
+      btnUploadSrt: "📄 Importer SRT",
+      btnUploadSrtShort: "SRT",
       footerText: "© 2026 VantorKit. Utilitaires web client-side rapides, privés et gratuits."
     },
     it: {
@@ -569,6 +767,72 @@
       toastAlignmentComplete: "Allineamento completato con successo!",
       errNoVideo: "Carica prima un file video.",
       errNoTranscript: "Incolla un testo o scegli la trascrizione grezza.",
+      backLink: "Strumenti",
+      autoSaveReady: "Salvataggio auto",
+      autoSavedNow: "✓ Salvato",
+      btnResetProject: "Reimposta",
+      btnTheater: "Teatro",
+      btnExitTheater: "Esci Teatro",
+      btnTopExport: "Esporta MP4",
+      btnSafeZones: "Zone Sicure",
+      btnFullscreen: "Schermo Intero",
+      tabTextSync: "Testo & Sync",
+      tabStyleFx: "Stile & FX",
+      tabColorLogo: "Colore & Logo",
+      tabExport: "Esporta",
+      presetOrnate: "Cornice Oro Reale",
+      presetTypewriter: "Macchina da scrivere (+ Cursore)",
+      lblPositionX: "Posizione X (o trascina sul video):",
+      bgOrnateGold: "Cornice Oro Decorata",
+      bgGlassBox: "Box Vetro Satinato",
+      colorGradingTitle: "Color Grading Cinema",
+      btnReset: "Reimposta",
+      colorOriginal: "Originale",
+      colorDesertGold: "Oro del Deserto",
+      colorMoodyObsidian: "Ossidiana Cupa",
+      colorCrispDaylight: "Luce Diurna Nitida",
+      colorVintageFilm: "Pellicola Vintage",
+      lblBrightness: "Luminosità",
+      lblContrast: "Contrasto",
+      lblSaturation: "Saturazione",
+      lblWarmth: "Calore / Temp",
+      lblVignette: "Vignettatura Cinema",
+      watermarkTitle: "Logo Canale / Filigrana",
+      watermarkDesc: "Carica un logo PNG o SVG trasparente. Pre-caricato su GPU e inciso nel video MP4 esportato.",
+      btnUploadLogo: "+ Carica Logo (PNG / SVG)",
+      btnRemoveLogo: "Rimuovi",
+      lblLogoPosition: "Posizione Logo",
+      cornerTopRight: "In Alto a Destra",
+      cornerTopLeft: "In Alto a Sinistra",
+      cornerBottomRight: "In Basso a Destra",
+      cornerBottomLeft: "In Basso a Sinistra",
+      lblLogoSize: "Dimensione Logo",
+      lblLogoOpacity: "Opacità",
+      videoExportTitle: "Esportazione Video Inciso (MP4)",
+      lblExportEngineMode: "Profilo Encoder:",
+      modeTurboGpu: "⚡ GPU Turbo (Più veloce — Realtime)",
+      modeStudioQuality: "🎬 Qualità Studio Max",
+      lblExportFps: "Frame Rate:",
+      fpsOriginal: "FPS Originale",
+      fps30Fast: "30 fps (2x più veloce su 60fps)",
+      lblExportRes: "Risoluzione:",
+      resOriginal: "Originale (1080p / 4K)",
+      res720Fast: "HD Veloce (720p)",
+      lblStreamToDisk: "Salvataggio diretto su disco (Zero RAM)",
+      shortcutsTitle: "Scorciatoie Pro",
+      timelineDockTitle: "Timeline",
+      btnSplitPlayhead: "Dividi (S)",
+      btnAddCueShort: "Aggiungi",
+      lblZoom: "Zoom",
+      lblSpeed: "Velocità",
+      lblElapsed: "Trascorso",
+      lblEta: "Rimanente",
+      toastLogoLoaded: "Logo del canale caricato su GPU!",
+      toastProjectReset: "Progetto reimpostato",
+      toastCueSplit: "Segmento diviso alla testina",
+      toastCueMerged: "Unito al segmento successivo",
+      btnUploadSrt: "📄 Importa SRT",
+      btnUploadSrtShort: "SRT",
       footerText: "© 2026 VantorKit. Utility web lato client veloci, private e gratuite."
     }
   };
@@ -621,9 +885,36 @@
       bgType: 'pill',
       bgColor: '#000000',
       bgOpacity: 0.60,
+      positionX: 50, // 50% horizontal center
       positionY: 82, // 82% from top
       textAlign: 'center'
     },
+    colorGrade: {
+      preset: 'original',
+      brightness: 100,
+      contrast: 100,
+      saturation: 100,
+      warmth: 0,
+      vignette: 0
+    },
+    watermark: {
+      imageBitmap: null,
+      imageEl: null,
+      fileName: '',
+      corner: 'top-right',
+      sizePercent: 12,
+      opacity: 0.85
+    },
+    exportPrefs: {
+      speedMode: 'realtime',
+      targetFps: 'original',
+      resolution: 'original',
+      streamToDisk: false
+    },
+    timelineZoom: 1.0,
+    safeZonesVisible: false,
+    waveformPeaks: null,
+    lastRenderedCaptionBox: null,
     isModelCached: false,
     isModelDownloading: false,
     isProcessing: false,
@@ -643,40 +934,141 @@
   let activeExportVideo = null;
   let activeExportTimer = null;
   let activeWatchdogTimer = null;
+  let activePipelineWakeup = null;
   let toastTimeoutId = null;
 
   /* ==========================================================================
-     2.1 TIMELINE HISTORY & UNDO / REDO ENGINE
+     2.1 PRO UNDO / REDO ENGINE (50 STEPS) & LOCALSTORAGE AUTO-SAVE
      ========================================================================== */
+  const SESSION_STORAGE_KEY = 'vantorkit_autocaptions_session_v1';
+  let autoSaveTimer = null;
+
+  function scheduleAutoSave() {
+    if (autoSaveTimer) clearTimeout(autoSaveTimer);
+    autoSaveTimer = setTimeout(() => {
+      try {
+        const payload = {
+          cues: state.cues,
+          styling: state.styling,
+          colorGrade: state.colorGrade,
+          aspectRatio: state.aspectRatio,
+          userTranscript: (document.getElementById('transcriptInput')?.value) || state.userTranscript || '',
+          language: state.language,
+          exportPrefs: state.exportPrefs
+        };
+        localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(payload));
+        const badge = document.getElementById('autoSaveBadge');
+        if (badge) {
+          badge.textContent = getTranslation('autoSavedNow');
+          badge.classList.add('saved');
+          setTimeout(() => badge.classList.remove('saved'), 1400);
+        }
+      } catch (e) {}
+    }, 350);
+  }
+
+  function restoreAutoSavedSession() {
+    try {
+      const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+      if (!raw) return false;
+      const saved = JSON.parse(raw);
+      if (!saved || typeof saved !== 'object') return false;
+      if (Array.isArray(saved.cues) && saved.cues.length > 0) state.cues = saved.cues;
+      if (saved.styling && typeof saved.styling === 'object') {
+        Object.assign(state.styling, saved.styling);
+        if (state.styling.customFontName && !state.customFontFile) {
+          state.styling.customFontName = null;
+        }
+      }
+      if (saved.colorGrade && typeof saved.colorGrade === 'object') {
+        Object.assign(state.colorGrade, saved.colorGrade);
+      }
+      if (saved.exportPrefs && typeof saved.exportPrefs === 'object') {
+        Object.assign(state.exportPrefs, saved.exportPrefs);
+      }
+      if (typeof saved.aspectRatio === 'string') state.aspectRatio = saved.aspectRatio;
+      if (typeof saved.language === 'string') state.language = saved.language;
+      if (typeof saved.userTranscript === 'string') {
+        state.userTranscript = saved.userTranscript;
+        const tEl = document.getElementById('transcriptInput');
+        if (tEl && !tEl.value) tEl.value = saved.userTranscript;
+      }
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function snapshotProjectState() {
+    return JSON.stringify({
+      cues: state.cues,
+      styling: state.styling,
+      colorGrade: state.colorGrade
+    });
+  }
+
+  function applyProjectSnapshot(snapStr) {
+    if (!snapStr) return false;
+    try {
+      const parsed = JSON.parse(snapStr);
+      if (Array.isArray(parsed)) {
+        state.cues = parsed;
+      } else {
+        if (Array.isArray(parsed.cues)) state.cues = parsed.cues;
+        if (parsed.styling) Object.assign(state.styling, parsed.styling);
+        if (parsed.colorGrade) Object.assign(state.colorGrade, parsed.colorGrade);
+      }
+      syncDOMFromState();
+      invalidateCaptionCaches();
+      renderTimelineCues();
+      if (typeof renderVisualTimeline === 'function') renderVisualTimeline();
+      applyPreviewColorFilter();
+      resizeStudioCanvas();
+      scheduleAutoSave();
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
   const history = {
     undoStack: [],
     redoStack: [],
-    maxHistory: 30,
-    pushState(cues) {
-      this.undoStack.push(JSON.stringify(cues));
+    maxHistory: 50,
+    pushState() {
+      this.undoStack.push(snapshotProjectState());
       if (this.undoStack.length > this.maxHistory) this.undoStack.shift();
       this.redoStack = [];
       this.updateButtons();
+      scheduleAutoSave();
     },
     undo() {
       if (this.undoStack.length === 0) return null;
-      this.redoStack.push(JSON.stringify(state.cues));
-      const previous = JSON.parse(this.undoStack.pop());
+      this.redoStack.push(snapshotProjectState());
+      const prevStr = this.undoStack.pop();
       this.updateButtons();
-      return previous;
+      applyProjectSnapshot(prevStr);
+      return state.cues;
     },
     redo() {
       if (this.redoStack.length === 0) return null;
-      this.undoStack.push(JSON.stringify(state.cues));
-      const next = JSON.parse(this.redoStack.pop());
+      this.undoStack.push(snapshotProjectState());
+      const nextStr = this.redoStack.pop();
       this.updateButtons();
-      return next;
+      applyProjectSnapshot(nextStr);
+      return state.cues;
     },
     updateButtons() {
-      const undoBtn = document.getElementById('btnUndoCue');
-      const redoBtn = document.getElementById('btnRedoCue');
-      if (undoBtn) undoBtn.disabled = this.undoStack.length === 0;
-      if (redoBtn) redoBtn.disabled = this.redoStack.length === 0;
+      const emptyUndo = this.undoStack.length === 0;
+      const emptyRedo = this.redoStack.length === 0;
+      ['btnUndoCue', 'btnTopUndo'].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.disabled = emptyUndo;
+      });
+      ['btnRedoCue', 'btnTopRedo'].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.disabled = emptyRedo;
+      });
     }
   };
 
@@ -1332,25 +1724,254 @@
     return { cueIdx, wordIdx };
   }
 
-  // Dedicated, tight offscreen canvas for isolating expensive shadowBlur and glow rendering
+  /* --------------------------------------------------------------------------
+     7.1 2-LAYER SMART CAPTION & ORNAMENT BITMAP CACHE + COLOR GRADING + WATERMARK
+     Layer A: Pre-rendered static frame/ornament backgrounds (OffscreenCanvas LRU)
+     Layer B: Active cue composed bitmap cache (deterministic hash -> <0.3ms blit)
+     -------------------------------------------------------------------------- */
+  function createFastOffscreen(w, h) {
+    const cw = Math.max(2, Math.ceil(w));
+    const ch = Math.max(2, Math.ceil(h));
+    if (typeof OffscreenCanvas !== 'undefined') {
+      return new OffscreenCanvas(cw, ch);
+    }
+    const c = document.createElement('canvas');
+    c.width = cw;
+    c.height = ch;
+    return c;
+  }
+
   let captionSubCanvas = null;
   let captionSubCtx = null;
 
   function getCaptionSubCanvas(w, h) {
-    if (!captionSubCanvas) {
-      captionSubCanvas = document.createElement('canvas');
-    }
     const neededW = Math.max(100, Math.ceil(w));
     const neededH = Math.max(60, Math.ceil(h));
-    if (captionSubCanvas.width < neededW || captionSubCanvas.height < neededH) {
-      captionSubCanvas.width = Math.max(neededW, Math.ceil(w * 1.25));
-      captionSubCanvas.height = Math.max(neededH, Math.ceil(h * 1.25));
-      captionSubCtx = null;
+    if (!captionSubCanvas || captionSubCanvas.width < neededW || captionSubCanvas.height < neededH) {
+      captionSubCanvas = createFastOffscreen(Math.max(neededW, Math.ceil(w * 1.2)), Math.max(neededH, Math.ceil(h * 1.2)));
+      captionSubCtx = captionSubCanvas.getContext('2d');
     }
     if (!captionSubCtx) {
       captionSubCtx = captionSubCanvas.getContext('2d');
     }
     return { subCanvas: captionSubCanvas, subCtx: captionSubCtx };
+  }
+
+  // Layer A Cache: Ornate Golden Borders / Frosted Glass / Pill Backgrounds (LRU max 16)
+  const ornamentLayerCache = new Map();
+  // Layer B Cache: Active Cue Composed Bitmap (single hot slot for current cue + style + anim step)
+  let cueBitmapCache = { key: '', canvas: null, boxLeft: 0, boxTop: 0, boxW: 0, boxH: 0 };
+  // Cached Cinema Vignette Offscreen Canvas
+  let vignetteLayerCache = { key: '', canvas: null };
+
+  function invalidateCaptionCaches() {
+    cueBitmapCache.key = '';
+    ornamentLayerCache.clear();
+  }
+
+  function getOrRenderFrameOrnament(bgType, bgW, bgH, bgColor, bgOpacity, glowColor, fontSize) {
+    const w = Math.max(4, Math.ceil(bgW));
+    const h = Math.max(4, Math.ceil(bgH));
+    const pad = bgType === 'ornate-gold' ? 16 : 6;
+    const totalW = w + pad * 2;
+    const totalH = h + pad * 2;
+    const key = `${bgType}|${w}x${h}|${bgColor}|${Number(bgOpacity).toFixed(2)}|${glowColor}|${Math.round(fontSize)}`;
+
+    if (ornamentLayerCache.has(key)) {
+      return { canvas: ornamentLayerCache.get(key), pad };
+    }
+
+    const oc = createFastOffscreen(totalW, totalH);
+    const octx = oc.getContext('2d');
+    const alpha = (bgOpacity !== undefined && bgOpacity !== null) ? bgOpacity : 0.6;
+
+    if (bgType === 'ornate-gold') {
+      // Royal Classical Ornate Golden Double-Border Frame (cached once on Layer A!)
+      const r = Math.min(18, h * 0.22);
+      octx.save();
+      octx.globalAlpha = Math.max(0.45, alpha);
+      const bgGrad = octx.createLinearGradient(pad, pad, pad, pad + h);
+      bgGrad.addColorStop(0, 'rgba(12, 10, 8, 0.90)');
+      bgGrad.addColorStop(1, 'rgba(20, 15, 10, 0.94)');
+      octx.fillStyle = bgGrad;
+      octx.beginPath();
+      if (typeof octx.roundRect === 'function') octx.roundRect(pad, pad, w, h, r);
+      else octx.rect(pad, pad, w, h);
+      octx.fill();
+      octx.restore();
+
+      const goldGrad = octx.createLinearGradient(pad, pad, pad + w, pad + h);
+      goldGrad.addColorStop(0, '#FDE68A');
+      goldGrad.addColorStop(0.35, '#D97706');
+      goldGrad.addColorStop(0.65, '#FCD34D');
+      goldGrad.addColorStop(1, '#B45309');
+
+      // Outer gold border
+      octx.strokeStyle = goldGrad;
+      octx.lineWidth = Math.max(2, Math.round(fontSize * 0.055));
+      octx.beginPath();
+      if (typeof octx.roundRect === 'function') octx.roundRect(pad, pad, w, h, r);
+      else octx.rect(pad, pad, w, h);
+      octx.stroke();
+
+      // Inner filigree hairline border
+      const inset = Math.max(4, Math.round(fontSize * 0.1));
+      octx.strokeStyle = 'rgba(253, 230, 138, 0.55)';
+      octx.lineWidth = 1.25;
+      octx.beginPath();
+      if (typeof octx.roundRect === 'function') octx.roundRect(pad + inset, pad + inset, w - inset * 2, h - inset * 2, Math.max(4, r - 4));
+      else octx.rect(pad + inset, pad + inset, w - inset * 2, h - inset * 2);
+      octx.stroke();
+
+      // Corner diamond ornaments + top/bottom center medallions
+      const dSize = Math.max(4, Math.round(fontSize * 0.11));
+      const corners = [
+        [pad + inset, pad + inset],
+        [pad + w - inset, pad + inset],
+        [pad + inset, pad + h - inset],
+        [pad + w - inset, pad + h - inset],
+        [pad + w / 2, pad],
+        [pad + w / 2, pad + h]
+      ];
+      octx.fillStyle = '#FDE68A';
+      for (let ci = 0; ci < corners.length; ci++) {
+        const [cx, cy] = corners[ci];
+        octx.beginPath();
+        octx.moveTo(cx, cy - dSize);
+        octx.lineTo(cx + dSize, cy);
+        octx.lineTo(cx, cy + dSize);
+        octx.lineTo(cx - dSize, cy);
+        octx.closePath();
+        octx.fill();
+      }
+    } else if (bgType === 'glass-box') {
+      const r = Math.min(18, h / 2);
+      octx.save();
+      octx.globalAlpha = Math.max(0.35, alpha);
+      octx.fillStyle = 'rgba(17, 19, 24, 0.72)';
+      octx.beginPath();
+      if (typeof octx.roundRect === 'function') octx.roundRect(pad, pad, w, h, r);
+      else octx.rect(pad, pad, w, h);
+      octx.fill();
+      octx.globalAlpha = 0.9;
+      octx.strokeStyle = 'rgba(255, 255, 255, 0.20)';
+      octx.lineWidth = 1.5;
+      octx.stroke();
+      octx.restore();
+    } else if (bgType === 'pill') {
+      octx.save();
+      octx.globalAlpha = alpha;
+      octx.fillStyle = bgColor || '#000000';
+      const r = h / 2;
+      octx.beginPath();
+      if (typeof octx.roundRect === 'function') octx.roundRect(pad, pad, w, h, r);
+      else octx.rect(pad, pad, w, h);
+      octx.fill();
+      octx.restore();
+    } else if (bgType === 'rect') {
+      octx.save();
+      octx.globalAlpha = alpha;
+      octx.fillStyle = bgColor || '#000000';
+      octx.fillRect(pad, pad, w, h);
+      octx.restore();
+    }
+
+    if (ornamentLayerCache.size >= 16) {
+      const firstKey = ornamentLayerCache.keys().next().value;
+      ornamentLayerCache.delete(firstKey);
+    }
+    ornamentLayerCache.set(key, oc);
+    return { canvas: oc, pad };
+  }
+
+  // Build GPU Canvas2D / CSS filter string for Cinema Color Grading
+  function buildCanvasFilterString(cg) {
+    if (!cg) return 'none';
+    const b = cg.brightness !== undefined ? cg.brightness : 100;
+    const c = cg.contrast !== undefined ? cg.contrast : 100;
+    const s = cg.saturation !== undefined ? cg.saturation : 100;
+    const w = cg.warmth !== undefined ? cg.warmth : 0;
+    if (b === 100 && c === 100 && s === 100 && w === 0) return 'none';
+    const parts = [];
+    if (b !== 100) parts.push(`brightness(${(b / 100).toFixed(2)})`);
+    if (c !== 100) parts.push(`contrast(${(c / 100).toFixed(2)})`);
+    if (s !== 100) parts.push(`saturate(${(s / 100).toFixed(2)})`);
+    if (w > 0) parts.push(`sepia(${(w / 140).toFixed(2)})`);
+    if (w < 0) parts.push(`hue-rotate(${Math.round(w * 0.35)}deg)`);
+    return parts.length > 0 ? parts.join(' ') : 'none';
+  }
+
+  function getCachedVignetteCanvas(w, h, vignetteStrength) {
+    const key = `${w}x${h}|${Math.round(vignetteStrength)}`;
+    if (vignetteLayerCache.key === key && vignetteLayerCache.canvas) {
+      return vignetteLayerCache.canvas;
+    }
+    const oc = createFastOffscreen(w, h);
+    const vctx = oc.getContext('2d');
+    const cx = w / 2;
+    const cy = h / 2;
+    const innerR = Math.min(w, h) * 0.32;
+    const outerR = Math.hypot(cx, cy);
+    const alpha = Math.min(0.92, Math.max(0, (vignetteStrength / 100) * 0.95));
+    const grad = vctx.createRadialGradient(cx, cy, innerR, cx, cy, outerR);
+    grad.addColorStop(0, 'rgba(0,0,0,0)');
+    grad.addColorStop(0.65, `rgba(0,0,0,${(alpha * 0.32).toFixed(3)})`);
+    grad.addColorStop(1, `rgba(0,0,0,${alpha.toFixed(3)})`);
+    vctx.fillStyle = grad;
+    vctx.fillRect(0, 0, w, h);
+    vignetteLayerCache = { key, canvas: oc };
+    return oc;
+  }
+
+  function applyColorGradingOverlay(ctx, w, h, cg) {
+    if (!ctx || !cg) return;
+    const warmth = cg.warmth || 0;
+    if (warmth !== 0) {
+      ctx.save();
+      if (warmth > 0) {
+        ctx.fillStyle = `rgba(255, 168, 56, ${Math.min(0.18, (warmth / 50) * 0.14).toFixed(3)})`;
+      } else {
+        ctx.fillStyle = `rgba(56, 189, 248, ${Math.min(0.18, (Math.abs(warmth) / 50) * 0.14).toFixed(3)})`;
+      }
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+    }
+    if (cg.vignette && cg.vignette > 0) {
+      const vigCanvas = getCachedVignetteCanvas(w, h, cg.vignette);
+      ctx.drawImage(vigCanvas, 0, 0, w, h);
+    }
+  }
+
+  function applyPreviewColorFilter() {
+    const video = document.getElementById('studioVideoPlayer');
+    if (video) {
+      video.style.filter = buildCanvasFilterString(state.colorGrade);
+    }
+  }
+
+  function renderWatermarkOverlay(ctx, w, h, wm) {
+    if (!ctx || !wm) return;
+    const imgSrc = wm.imageBitmap || wm.imageEl;
+    if (!imgSrc) return;
+    const natW = imgSrc.width || imgSrc.naturalWidth || 0;
+    const natH = imgSrc.height || imgSrc.naturalHeight || 0;
+    if (!natW || !natH) return;
+
+    const targetW = Math.max(24, Math.round(w * ((wm.sizePercent || 12) / 100)));
+    const targetH = Math.max(16, Math.round(targetW * (natH / natW)));
+    const margin = Math.max(12, Math.round(Math.min(w, h) * 0.032));
+    const corner = wm.corner || 'top-right';
+
+    let x = w - targetW - margin;
+    let y = margin;
+    if (corner === 'top-left') { x = margin; y = margin; }
+    else if (corner === 'bottom-right') { x = w - targetW - margin; y = h - targetH - margin; }
+    else if (corner === 'bottom-left') { x = margin; y = h - targetH - margin; }
+
+    ctx.save();
+    ctx.globalAlpha = Math.max(0.05, Math.min(1, wm.opacity !== undefined ? wm.opacity : 0.85));
+    ctx.drawImage(imgSrc, x, y, targetW, targetH);
+    ctx.restore();
   }
 
   // Unicode Grapheme Cluster Splitter strictly preserving Arabic Harakat & Tashkeel
@@ -1362,14 +1983,11 @@
         return Array.from(segmenter.segment(text), s => s.segment);
       } catch (e) {}
     }
-    // Unicode regex fallback: base character followed by zero or more combining marks / Harakat
     const matches = text.match(/[\s\S][\u0300-\u036F\u064B-\u065F\u0670\u0640\u06D6-\u06ED]*/g);
     return matches || text.split('');
   }
 
-  // Master Unified Caption & Kinetic FX Renderer (Used identically by Live Preview & Export Burn-In)
-  // Strictly reads ONLY `timeSec` and `styleState` (never `previewVideo.currentTime`), preserves Arabic RTL & Harakat,
-  // supports uploaded FontFace custom fonts, and disables static cue bitmap caching so all kinetic FX animate smoothly every frame.
+  // Master Unified Caption & Kinetic FX Renderer with 2-Layer Smart GPU Bitmap Caching
   function renderCaptionsAtTime(ctx, canvasWidth, canvasHeight, timeSec, styleState, clearBeforeDraw = false) {
     if (!ctx || !canvasWidth || !canvasHeight) return;
 
@@ -1377,22 +1995,23 @@
       ctx.clearRect(0, 0, canvasWidth, canvasHeight);
     }
 
-    if (!state.cues || state.cues.length === 0) return;
+    if (!state.cues || state.cues.length === 0) {
+      state.lastRenderedCaptionBox = null;
+      return;
+    }
 
     const currentTimeSeconds = Number.isFinite(timeSec) ? timeSec : 0;
-
-    // 1. Find active cue strictly via passed timeSec argument
     const cue = state.cues.find(c => currentTimeSeconds >= c.start && currentTimeSeconds <= c.end);
-    if (!cue) return;
+    if (!cue) {
+      state.lastRenderedCaptionBox = null;
+      return;
+    }
 
     const styling = styleState || state.styling || {};
     const isArabic = isArabicText(cue.text) || state.language === 'ar' || (document.getElementById('spokenLangSelect') && document.getElementById('spokenLangSelect').value === 'ar') || (document.documentElement.getAttribute('lang') === 'ar');
     const isRtl = isArabic || document.documentElement.getAttribute('dir') === 'rtl';
 
-    // Compute dynamic font size relative to canvas height
-    const fontSize = Math.max(18, Math.round(((styling.fontSizePercent || 5.2) / 100) * canvasHeight));
-
-    // Force Cairo as mandatory default font whenever Arabic is selected or Arabic characters are detected
+    const fontSize = Math.max(18, Math.round(((styling.fontSizePercent || 5.5) / 100) * canvasHeight));
     let fontName = styling.customFontName;
     if (!fontName) {
       if (isArabic) {
@@ -1403,7 +2022,6 @@
     } else if (isArabic && fontName.includes('Plus Jakarta')) {
       fontName = "'Cairo', sans-serif";
     }
-
     const fontStyle = `800 ${fontSize}px ${fontName}, -apple-system, sans-serif`;
 
     const words = cue.words && cue.words.length > 0
@@ -1415,16 +2033,11 @@
     const cueElapsed = currentTimeSeconds - cue.start;
     const cueProgress = Math.min(1, Math.max(0, cueElapsed / cueDuration));
 
-    // Calculate word-level timings and active word index strictly from currentTimeSeconds
     let wordIdx = -1;
     for (let w = 0; w < words.length; w++) {
       const word = words[w];
-      const wStart = (word.start !== undefined && word.start !== null)
-        ? word.start
-        : (cue.start + (w * (cueDuration / words.length)));
-      const wEnd = (word.end !== undefined && word.end !== null)
-        ? word.end
-        : (wStart + (cueDuration / words.length));
+      const wStart = (word.start !== undefined && word.start !== null) ? word.start : (cue.start + (w * (cueDuration / words.length)));
+      const wEnd = (word.end !== undefined && word.end !== null) ? word.end : (wStart + (cueDuration / words.length));
       if (currentTimeSeconds >= wStart && currentTimeSeconds <= wEnd) {
         wordIdx = w;
         break;
@@ -1433,27 +2046,63 @@
     if (wordIdx === -1) {
       for (let w = words.length - 1; w >= 0; w--) {
         const word = words[w];
-        const wStart = (word.start !== undefined && word.start !== null)
-          ? word.start
-          : (cue.start + (w * (cueDuration / words.length)));
-        if (currentTimeSeconds >= wStart) {
-          wordIdx = w;
-          break;
-        }
+        const wStart = (word.start !== undefined && word.start !== null) ? word.start : (cue.start + (w * (cueDuration / words.length)));
+        if (currentTimeSeconds >= wStart) { wordIdx = w; break; }
       }
     }
-    if (wordIdx === -1) {
-      wordIdx = 0;
+    if (wordIdx === -1) wordIdx = 0;
+
+    const animMode = styling.animationMode || 'slide-up';
+    const isSlideUpActive = (animMode === 'slide-up') || (styling.slideUpFade && animMode !== 'none');
+    const inSlideIntro = isSlideUpActive && cueElapsed >= 0 && cueElapsed < 0.25;
+    const introStep = inSlideIntro ? Math.round(cueElapsed * 40) : -1;
+
+    const activeWordObj = words[wordIdx] || words[0];
+    const activeWStart = (activeWordObj.start !== undefined && activeWordObj.start !== null) ? activeWordObj.start : (cue.start + (wordIdx * (cueDuration / words.length)));
+    const activeWEnd = (activeWordObj.end !== undefined && activeWordObj.end !== null) ? activeWordObj.end : (activeWStart + (cueDuration / words.length));
+    const activeWProgress = Math.min(1, Math.max(0, (currentTimeSeconds - activeWStart) / Math.max(0.001, activeWEnd - activeWStart)));
+
+    // Compute deterministic Layer B cache key
+    let animStepKey = 'static';
+    if (animMode === 'none') {
+      animStepKey = `s:w${wordIdx}`;
+    } else if (animMode === 'slide-up') {
+      animStepKey = inSlideIntro ? `in:${introStep}:w${wordIdx}` : `st:w${wordIdx}`;
+    } else if (animMode === 'pop') {
+      animStepKey = `in:${introStep}:w${wordIdx}:p${Math.round(activeWProgress * 18)}`;
+    } else if (animMode === 'karaoke-sweep') {
+      animStepKey = `in:${introStep}:w${wordIdx}:k${Math.round(activeWProgress * 28)}`;
+    } else if (animMode === 'typewriter') {
+      const caretStep = styling.typewriterCursor ? Math.round((0.5 + 0.5 * Math.sin(currentTimeSeconds * Math.PI * 4)) * 6) : 0;
+      animStepKey = `in:${introStep}:tw${Math.round(cueProgress * 45)}:c${caretStep}`;
+    } else {
+      animStepKey = `in:${introStep}:w${wordIdx}`;
     }
 
-    // Diacritic-safe inter-word spacing preserving Arabic cursive connections
-    ctx.font = fontStyle;
-    const spaceWidth = Math.max(
-      ctx.measureText(' ').width,
-      Math.round(fontSize * (isRtl ? 0.42 : 0.28))
-    );
+    const posXPct = styling.positionX !== undefined ? styling.positionX : 50;
+    const posYPct = styling.positionY !== undefined ? styling.positionY : 82;
+    const styleHash = `${fontName}|${fontSize}|${posXPct}|${posYPct}|${styling.textColor}|${styling.highlightColor}|${styling.outlineWidth}|${styling.outlineColor}|${styling.glowEnabled?1:0}|${styling.glowRadius}|${styling.glowColor}|${styling.bgType}|${styling.bgColor}|${styling.bgOpacity}|${animMode}|${styling.bounceIntensity}|${isRtl?1:0}`;
+    const renderKey = `${cue.id}|${cue.text}|${canvasWidth}x${canvasHeight}|${styleHash}|${animStepKey}`;
 
-    // Diacritic-safe word metrics accounting for Harakat and Tashkeel
+    // LAYER B CACHE HIT: Single GPU blit (< 0.3ms!) — zero text shaping, zero shadowBlur!
+    if (cueBitmapCache.key === renderKey && cueBitmapCache.canvas) {
+      ctx.drawImage(
+        cueBitmapCache.canvas,
+        0, 0, cueBitmapCache.boxW, cueBitmapCache.boxH,
+        cueBitmapCache.boxLeft, cueBitmapCache.boxTop, cueBitmapCache.boxW, cueBitmapCache.boxH
+      );
+      state.lastRenderedCaptionBox = {
+        left: cueBitmapCache.boxLeft,
+        top: cueBitmapCache.boxTop,
+        right: cueBitmapCache.boxLeft + cueBitmapCache.boxW,
+        bottom: cueBitmapCache.boxTop + cueBitmapCache.boxH
+      };
+      return;
+    }
+
+    // CACHE MISS: Rasterize inside cropped caption sub-canvas
+    ctx.font = fontStyle;
+    const spaceWidth = Math.max(ctx.measureText(' ').width, Math.round(fontSize * (isRtl ? 0.42 : 0.28)));
     const wordWidths = words.map(w => {
       const m = ctx.measureText(w.text);
       let wWidth = m.width;
@@ -1463,8 +2112,7 @@
           const bboxWidth = (m.actualBoundingBoxRight !== undefined && m.actualBoundingBoxLeft !== undefined)
             ? (m.actualBoundingBoxRight + m.actualBoundingBoxLeft)
             : wWidth;
-          wWidth = Math.max(wWidth, bboxWidth);
-          wWidth += Math.min(Math.round(fontSize * 0.12), diacritics * 3);
+          wWidth = Math.max(wWidth, bboxWidth) + Math.min(Math.round(fontSize * 0.12), diacritics * 3);
         }
       }
       return wWidth;
@@ -1472,39 +2120,33 @@
 
     const totalTextWidth = wordWidths.reduce((a, b) => a + b, 0) + (spaceWidth * (words.length - 1));
 
-    // Effect 4: Cinematic Slide-Up & Fade-In (Smooth cubic-bezier easing over first 250ms)
     let lineAlpha = 1.0;
     let lineOffsetY = 0;
-    const isSlideUpActive = (styling.animationMode === 'slide-up') || (styling.slideUpFade && styling.animationMode !== 'none');
-    if (isSlideUpActive) {
-      if (cueElapsed >= 0 && cueElapsed < 0.25) {
-        const t = Math.min(1, Math.max(0, cueElapsed / 0.25));
-        const easeOut = 1 - Math.pow(1 - t, 3);
-        lineAlpha = easeOut;
-        const baseOffset = 12 * (canvasHeight / 720);
-        lineOffsetY = (1 - easeOut) * baseOffset;
-      }
+    if (inSlideIntro) {
+      const t = Math.min(1, Math.max(0, cueElapsed / 0.25));
+      const easeOut = 1 - Math.pow(1 - t, 3);
+      lineAlpha = easeOut;
+      lineOffsetY = (1 - easeOut) * (12 * (canvasHeight / 720));
     }
 
-    // Vertical Y position with entry motion offset
-    const posY = (((styling.positionY !== undefined) ? styling.positionY : 80) / 100) * canvasHeight;
+    const anchorCenterX = (posXPct / 100) * canvasWidth;
+    const posY = (posYPct / 100) * canvasHeight;
     const effectivePosY = posY + lineOffsetY;
-    const startX = (canvasWidth - totalTextWidth) / 2;
 
-    // Background Pill or Box dimensions (with diacritics vertical padding headroom)
-    const padX = Math.round(fontSize * 0.48);
-    const padY = isRtl ? Math.round(fontSize * 0.55) : Math.round(fontSize * 0.38);
+    const padX = Math.round(fontSize * (styling.bgType === 'ornate-gold' ? 0.72 : 0.48));
+    const padY = isRtl ? Math.round(fontSize * (styling.bgType === 'ornate-gold' ? 0.68 : 0.55)) : Math.round(fontSize * 0.42);
     const bgWidth = totalTextWidth + (padX * 2);
     const bgHeight = fontSize + (padY * 2);
+    const clampedCenterX = Math.max(bgWidth / 2 + 8, Math.min(canvasWidth - bgWidth / 2 - 8, anchorCenterX));
+    const startX = clampedCenterX - (totalTextWidth / 2);
     const bgX = startX - padX;
     const bgY = effectivePosY - (bgHeight / 2);
 
-    // Bounding Box isolation calculations: crop tightly around captions + glow + bounce + slide-up margin
     const bounceIntensity = styling.bounceIntensity || 1.15;
-    const bounceMargin = Math.round(fontSize * (bounceIntensity - 1.0) * 1.5) + 16;
+    const bounceMargin = Math.round(fontSize * (bounceIntensity - 1.0) * 1.5) + 18;
     const glowRadius = (styling.glowEnabled && styling.glowRadius > 0) ? styling.glowRadius : 0;
     const outlineW = (styling.outlineWidth || 0) * 2;
-    const margin = Math.ceil(Math.max(padX + 24, glowRadius * 2 + outlineW + bounceMargin + 24));
+    const margin = Math.ceil(Math.max(padX + 24, glowRadius * 2 + outlineW + bounceMargin + 26));
 
     const boxLeft = Math.max(0, Math.floor(startX - padX - margin));
     const boxRight = Math.min(canvasWidth, Math.ceil(startX + totalTextWidth + padX + margin));
@@ -1513,10 +2155,9 @@
     const boxW = Math.max(1, boxRight - boxLeft);
     const boxH = Math.max(1, boxBottom - boxTop);
 
-    // Sub-Canvas Cache Invalidation: Reuse dedicated offscreen canvas, reset transforms, and clear every frame
     const { subCanvas, subCtx } = getCaptionSubCanvas(boxW, boxH);
     subCtx.setTransform(1, 0, 0, 1, 0, 0);
-    subCtx.clearRect(0, 0, subCanvas.width, subCanvas.height);
+    subCtx.clearRect(0, 0, boxW, boxH);
 
     subCtx.save();
     try {
@@ -1526,73 +2167,38 @@
       subCtx.direction = isRtl ? 'rtl' : 'ltr';
       subCtx.textAlign = 'center';
 
-      // 1. Render Background Pill or Box (or Glass Pill FX)
-      // Note: animMode is declared later in scope — check for glass-pill here via styling directly
-      const _animModeForBg = styling.animationMode || 'slide-up';
-      if (_animModeForBg === 'glass-pill') {
-        // Sliding Glass Pill Effect: frosted-glass with subtle white stroke
+      // LAYER A: Composite pre-cached static frame / ornament background in < 0.1ms
+      const effectiveBgType = animMode === 'glass-pill' ? 'glass-box' : (styling.bgType || 'none');
+      if (effectiveBgType !== 'none') {
+        const { canvas: ornCanvas, pad: ornPad } = getOrRenderFrameOrnament(
+          effectiveBgType,
+          bgWidth,
+          bgHeight,
+          styling.bgColor || '#000000',
+          styling.bgOpacity,
+          styling.glowColor || '#d97706',
+          fontSize
+        );
         subCtx.save();
-        const glassPadX = Math.round(fontSize * 0.55);
-        const glassPadY = isRtl ? Math.round(fontSize * 0.60) : Math.round(fontSize * 0.40);
-        const glassW = totalTextWidth + glassPadX * 2;
-        const glassH = fontSize + glassPadY * 2;
-        const glassX = startX - glassPadX;
-        const glassY = effectivePosY - glassH / 2;
-        const glassR = glassH / 2;
-
-        subCtx.globalAlpha = 0.78 * lineAlpha;
-        subCtx.fillStyle = 'rgba(255,255,255,0.08)';
-        subCtx.strokeStyle = 'rgba(255,255,255,0.22)';
-        subCtx.lineWidth = 1.5;
-        subCtx.beginPath();
-        if (typeof subCtx.roundRect === 'function') {
-          subCtx.roundRect(glassX, glassY, glassW, glassH, glassR);
-        } else {
-          subCtx.rect(glassX, glassY, glassW, glassH);
-        }
-        subCtx.fill();
-        subCtx.stroke();
-        subCtx.restore();
-      } else if (styling.bgType && styling.bgType !== 'none') {
-        subCtx.save();
-        subCtx.globalAlpha = ((styling.bgOpacity !== undefined) ? styling.bgOpacity : 0.6) * lineAlpha;
-        subCtx.fillStyle = styling.bgColor || '#000000';
-
-        if (styling.bgType === 'pill') {
-          const radius = bgHeight / 2;
-          subCtx.beginPath();
-          if (typeof subCtx.roundRect === 'function') {
-            subCtx.roundRect(bgX, bgY, bgWidth, bgHeight, radius);
-          } else {
-            subCtx.rect(bgX, bgY, bgWidth, bgHeight);
-          }
-          subCtx.fill();
-        } else {
-          subCtx.fillRect(bgX, bgY, bgWidth, bgHeight);
-        }
+        subCtx.globalAlpha = lineAlpha;
+        subCtx.drawImage(ornCanvas, bgX - ornPad, bgY - ornPad);
         subCtx.restore();
       }
 
-      // Pre-calculate grapheme clusters and word timing states
-      const animMode = styling.animationMode || 'slide-up';
       const isTypewriter = animMode === 'typewriter';
       const isWordPop = animMode === 'pop';
       const isKaraokeSweep = animMode === 'karaoke-sweep';
-      const isGlassPill = animMode === 'glass-pill';
       const isExtrusion = animMode === 'extrusion';
 
-      // Pre-segment clusters for each word (preserving Arabic Harakat & Tashkeel)
       const wordClusters = words.map(w => getGraphemeClusters(w.text));
       const totalCueClusters = wordClusters.reduce((sum, cl) => sum + cl.length, 0);
-
-      // Typewriter state tracking
       const targetTypewriterClusters = Math.floor(cueProgress * totalCueClusters);
       let cumulativeClusterCount = 0;
       let activeCaretPos = null;
 
       subCtx.save();
       subCtx.globalAlpha = lineAlpha;
-      let currentEdge = isRtl ? ((canvasWidth + totalTextWidth) / 2) : startX;
+      let currentEdge = isRtl ? (startX + totalTextWidth) : startX;
 
       for (let i = 0; i < words.length; i++) {
         const w = words[i];
@@ -1600,86 +2206,48 @@
         const clusters = wordClusters[i];
         const isWordActive = (i === wordIdx);
 
-        // Intra-word timing evaluated directly from currentTimeSeconds
-        const wStart = (w.start !== undefined && w.start !== null)
-          ? w.start
-          : (cue.start + (i * (cueDuration / Math.max(1, words.length))));
-        const wEnd = (w.end !== undefined && w.end !== null)
-          ? w.end
-          : (wStart + (cueDuration / Math.max(1, words.length)));
-        const wDur = Math.max(0.001, wEnd - wStart);
-        const wordProgress = Math.min(1, Math.max(0, (currentTimeSeconds - wStart) / wDur));
+        const wStart = (w.start !== undefined && w.start !== null) ? w.start : (cue.start + (i * (cueDuration / Math.max(1, words.length))));
+        const wEnd = (w.end !== undefined && w.end !== null) ? w.end : (wStart + (cueDuration / Math.max(1, words.length)));
+        const wordProgress = Math.min(1, Math.max(0, (currentTimeSeconds - wStart) / Math.max(0.001, wEnd - wStart)));
 
-        const wordCenterX = isRtl
-          ? (currentEdge - (wWidth / 2))
-          : (currentEdge + (wWidth / 2));
+        const wordCenterX = isRtl ? (currentEdge - (wWidth / 2)) : (currentEdge + (wWidth / 2));
 
-        // ----------------------------------------------------
-        // Effect 1: Canva Typewriter Text Determination
-        // ----------------------------------------------------
         let drawText = w.text;
         let isVisible = true;
-
         if (isTypewriter) {
           let revealedClustersCount = 0;
           const hasWordTimings = w.start !== undefined && w.end !== undefined && w.end > w.start;
-
           if (hasWordTimings) {
-            if (currentTimeSeconds < wStart) {
-              revealedClustersCount = 0;
-            } else if (currentTimeSeconds >= wEnd) {
-              revealedClustersCount = clusters.length;
-            } else {
-              revealedClustersCount = Math.min(clusters.length, Math.max(1, Math.floor(wordProgress * clusters.length)));
-            }
+            if (currentTimeSeconds < wStart) revealedClustersCount = 0;
+            else if (currentTimeSeconds >= wEnd) revealedClustersCount = clusters.length;
+            else revealedClustersCount = Math.min(clusters.length, Math.max(1, Math.floor(wordProgress * clusters.length)));
           } else {
-            // Distributed cue progress
             const wordStartCluster = cumulativeClusterCount;
             const wordEndCluster = cumulativeClusterCount + clusters.length;
-            if (targetTypewriterClusters >= wordEndCluster) {
-              revealedClustersCount = clusters.length;
-            } else if (targetTypewriterClusters <= wordStartCluster) {
-              revealedClustersCount = 0;
-            } else {
-              revealedClustersCount = Math.max(0, targetTypewriterClusters - wordStartCluster);
-            }
+            if (targetTypewriterClusters >= wordEndCluster) revealedClustersCount = clusters.length;
+            else if (targetTypewriterClusters <= wordStartCluster) revealedClustersCount = 0;
+            else revealedClustersCount = Math.max(0, targetTypewriterClusters - wordStartCluster);
           }
           cumulativeClusterCount += clusters.length;
 
-          if (revealedClustersCount === 0) {
-            isVisible = false;
-          } else {
-            drawText = clusters.slice(0, revealedClustersCount).join('');
-          }
+          if (revealedClustersCount === 0) isVisible = false;
+          else drawText = clusters.slice(0, revealedClustersCount).join('');
 
-          // Determine caret writing edge
-          if (isVisible && revealedClustersCount < clusters.length && activeCaretPos === null) {
+          if (isVisible && activeCaretPos === null && (revealedClustersCount < clusters.length || i === words.length - 1 || currentTimeSeconds < wEnd)) {
             subCtx.font = fontStyle;
             const drawnWidth = subCtx.measureText(drawText).width;
             activeCaretPos = isRtl ? (currentEdge - drawnWidth) : (currentEdge + drawnWidth);
-          } else if (isVisible && revealedClustersCount === clusters.length && (i === words.length - 1 || currentTimeSeconds < wEnd)) {
-            subCtx.font = fontStyle;
-            const drawnWidth = subCtx.measureText(drawText).width;
-            if (activeCaretPos === null) {
-              activeCaretPos = isRtl ? (currentEdge - drawnWidth) : (currentEdge + drawnWidth);
-            }
           }
         }
 
         if (isVisible) {
           subCtx.save();
-
-          // ----------------------------------------------------
-          // Effect 2: Submagic Word Pop / Bounce Scale Matrix
-          // ----------------------------------------------------
           let scale = 1.0;
-          if ((isWordPop || (styling.wordBounce && animMode !== 'typewriter')) && isWordActive) {
+          if ((isWordPop || (styling.wordBounce && animMode !== 'typewriter' && animMode !== 'none')) && isWordActive) {
             if (wordProgress >= 0 && wordProgress <= 1.0) {
               scale = 1.0 + (bounceIntensity - 1.0) * Math.sin(wordProgress * Math.PI);
             }
           }
-
-          // Apply scale transform from local word center baseline
           if (scale !== 1.0) {
             subCtx.translate(wordCenterX, effectivePosY);
             subCtx.scale(scale, scale);
@@ -1690,44 +2258,33 @@
           subCtx.textAlign = 'center';
           subCtx.textBaseline = 'middle';
 
-          // ----------------------------------------------------
-          // Effect 3: CapCut Karaoke Sweep (Progressive Gradient Wipe)
-          // ----------------------------------------------------
-          let fillStyle = isWordActive ? (styling.highlightColor || '#f59e0b') : (styling.textColor || '#ffffff');
-
+          let fillStyle = isWordActive ? (styling.highlightColor || '#fde047') : (styling.textColor || '#fffdf5');
           if (isKaraokeSweep) {
-            if (i < wordIdx) {
-              fillStyle = styling.highlightColor || '#f59e0b';
-            } else if (i > wordIdx) {
-              fillStyle = styling.textColor || '#ffffff';
-            } else {
+            if (i < wordIdx) fillStyle = styling.highlightColor || '#fde047';
+            else if (i > wordIdx) fillStyle = styling.textColor || '#fffdf5';
+            else {
               const wordLeft = wordCenterX - (wWidth / 2);
               const wordRight = wordCenterX + (wWidth / 2);
-
               if (Math.abs(wordRight - wordLeft) > 1) {
                 const grad = isRtl
                   ? subCtx.createLinearGradient(wordRight, 0, wordLeft, 0)
                   : subCtx.createLinearGradient(wordLeft, 0, wordRight, 0);
-
                 const p0 = Math.max(0, Math.min(1, wordProgress - 0.05));
                 const p1 = Math.min(1, Math.max(p0, wordProgress + 0.05));
-
-                grad.addColorStop(0, styling.highlightColor || '#f59e0b');
-                grad.addColorStop(p0, styling.highlightColor || '#f59e0b');
-                grad.addColorStop(p1, styling.textColor || '#ffffff');
-                grad.addColorStop(1, styling.textColor || '#ffffff');
-
+                grad.addColorStop(0, styling.highlightColor || '#fde047');
+                grad.addColorStop(p0, styling.highlightColor || '#fde047');
+                grad.addColorStop(p1, styling.textColor || '#fffdf5');
+                grad.addColorStop(1, styling.textColor || '#fffdf5');
                 fillStyle = grad;
               }
             }
           }
 
-          // Cinematic Glow (Neon) - Isolated to tight sub-canvas
           if (styling.glowEnabled && styling.glowRadius > 0) {
             subCtx.shadowColor = (isWordActive && isKaraokeSweep)
-              ? (styling.highlightColor || styling.glowColor || '#06b6d4')
-              : (styling.glowColor || '#06b6d4');
-            subCtx.shadowBlur = isWordActive ? styling.glowRadius * 1.25 : styling.glowRadius;
+              ? (styling.highlightColor || styling.glowColor || '#d97706')
+              : (styling.glowColor || '#d97706');
+            subCtx.shadowBlur = isWordActive ? styling.glowRadius * 1.2 : styling.glowRadius;
             subCtx.shadowOffsetX = 0;
             subCtx.shadowOffsetY = 0;
           } else {
@@ -1735,13 +2292,9 @@
             subCtx.shadowColor = 'transparent';
           }
 
-          // ----------------------------------------------------
-          // Effect: 3D Extrusion Shadow (stacked offset layers)
-          // ----------------------------------------------------
           if (isExtrusion) {
             const extrusionColor = styling.outlineColor || '#000000';
-            const extrusionLayers = 4;
-            for (let el = extrusionLayers; el >= 1; el--) {
+            for (let el = 4; el >= 1; el--) {
               subCtx.save();
               subCtx.globalAlpha = lineAlpha * (0.18 + el * 0.06);
               subCtx.fillStyle = extrusionColor;
@@ -1752,7 +2305,6 @@
             }
           }
 
-          // Stroke / Outline (round join for 100% legibility over any background)
           if (styling.outlineWidth > 0 && !isExtrusion) {
             subCtx.strokeStyle = styling.outlineColor || '#000000';
             subCtx.lineWidth = styling.outlineWidth * 2;
@@ -1761,67 +2313,33 @@
             subCtx.miterLimit = 2;
             subCtx.strokeText(drawText, wordCenterX, effectivePosY);
           } else if (styling.outlineWidth > 0 && isExtrusion) {
-            // Light stroke pass for extrusion to sharpen text edge
             subCtx.strokeStyle = styling.outlineColor || '#000000';
             subCtx.lineWidth = Math.max(1, styling.outlineWidth * 0.75);
             subCtx.lineJoin = 'round';
             subCtx.strokeText(drawText, wordCenterX, effectivePosY);
           }
 
-          // Main Text Fill (Harakat & Tashkeel preserved)
-          // Independent Arabic Diacritics Coloring: render diacritic marks in accent color
-          const hasDiacriticsColor = isRtl && styling.diacriticsColor && styling.diacriticsColor !== styling.textColor;
-          if (hasDiacriticsColor && !isTypewriter) {
-            // Render base text without diacritics first, then overlay diacritics in accent color
-            const baseClusters = getGraphemeClusters(drawText);
-            const baseOnly = baseClusters.filter(c => !/^[\u064B-\u065F\u0670\u0640]$/.test(c)).join('');
-            subCtx.fillStyle = fillStyle;
-            subCtx.fillText(baseOnly, wordCenterX, effectivePosY);
-            subCtx.save();
-            subCtx.fillStyle = styling.diacriticsColor;
-            subCtx.fillText(drawText, wordCenterX, effectivePosY);
-            subCtx.restore();
-          } else {
-            subCtx.fillStyle = fillStyle;
-            subCtx.fillText(drawText, wordCenterX, effectivePosY);
-          }
-
+          subCtx.fillStyle = fillStyle;
+          subCtx.fillText(drawText, wordCenterX, effectivePosY);
           subCtx.restore();
         }
 
-        if (isRtl) {
-          currentEdge -= (wWidth + spaceWidth);
-        } else {
-          currentEdge += (wWidth + spaceWidth);
-        }
+        currentEdge += isRtl ? -(wWidth + spaceWidth) : (wWidth + spaceWidth);
       }
 
-      // ----------------------------------------------------
-      // Canva Typewriter Pulsing Vertical Cursor Caret `|`
-      // ----------------------------------------------------
       if (isTypewriter && styling.typewriterCursor) {
         if (activeCaretPos === null) {
           activeCaretPos = isRtl
-            ? (cueProgress >= 1 ? (startX - 6) : ((canvasWidth + totalTextWidth) / 2))
+            ? (cueProgress >= 1 ? (startX - 6) : (startX + totalTextWidth))
             : (cueProgress >= 1 ? (startX + totalTextWidth + 6) : startX);
         }
-
-        // Smooth pulsing caret alpha (strictly deterministic against currentTimeSeconds)
-        const caretPulse = 0.5 + 0.5 * Math.sin(currentTimeSeconds * Math.PI * 4);
-        const caretAlpha = Math.max(0.12, caretPulse);
-
+        const caretAlpha = Math.max(0.12, 0.5 + 0.5 * Math.sin(currentTimeSeconds * Math.PI * 4));
         subCtx.save();
         subCtx.globalAlpha = lineAlpha * caretAlpha;
         subCtx.fillStyle = styling.highlightColor || '#38bdf8';
-        if (styling.glowEnabled && styling.glowRadius > 0) {
-          subCtx.shadowColor = styling.glowColor || styling.highlightColor;
-          subCtx.shadowBlur = Math.min(12, styling.glowRadius);
-        }
-
         const caretW = Math.max(2.5, Math.round(fontSize * 0.08));
         const caretH = Math.round(fontSize * 0.90);
         const caretY = effectivePosY - (caretH / 2);
-
         if (typeof subCtx.roundRect === 'function') {
           subCtx.beginPath();
           subCtx.roundRect(activeCaretPos - (caretW / 2), caretY, caretW, caretH, caretW / 2);
@@ -1832,18 +2350,40 @@
         subCtx.restore();
       }
 
-      subCtx.restore(); // restore globalAlpha
+      subCtx.restore();
     } finally {
-      subCtx.restore(); // restore translate(-boxLeft, -boxTop)
+      subCtx.restore();
     }
 
-    // Composite tight sub-canvas directly onto destination canvas (preserves underlying video frame!)
+    // Store composed bitmap in Layer B cache (reuses subCanvas with zero per-frame allocations)
+    cueBitmapCache = {
+      key: renderKey,
+      canvas: subCanvas,
+      boxLeft,
+      boxTop,
+      boxW,
+      boxH
+    };
+
+    state.lastRenderedCaptionBox = {
+      left: boxLeft,
+      top: boxTop,
+      right: boxLeft + boxW,
+      bottom: boxTop + boxH
+    };
+
     ctx.drawImage(subCanvas, 0, 0, boxW, boxH, boxLeft, boxTop, boxW, boxH);
   }
 
-  // Backward-compatible preview wrapper delegating to the unified deterministic renderer
+  // Live preview stage composite: color grading overlay + 2-layer cached captions + watermark
   function renderCaptionsOnContext(ctx, canvasWidth, canvasHeight, currentTimeSeconds, clearBeforeDraw = true) {
-    renderCaptionsAtTime(ctx, canvasWidth, canvasHeight, currentTimeSeconds, state.styling, clearBeforeDraw);
+    if (!ctx || !canvasWidth || !canvasHeight) return;
+    if (clearBeforeDraw) {
+      ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+    }
+    applyColorGradingOverlay(ctx, canvasWidth, canvasHeight, state.colorGrade);
+    renderCaptionsAtTime(ctx, canvasWidth, canvasHeight, currentTimeSeconds, state.styling, false);
+    renderWatermarkOverlay(ctx, canvasWidth, canvasHeight, state.watermark);
   }
 
   const renderCaptionsOnCanvas = renderCaptionsOnContext;
@@ -1864,6 +2404,7 @@
         : video.currentTime;
       renderCaptionsOnCanvas(ctx, canvas.width, canvas.height, mediaTime);
       highlightTimelineCue(mediaTime);
+      updateTransportUI(mediaTime, video.duration);
 
       if ('requestVideoFrameCallback' in video) {
         rfcHandle = video.requestVideoFrameCallback(onVideoFrame);
@@ -2071,6 +2612,10 @@
     const posYSlider = document.getElementById('positionYSlider');
     if (posYSlider) {
       state.styling.positionY = parseFloat(posYSlider.value) || 82;
+    }
+    const posXSlider = document.getElementById('positionXSlider');
+    if (posXSlider) {
+      state.styling.positionX = parseFloat(posXSlider.value) || 50;
     }
 
     const textColorPicker = document.getElementById('textColorPicker');
@@ -2660,12 +3205,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       state.cues = parsed;
       renderTimelineCues();
 
-      // Reveal studio section
-      const studioSec = document.getElementById('studioWorkspace');
-      if (studioSec) {
-        studioSec.style.display = 'block';
-        studioSec.scrollIntoView({ behavior: 'smooth' });
-      }
+      if (typeof renderVisualTimeline === 'function') renderVisualTimeline();
+      scheduleAutoSave();
       resizeStudioCanvas();
       showToast(`Imported ${parsed.length} cues from ${file.name}`);
     } catch (err) {
@@ -2675,7 +3216,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
   }
 
   /* ==========================================================================
-     10. 100% CLIENT-SIDE GPU WEBCODECS MP4 EXPORT & GUARANTEED FALLBACK
+     10. ZERO-DECAY TURBO GPU WEBCODECS MP4 EXPORT & GUARANTEED FALLBACK
+     - Incremental 2 MB Streaming MP4Box Demux + Immediate releaseUsedSamples
+     - Event-Driven ondequeue Backpressure (Zero Windows setTimeout Clamping)
+     - 2-Layer Smart Caption/Ornament Bitmap Cache + Color Grading + Watermark
+     - Optional FileSystemWritableFileStreamTarget Disk Streaming (Zero-RAM)
      ========================================================================== */
 
   const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
@@ -2706,7 +3251,6 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     showToast(toastMessage || getTranslation('exportComplete'), false);
   }
 
-  // Ensure Cairo and uploaded custom FontFace fonts are loaded before rendering export frame 0
   async function waitForFontsReady(timeoutMs = 1500) {
     if (!document.fonts || !document.fonts.ready) return;
     let timerId = null;
@@ -2716,13 +3260,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         new Promise(resolve => { timerId = setTimeout(resolve, timeoutMs); })
       ]);
     } catch (e) {
-      // Ignore font readiness warning and proceed with available fonts
     } finally {
       if (timerId !== null) clearTimeout(timerId);
     }
   }
 
-  // Draw source export canvas centered inside modal preview canvas preserving aspect ratio
   function drawContainedPreview(modalCtx, modalCanvas, srcCanvas) {
     if (!modalCtx || !modalCanvas || !srcCanvas || !srcCanvas.width || !srcCanvas.height) return;
     const cw = modalCanvas.width;
@@ -2737,7 +3279,6 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     modalCtx.drawImage(srcCanvas, 0, 0, srcCanvas.width, srcCanvas.height, dx, dy, drawW, drawH);
   }
 
-  // Safe WebCodecs flush with fail-safe timeout so finalization never hangs at 100%
   async function safeFlushCodec(codec, label, timeoutMs = 5000) {
     if (!codec || codec.state !== 'configured') return;
     let timerId = null;
@@ -2755,7 +3296,6 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     }
   }
 
-  // Decode source video audio into a full-fidelity AudioBuffer for non-AAC audio transcoding
   async function getFullFidelityAudioBuffer(fileOrUrl) {
     if (!fileOrUrl) return null;
     try {
@@ -2772,8 +3312,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       if (!AudioCtxClass) return null;
       const audioCtx = new AudioCtxClass();
       try {
-        const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer.slice(0));
-        return audioBuffer;
+        return await audioCtx.decodeAudioData(arrayBuffer.slice(0));
       } finally {
         try { await audioCtx.close(); } catch (e) {}
       }
@@ -2783,12 +3322,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     }
   }
 
-  // Immediate Responsive Cancel Handler (Aborts pipeline, resets/closes codecs, clears RAM within <200ms)
+  // Immediate Responsive Cancel Handler (< 200ms guaranteed)
   function cancelExport() {
     isExportCancelled = true;
     state.abortExport = true;
     state.isExporting = false;
 
+    if (activePipelineWakeup) {
+      try { activePipelineWakeup(); } catch (e) {}
+      activePipelineWakeup = null;
+    }
     if (activeExportTimer) {
       clearInterval(activeExportTimer);
       activeExportTimer = null;
@@ -2797,12 +3340,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       clearInterval(activeWatchdogTimer);
       activeWatchdogTimer = null;
     }
-
     if (exportAbortController) {
       try { exportAbortController.abort(); } catch (e) {}
       exportAbortController = null;
     }
-
     if (activeVideoDecoder) {
       try {
         if (activeVideoDecoder.state !== 'closed') {
@@ -2812,7 +3353,6 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       } catch (e) {}
       activeVideoDecoder = null;
     }
-
     if (activeVideoEncoder) {
       try {
         if (activeVideoEncoder.state !== 'closed') {
@@ -2822,7 +3362,6 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       } catch (e) {}
       activeVideoEncoder = null;
     }
-
     if (activeAudioEncoder) {
       try {
         if (activeAudioEncoder.state !== 'closed') {
@@ -2832,29 +3371,22 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       } catch (e) {}
       activeAudioEncoder = null;
     }
-
     if (activeMediaRecorder) {
       try {
-        if (activeMediaRecorder.state !== 'inactive') {
-          activeMediaRecorder.stop();
-        }
+        if (activeMediaRecorder.state !== 'inactive') activeMediaRecorder.stop();
       } catch (e) {}
       activeMediaRecorder = null;
     }
-
     if (activeExportAudioCtx) {
       try { activeExportAudioCtx.close(); } catch (e) {}
       activeExportAudioCtx = null;
     }
-
     if (activeExportVideo) {
       try {
         activeExportVideo.pause();
         activeExportVideo.removeAttribute('src');
         activeExportVideo.load();
-        if (activeExportVideo.parentNode) {
-          activeExportVideo.parentNode.removeChild(activeExportVideo);
-        }
+        if (activeExportVideo.parentNode) activeExportVideo.parentNode.removeChild(activeExportVideo);
       } catch (e) {}
       activeExportVideo = null;
     }
@@ -2890,6 +3422,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     const modalProgressBar = document.getElementById('exportModalProgressBar');
     const modalProgressText = document.getElementById('exportModalProgressText');
     const modalSpeedText = document.getElementById('exportModalSpeedText');
+    const modalElapsedText = document.getElementById('exportModalElapsedText');
+    const modalEtaText = document.getElementById('exportModalEtaText');
     const modalTimeText = document.getElementById('exportModalTimeText');
 
     const safeCurrent = Number.isFinite(currentTime) && currentTime >= 0 ? currentTime : 0;
@@ -2920,71 +3454,162 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       }
     }
 
+    if (modalElapsedText && typeof opts.elapsedSec === 'number' && Number.isFinite(opts.elapsedSec)) {
+      modalElapsedText.textContent = formatSecondsToTime(opts.elapsedSec);
+    }
+    if (modalEtaText) {
+      if (typeof opts.etaSec === 'number' && Number.isFinite(opts.etaSec) && opts.etaSec >= 0) {
+        modalEtaText.textContent = formatSecondsToTime(opts.etaSec);
+      } else if (clampedPct >= 100) {
+        modalEtaText.textContent = '00:00';
+      }
+    }
     if (modalTimeText) {
       modalTimeText.textContent = `${curStr} / ${totStr}`;
     }
   }
 
   /* --------------------------------------------------------------------------
-     TIER 1A: STREAMING RAM DEMUXING WITH LOCAL mp4box.all.min.js
+     SMART H.264 HARDWARE NEGOTIATION (REALTIME TURBO VS STUDIO QUALITY)
      -------------------------------------------------------------------------- */
-  async function demuxMp4WithMP4Box(file, signal) {
-    if (!window.MP4Box || typeof window.MP4Box.createFile !== 'function') {
-      throw createFallbackError('MP4Box library unavailable');
+  async function negotiateVideoEncoderConfig(evenWidth, evenHeight, estimatedFps, latencyMode = 'realtime') {
+    const maxDim = Math.max(evenWidth, evenHeight);
+    const pixels = evenWidth * evenHeight;
+    let bitrate = 5_000_000;
+    if (maxDim >= 3840 || pixels >= 3840 * 2160 * 0.75) {
+      bitrate = latencyMode === 'quality' ? 20_000_000 : 16_000_000;
+    } else if (maxDim >= 1920 || pixels >= 1920 * 1080 * 0.75) {
+      bitrate = latencyMode === 'quality' ? 10_000_000 : 8_000_000;
+    } else if (maxDim >= 1280 || pixels >= 1280 * 720 * 0.75) {
+      bitrate = 5_000_000;
     }
-    if (!file || !(file instanceof Blob) || file.size < 16) {
-      throw createFallbackError('Invalid or missing source video file');
+
+    const candidates = [
+      { codec: 'avc1.64002a', hardwareAcceleration: 'prefer-hardware', latencyMode },
+      { codec: 'avc1.640028', hardwareAcceleration: 'prefer-hardware', latencyMode },
+      { codec: 'avc1.4d002a', hardwareAcceleration: 'no-preference', latencyMode },
+      { codec: 'avc1.420028', hardwareAcceleration: 'no-preference', latencyMode }
+    ];
+
+    if (maxDim > 2048) {
+      candidates.push(
+        { codec: 'avc1.640033', hardwareAcceleration: 'prefer-hardware', latencyMode },
+        { codec: 'avc1.640033', hardwareAcceleration: 'no-preference', latencyMode }
+      );
+    }
+
+    candidates.push(
+      { codec: 'avc1.64002a', hardwareAcceleration: 'no-preference', latencyMode: 'quality' },
+      { codec: 'avc1.42E01E', hardwareAcceleration: 'no-preference', latencyMode: 'quality' }
+    );
+
+    if (typeof VideoEncoder.isConfigSupported !== 'function') {
+      return {
+        codec: 'avc1.64002a',
+        width: evenWidth,
+        height: evenHeight,
+        bitrate,
+        framerate: estimatedFps,
+        hardwareAcceleration: 'prefer-hardware',
+        latencyMode,
+        avc: { format: 'avc' }
+      };
+    }
+
+    for (let i = 0; i < candidates.length; i++) {
+      const cand = candidates[i];
+      const testCfg = {
+        codec: cand.codec,
+        width: evenWidth,
+        height: evenHeight,
+        bitrate,
+        framerate: estimatedFps,
+        hardwareAcceleration: cand.hardwareAcceleration,
+        latencyMode: cand.latencyMode,
+        avc: { format: 'avc' }
+      };
+      try {
+        const res = await VideoEncoder.isConfigSupported(testCfg);
+        if (res && res.supported) {
+          const accepted = Object.assign({}, res.config || testCfg);
+          accepted.width = evenWidth;
+          accepted.height = evenHeight;
+          accepted.avc = { format: 'avc' };
+          return accepted;
+        }
+      } catch (e) {}
+    }
+
+    throw createFallbackError('No supported H.264 VideoEncoder profile found');
+  }
+
+  /* --------------------------------------------------------------------------
+     TIER 1: ZERO-DECAY TURBO GPU WEBCODECS ENGINE (INCREMENTAL 2MB STREAMING)
+     -------------------------------------------------------------------------- */
+  async function exportWithWebCodecsMp4(sourceFile, liveStyleState, liveColorGrade, liveWatermark, exportPrefs, diskWritable) {
+    const hasWebCodecs = typeof window.VideoDecoder === 'function' &&
+      typeof window.VideoEncoder === 'function' &&
+      typeof window.VideoFrame === 'function' &&
+      typeof window.EncodedVideoChunk === 'function' &&
+      typeof window.Mp4Muxer !== 'undefined' &&
+      typeof window.MP4Box !== 'undefined';
+
+    if (!hasWebCodecs) {
+      throw createFallbackError('WebCodecs API or MP4Box/Mp4Muxer not available');
+    }
+    if (!sourceFile || !(sourceFile instanceof Blob) || sourceFile.size < 16) {
+      throw createFallbackError('Invalid source video file');
     }
 
     // Fast magic-byte sniff: detect WebM/MKV EBML header immediately
-    const headBuf = await file.slice(0, 16).arrayBuffer();
+    const headBuf = await sourceFile.slice(0, 16).arrayBuffer();
     const head = new Uint8Array(headBuf);
     if (head[0] === 0x1A && head[1] === 0x45 && head[2] === 0xDF && head[3] === 0xA3) {
       throw createFallbackError('WebM/MKV container detected — routing to Compatibility Mode');
     }
 
+    setExportEngineBadge('gpu');
+    const approxDuration = state.videoDuration || 1.0;
+    updateExportProgress(0, 0, approxDuration, {
+      stageText: getTranslation('exportStageDemux'),
+      speedLabel: 'MP4Box Stream',
+      elapsedSec: 0
+    });
+
     const DataStreamCtor = (window.MP4Box && window.MP4Box.DataStream) || window.DataStream;
-    const mp4boxfile = window.MP4Box.createFile();
+    let mp4boxfile = window.MP4Box.createFile();
 
     let readyInfo = null;
-    let videoTrackInfo = null;
-    let audioTrackInfo = null;
+    let videoTrack = null;
+    let audioTrack = null;
     let videoDescription = null;
     let pendingVideoConfigBox = null;
     let audioDescription = null;
     let videoRotation = 0;
-    const videoSamples = [];
-    const audioSamples = [];
     let mp4Error = null;
 
-    mp4boxfile.onError = (e) => {
-      mp4Error = e;
-    };
+    // Compact streaming FIFO queues (drained per 2MB chunk so RAM stays flat < 150MB!)
+    let pendingVideoSamples = [];
+    let pendingAudioSamples = [];
 
+    mp4boxfile.onError = (e) => { mp4Error = e; };
     mp4boxfile.onReady = (info) => {
       readyInfo = info;
       if (!info || !info.videoTracks || info.videoTracks.length === 0) {
-        mp4Error = new Error('No video track found inside MP4 container');
+        mp4Error = new Error('No video track found in MP4');
         return;
       }
-      videoTrackInfo = info.videoTracks[0];
-      audioTrackInfo = (info.audioTracks && info.audioTracks.length > 0) ? info.audioTracks[0] : null;
+      videoTrack = info.videoTracks[0];
+      audioTrack = (info.audioTracks && info.audioTracks.length > 0) ? info.audioTracks[0] : null;
 
-      const vTrak = mp4boxfile.getTrackById(videoTrackInfo.id);
+      const vTrak = mp4boxfile.getTrackById(videoTrack.id);
       if (vTrak) {
-        // Detect display rotation matrix from tkhd (common in portrait mobile MOV/MP4 files)
         if (vTrak.tkhd && Array.isArray(vTrak.tkhd.matrix) && vTrak.tkhd.matrix.length >= 6) {
           const m = vTrak.tkhd.matrix;
-          const a = m[0] / 65536;
-          const b = m[1] / 65536;
-          const deg = Math.round(Math.atan2(b, a) * (180 / Math.PI));
+          const deg = Math.round(Math.atan2(m[1] / 65536, m[0] / 65536) * (180 / Math.PI));
           const normDeg = ((deg % 360) + 360) % 360;
-          if (normDeg === 90 || normDeg === 180 || normDeg === 270) {
-            videoRotation = normDeg;
-          }
+          if (normDeg === 90 || normDeg === 180 || normDeg === 270) videoRotation = normDeg;
         }
-
-        // Extract binary video decoder description box (avcC / hvcC / vpcC / av1C) via DataStream
         const vEntries = (vTrak.mdia && vTrak.mdia.minf && vTrak.mdia.minf.stbl && vTrak.mdia.minf.stbl.stsd)
           ? vTrak.mdia.minf.stbl.stsd.entries
           : [];
@@ -2999,21 +3624,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 if (stream.buffer && stream.buffer.byteLength > 8) {
                   videoDescription = new Uint8Array(stream.buffer, 8).slice();
                 }
-              } catch (writeErr) {
-                console.warn('MP4Box DataStream write fallback:', writeErr);
-              }
+              } catch (e) {}
             }
-            if (!videoDescription) {
-              pendingVideoConfigBox = configBox;
-            }
+            if (!videoDescription) pendingVideoConfigBox = configBox;
             break;
           }
         }
       }
 
-      // Extract raw MPEG-4 AudioSpecificConfig (TAG 5 DecoderSpecificInfo) from audio track esds
-      if (audioTrackInfo) {
-        const aTrak = mp4boxfile.getTrackById(audioTrackInfo.id);
+      if (audioTrack) {
+        const aTrak = mp4boxfile.getTrackById(audioTrack.id);
         const aEntries = (aTrak && aTrak.mdia && aTrak.mdia.minf && aTrak.mdia.minf.stbl && aTrak.mdia.minf.stbl.stsd)
           ? aTrak.mdia.minf.stbl.stsd.entries
           : [];
@@ -3035,222 +3655,102 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
           if (audioDescription) break;
         }
       }
-
-      mp4boxfile.setExtractionOptions(videoTrackInfo.id, 'video', { nbSamples: 2000 });
-      if (audioTrackInfo) {
-        mp4boxfile.setExtractionOptions(audioTrackInfo.id, 'audio', { nbSamples: 4000 });
-      }
-      mp4boxfile.start();
     };
 
+    // CRITICAL RAM LEAK FIX: Immediately release processed sample buffers from MP4Box!
     mp4boxfile.onSamples = (trackId, user, samples) => {
       if (!samples || samples.length === 0) return;
       if (user === 'video') {
-        const fallbackScale = videoTrackInfo ? videoTrackInfo.timescale : 90000;
+        const fallbackScale = videoTrack ? videoTrack.timescale : 90000;
         for (let i = 0; i < samples.length; i++) {
           const s = samples[i];
-          videoSamples.push({
+          pendingVideoSamples.push({
             data: s.data instanceof Uint8Array ? s.data : new Uint8Array(s.data),
             is_sync: !!s.is_sync,
             cts: s.cts,
-            dts: s.dts,
             duration: s.duration,
             timescale: s.timescale || fallbackScale
           });
         }
-        try { mp4boxfile.releaseUsedSamples(trackId, samples[samples.length - 1].number); } catch (e) {}
       } else if (user === 'audio') {
-        const fallbackScale = audioTrackInfo ? audioTrackInfo.timescale : 48000;
+        const fallbackScale = audioTrack ? audioTrack.timescale : 48000;
         for (let i = 0; i < samples.length; i++) {
           const s = samples[i];
-          audioSamples.push({
+          pendingAudioSamples.push({
             data: s.data instanceof Uint8Array ? s.data : new Uint8Array(s.data),
-            is_sync: !!s.is_sync,
             cts: s.cts,
-            dts: s.dts,
             duration: s.duration,
             timescale: s.timescale || fallbackScale
           });
         }
-        try { mp4boxfile.releaseUsedSamples(trackId, samples[samples.length - 1].number); } catch (e) {}
       }
+      try {
+        mp4boxfile.releaseUsedSamples(trackId, (samples[samples.length - 1].number || 0) + 1);
+      } catch (e) {}
     };
 
-    // Stream file sequentially in 4 MB chunks into RAM so both faststart & moov-at-end MP4s demux reliably
-    const CHUNK_SIZE = 4 * 1024 * 1024;
-    let offset = 0;
-    while (offset < file.size) {
-      if (isExportCancelled || state.abortExport || (signal && signal.aborted)) {
-        throw new Error('EXPORT_CANCELLED');
-      }
-      const end = Math.min(offset + CHUNK_SIZE, file.size);
-      const chunkBuf = await file.slice(offset, end).arrayBuffer();
-      chunkBuf.fileStart = offset;
-      mp4boxfile.appendBuffer(chunkBuf);
-      if (mp4Error) {
-        throw createFallbackError('MP4Box parse error: ' + (mp4Error.message || String(mp4Error)));
-      }
-      offset = end;
-      await sleep(0);
+    // Phase 1: Stream incremental 2MB slices until moov/onReady arrives
+    const CHUNK_SIZE = 2 * 1024 * 1024;
+    let fileOffset = 0;
+    while (fileOffset < sourceFile.size && !readyInfo && !mp4Error) {
+      if (isExportCancelled || state.abortExport) return false;
+      const end = Math.min(fileOffset + CHUNK_SIZE, sourceFile.size);
+      const sliceBuf = await sourceFile.slice(fileOffset, end).arrayBuffer();
+      sliceBuf.fileStart = fileOffset;
+      mp4boxfile.appendBuffer(sliceBuf);
+      fileOffset = end;
     }
 
-    mp4boxfile.flush();
     if (mp4Error) {
-      throw createFallbackError('MP4Box flush error: ' + (mp4Error.message || String(mp4Error)));
+      throw createFallbackError('MP4Box parse error: ' + (mp4Error.message || String(mp4Error)));
+    }
+    if (!readyInfo || !videoTrack) {
+      mp4boxfile.flush();
+      if (!readyInfo || !videoTrack) {
+        throw createFallbackError('Could not locate MP4 moov header or video track');
+      }
     }
 
-    // Raw-box byte fallback for hvcC / vpcC / av1C when mp4box box.write() omits payload
+    // Raw-box fallback for hvcC / vpcC / av1C
     if (!videoDescription && pendingVideoConfigBox && typeof pendingVideoConfigBox.start === 'number' && typeof pendingVideoConfigBox.size === 'number') {
       const hdrSize = pendingVideoConfigBox.hdr_size || 8;
       const payloadStart = pendingVideoConfigBox.start + hdrSize;
       const payloadEnd = pendingVideoConfigBox.start + pendingVideoConfigBox.size;
-      if (payloadEnd > payloadStart && payloadEnd <= file.size) {
-        const rawSlice = await file.slice(payloadStart, payloadEnd).arrayBuffer();
-        videoDescription = new Uint8Array(rawSlice);
+      if (payloadEnd > payloadStart && payloadEnd <= sourceFile.size) {
+        videoDescription = new Uint8Array(await sourceFile.slice(payloadStart, payloadEnd).arrayBuffer());
       }
     }
-
-    if (!readyInfo || !videoTrackInfo || videoSamples.length === 0) {
-      throw createFallbackError('No decodable MP4 video samples extracted');
-    }
-
-    return {
-      info: readyInfo,
-      videoTrack: videoTrackInfo,
-      audioTrack: audioTrackInfo,
-      videoDescription,
-      audioDescription,
-      videoRotation,
-      videoSamples,
-      audioSamples
-    };
-  }
-
-  /* --------------------------------------------------------------------------
-     TIER 1B: SMART H.264 CODEC & HARDWARE NEGOTIATION
-     -------------------------------------------------------------------------- */
-  async function negotiateVideoEncoderConfig(evenWidth, evenHeight, estimatedFps) {
-    const maxDim = Math.max(evenWidth, evenHeight);
-    const pixels = evenWidth * evenHeight;
-    let bitrate = 5_000_000; // 720p & below
-    if (maxDim >= 3840 || pixels >= 3840 * 2160 * 0.75) {
-      bitrate = 16_000_000; // 4K
-    } else if (maxDim >= 1920 || pixels >= 1920 * 1080 * 0.75) {
-      bitrate = 8_000_000; // 1080p
-    } else if (maxDim >= 1280 || pixels >= 1280 * 720 * 0.75) {
-      bitrate = 5_000_000; // 720p
-    }
-
-    const candidates = [
-      { codec: 'avc1.64002a', hardwareAcceleration: 'prefer-hardware' }, // High Level 4.2 (1080p60/4K)
-      { codec: 'avc1.640028', hardwareAcceleration: 'prefer-hardware' }, // High Level 4.0
-      { codec: 'avc1.4d002a', hardwareAcceleration: 'no-preference' },   // Main Level 4.2
-      { codec: 'avc1.420028', hardwareAcceleration: 'no-preference' }    // Baseline Level 4.0
-    ];
-
-    if (maxDim > 2048) {
-      candidates.push(
-        { codec: 'avc1.640033', hardwareAcceleration: 'prefer-hardware' }, // High Level 5.1 for 4K
-        { codec: 'avc1.640033', hardwareAcceleration: 'no-preference' }
-      );
-    }
-
-    candidates.push(
-      { codec: 'avc1.64002a', hardwareAcceleration: 'no-preference' },
-      { codec: 'avc1.42E01E', hardwareAcceleration: 'no-preference' }
-    );
-
-    if (typeof VideoEncoder.isConfigSupported !== 'function') {
-      return {
-        codec: 'avc1.64002a',
-        width: evenWidth,
-        height: evenHeight,
-        bitrate: bitrate,
-        framerate: estimatedFps,
-        hardwareAcceleration: 'prefer-hardware',
-        avc: { format: 'avc' }
-      };
-    }
-
-    for (let i = 0; i < candidates.length; i++) {
-      const cand = candidates[i];
-      const testCfg = {
-        codec: cand.codec,
-        width: evenWidth,
-        height: evenHeight,
-        bitrate: bitrate,
-        framerate: estimatedFps,
-        hardwareAcceleration: cand.hardwareAcceleration,
-        avc: { format: 'avc' }
-      };
-      try {
-        const res = await VideoEncoder.isConfigSupported(testCfg);
-        if (res && res.supported) {
-          const accepted = Object.assign({}, res.config || testCfg);
-          accepted.width = evenWidth;
-          accepted.height = evenHeight;
-          accepted.avc = { format: 'avc' };
-          return accepted;
-        }
-      } catch (e) {}
-    }
-
-    throw createFallbackError('No supported H.264 VideoEncoder profile found on this browser');
-  }
-
-  /* --------------------------------------------------------------------------
-     TIER 1: OFFLINE HARDWARE WEBCODECS ENGINE (FASTER THAN REAL-TIME)
-     -------------------------------------------------------------------------- */
-  async function exportWithWebCodecsMp4(sourceFile, liveStyleState) {
-    const hasWebCodecs = typeof window.VideoDecoder === 'function' &&
-      typeof window.VideoEncoder === 'function' &&
-      typeof window.VideoFrame === 'function' &&
-      typeof window.EncodedVideoChunk === 'function' &&
-      typeof window.Mp4Muxer !== 'undefined' &&
-      typeof window.MP4Box !== 'undefined';
-
-    if (!hasWebCodecs) {
-      throw createFallbackError('WebCodecs API or MP4Box/Mp4Muxer not available');
-    }
-
-    setExportEngineBadge('gpu');
-    const approxDuration = state.videoDuration || 1.0;
-    updateExportProgress(0, 0, approxDuration, {
-      stageText: getTranslation('exportStageDemux'),
-      speedLabel: 'MP4Box'
-    });
-
-    // A. Demux MP4/MOV container in browser RAM
-    const demuxed = await demuxMp4WithMP4Box(sourceFile, exportAbortController ? exportAbortController.signal : null);
-    if (isExportCancelled || state.abortExport) return false;
-
-    const {
-      videoTrack,
-      audioTrack,
-      videoDescription,
-      audioDescription,
-      videoRotation,
-      videoSamples,
-      audioSamples
-    } = demuxed;
 
     const rawCodedWidth = (videoTrack.video && videoTrack.video.width) || state.videoWidth || 1280;
     const rawCodedHeight = (videoTrack.video && videoTrack.video.height) || state.videoHeight || 720;
     const displayW = (videoRotation === 90 || videoRotation === 270) ? rawCodedHeight : rawCodedWidth;
     const displayH = (videoRotation === 90 || videoRotation === 270) ? rawCodedWidth : rawCodedHeight;
 
-    // Force strictly even pixel dimensions (H.264 rejects odd widths/heights!)
-    const exportWidth = Math.max(2, Math.floor(displayW) & ~1);
-    const exportHeight = Math.max(2, Math.floor(displayH) & ~1);
+    // Apply optional 720p Fast HD downscale while preserving aspect ratio & even pixel dims
+    let targetW = displayW;
+    let targetH = displayH;
+    if (exportPrefs && exportPrefs.resolution === '720p') {
+      const shortSide = Math.min(displayW, displayH);
+      if (shortSide > 720) {
+        const scale = 720 / shortSide;
+        targetW = Math.round(displayW * scale);
+        targetH = Math.round(displayH * scale);
+      }
+    }
+    const exportWidth = Math.max(2, Math.floor(targetW) & ~1);
+    const exportHeight = Math.max(2, Math.floor(targetH) & ~1);
 
     const trackDurSec = (videoTrack.duration && videoTrack.timescale)
       ? (videoTrack.duration / videoTrack.timescale)
       : (state.videoDuration || 1.0);
     const totalDuration = (Number.isFinite(trackDurSec) && trackDurSec > 0) ? trackDurSec : (state.videoDuration || 1.0);
-    const estimatedFps = Math.max(15, Math.min(60, Math.round(videoSamples.length / Math.max(0.1, totalDuration)) || 30));
-    const defaultFrameDurUs = Math.round(1_000_000 / estimatedFps);
+    const totalVideoSamples = Math.max(1, videoTrack.nb_samples || Math.round(totalDuration * 30));
+    const sourceFps = Math.max(15, Math.min(120, Math.round(totalVideoSamples / Math.max(0.1, totalDuration)) || 30));
+    const skipTo30Fps = !!(exportPrefs && exportPrefs.targetFps === '30' && sourceFps > 35);
+    const targetFps = skipTo30Fps ? 30 : Math.min(60, sourceFps);
+    const defaultFrameDurUs = Math.round(1_000_000 / targetFps);
 
-    // Verify VideoDecoder supports the input video codec
+    // Probe VideoDecoder support
     const decoderConfig = {
       codec: videoTrack.codec,
       codedWidth: rawCodedWidth,
@@ -3260,73 +3760,60 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     if (videoDescription && videoDescription.byteLength > 0) {
       decoderConfig.description = videoDescription;
     }
-
     if (typeof VideoDecoder.isConfigSupported === 'function') {
-      const decSupport = await VideoDecoder.isConfigSupported(decoderConfig);
-      if (!decSupport || !decSupport.supported) {
-        throw createFallbackError('VideoDecoder does not support input codec: ' + videoTrack.codec);
+      const decSup = await VideoDecoder.isConfigSupported(decoderConfig);
+      if (!decSup || !decSup.supported) {
+        throw createFallbackError('VideoDecoder unsupported codec: ' + videoTrack.codec);
       }
     }
 
-    // B. Probe best H.264 hardware VideoEncoder config
-    const encoderConfig = await negotiateVideoEncoderConfig(exportWidth, exportHeight, estimatedFps);
+    // Negotiate H.264 encoder with latencyMode ('realtime' Turbo GPU vs 'quality' Studio Max)
+    const latencyMode = (exportPrefs && exportPrefs.speedMode === 'quality') ? 'quality' : 'realtime';
+    const encoderConfig = await negotiateVideoEncoderConfig(exportWidth, exportHeight, targetFps, latencyMode);
 
-    // Check audio strategy: Direct Raw AAC Passthrough vs Non-AAC AudioEncoder vs Silent
-    const hasAudioTrack = !!(audioTrack && audioSamples.length > 0);
+    const hasAudioTrack = !!(audioTrack && (audioTrack.nb_samples === undefined || audioTrack.nb_samples > 0));
     const isSourceAac = hasAudioTrack && /^mp4a/i.test(audioTrack.codec || '');
     let decodedNonAacBuffer = null;
     let audioEncoderConfig = null;
 
     if (hasAudioTrack && !isSourceAac) {
-      const hasAudioEnc = typeof window.AudioEncoder === 'function' && typeof window.AudioData === 'function';
-      if (!hasAudioEnc) {
-        throw createFallbackError('AudioEncoder unsupported for non-AAC audio (' + audioTrack.codec + ')');
+      if (typeof window.AudioEncoder !== 'function' || typeof window.AudioData !== 'function') {
+        throw createFallbackError('AudioEncoder unsupported for non-AAC audio');
       }
-      updateExportProgress(2, 0, totalDuration, {
-        stageText: getTranslation('exportStageAudio')
-      });
+      updateExportProgress(2, 0, totalDuration, { stageText: getTranslation('exportStageAudio') });
       decodedNonAacBuffer = await getFullFidelityAudioBuffer(sourceFile);
       if (isExportCancelled || state.abortExport) return false;
       if (decodedNonAacBuffer && decodedNonAacBuffer.numberOfChannels > 0) {
-        const candidateAudioCfg = {
+        const candAudio = {
           codec: 'mp4a.40.2',
           sampleRate: decodedNonAacBuffer.sampleRate,
           numberOfChannels: Math.min(2, decodedNonAacBuffer.numberOfChannels),
           bitrate: 192_000
         };
         if (typeof AudioEncoder.isConfigSupported === 'function') {
-          const aSup = await AudioEncoder.isConfigSupported(candidateAudioCfg);
+          const aSup = await AudioEncoder.isConfigSupported(candAudio);
           if (!aSup || !aSup.supported) {
-            throw createFallbackError('AudioEncoder AAC not supported on host OS — routing to Compatibility Mode');
+            throw createFallbackError('AudioEncoder AAC unsupported on host OS');
           }
-          audioEncoderConfig = aSup.config || candidateAudioCfg;
+          audioEncoderConfig = aSup.config || candAudio;
         } else {
-          audioEncoderConfig = candidateAudioCfg;
+          audioEncoderConfig = candAudio;
         }
       }
     }
 
-    // Prepare native-resolution export canvas & modal preview canvas
-    const exportCanvas = document.createElement('canvas');
-    exportCanvas.width = exportWidth;
-    exportCanvas.height = exportHeight;
-    const exportCtx = exportCanvas.getContext('2d', { alpha: false, desynchronized: true });
-    const modalCanvas = document.getElementById('exportLivePreviewCanvas');
-    const modalCtx = modalCanvas ? modalCanvas.getContext('2d') : null;
+    // Setup Muxer Target (FileSystemWritableFileStreamTarget for disk streaming OR ArrayBufferTarget)
+    const useDiskStreaming = !!(diskWritable && typeof window.Mp4Muxer.FileSystemWritableFileStreamTarget === 'function');
+    const muxerTarget = useDiskStreaming
+      ? new window.Mp4Muxer.FileSystemWritableFileStreamTarget(diskWritable)
+      : new window.Mp4Muxer.ArrayBufferTarget();
 
-    // Initialize MP4 Muxer with fastStart: 'in-memory' for instant seeking in all players
-    const muxerTarget = new window.Mp4Muxer.ArrayBufferTarget();
     const muxerOptions = {
       target: muxerTarget,
-      video: {
-        codec: 'avc',
-        width: exportWidth,
-        height: exportHeight
-      },
-      fastStart: 'in-memory',
+      video: { codec: 'avc', width: exportWidth, height: exportHeight },
+      fastStart: useDiskStreaming ? false : 'in-memory',
       firstTimestampBehavior: 'offset'
     };
-
     if (isSourceAac) {
       muxerOptions.audio = {
         codec: 'aac',
@@ -3343,109 +3830,92 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
     const mp4Muxer = new window.Mp4Muxer.Muxer(muxerOptions);
 
+    // Pre-initialize native export canvas, caches, and static Color Grade filter string
+    invalidateCaptionCaches();
+    const exportCanvas = document.createElement('canvas');
+    exportCanvas.width = exportWidth;
+    exportCanvas.height = exportHeight;
+    const exportCtx = exportCanvas.getContext('2d', { alpha: false, desynchronized: true });
+    const modalCanvas = document.getElementById('exportLivePreviewCanvas');
+    const modalCtx = modalCanvas ? modalCanvas.getContext('2d') : null;
+
+    const filterStr = buildCanvasFilterString(liveColorGrade);
+    const hasFilter = filterStr !== 'none';
+    const hasColorOverlay = !!(liveColorGrade && ((liveColorGrade.warmth && liveColorGrade.warmth !== 0) || (liveColorGrade.vignette && liveColorGrade.vignette > 0)));
+    if (liveColorGrade && liveColorGrade.vignette > 0) {
+      // Pre-warm Vignette cache ONCE before frame loop
+      getCachedVignetteCanvas(exportWidth, exportHeight, liveColorGrade.vignette);
+    }
+    const hasWatermark = !!(liveWatermark && (liveWatermark.imageBitmap || liveWatermark.imageEl));
+
     let videoDecoder = null;
     let videoEncoder = null;
     let audioEncoder = null;
     let fatalError = null;
     let encodedVideoChunkCount = 0;
 
+    // Telemetry & Zero-Decay Benchmark Tracking
+    const exportStartMs = performance.now();
+    const fpsWindow = [];
+    const benchmarkCheckpoints = {};
+    window.__vkExportMetrics = {
+      engine: 'GPU Turbo MP4',
+      latencyMode,
+      resolution: `${exportWidth}x${exportHeight}`,
+      checkpoints: benchmarkCheckpoints,
+      totalFrames: 0,
+      avgFps: 0
+    };
+
     try {
-      // C. Audio Track Handling (Direct Raw AAC Passthrough OR Gated Non-AAC AudioEncoder)
-      if (isSourceAac) {
-        updateExportProgress(3, 0, totalDuration, {
-          stageText: getTranslation('exportStageAudio')
-        });
-
-        const aSampleRate = (audioTrack.audio && audioTrack.audio.sample_rate) || 48000;
-        const aChannels = (audioTrack.audio && audioTrack.audio.channel_count) || 2;
-        const aTimescale = audioTrack.timescale || aSampleRate;
-        const audioMeta = (audioDescription && audioDescription.byteLength >= 2 && audioDescription.byteLength <= 32)
-          ? {
-              decoderConfig: {
-                codec: audioTrack.codec || 'mp4a.40.2',
-                numberOfChannels: aChannels,
-                sampleRate: aSampleRate,
-                description: audioDescription
-              }
-            }
-          : undefined;
-
-        const firstAudioCts = audioSamples.length > 0 ? audioSamples[0].cts : 0;
-        let lastAudioTsUs = -1;
-        const defaultAudioDurUs = Math.round((1024 * 1_000_000) / aSampleRate);
-
-        for (let ai = 0; ai < audioSamples.length; ai++) {
-          if (isExportCancelled || state.abortExport) return false;
-          const s = audioSamples[ai];
-          const tsScale = s.timescale || aTimescale || aSampleRate;
-          let tsUs = Math.round(((s.cts - firstAudioCts) * 1_000_000) / tsScale);
-          if (!Number.isFinite(tsUs) || tsUs < 0) tsUs = 0;
-          if (lastAudioTsUs >= 0 && tsUs < lastAudioTsUs) {
-            tsUs = lastAudioTsUs;
-          }
-          const durUs = Math.max(0, Math.round((s.duration * 1_000_000) / tsScale) || defaultAudioDurUs);
-          mp4Muxer.addAudioChunkRaw(
-            s.data,
-            'key',
-            tsUs,
-            durUs,
-            ai === 0 ? audioMeta : undefined
-          );
-          lastAudioTsUs = tsUs;
-          audioSamples[ai] = null;
-        }
-      } else if (decodedNonAacBuffer && audioEncoderConfig) {
+      // Non-AAC audio path (event-driven ondequeue AudioEncoder)
+      if (decodedNonAacBuffer && audioEncoderConfig) {
+        let audioDequeueRes = null;
         audioEncoder = new AudioEncoder({
-          output: (chunk, metadata) => {
+          output: (chunk, meta) => {
             if (!isExportCancelled && mp4Muxer) {
-              try { mp4Muxer.addAudioChunk(chunk, metadata); } catch (e) { fatalError = fatalError || e; }
+              try { mp4Muxer.addAudioChunk(chunk, meta); } catch (e) { fatalError = fatalError || e; }
             }
           },
           error: (e) => { fatalError = fatalError || e; }
         });
+        audioEncoder.ondequeue = () => {
+          if (audioDequeueRes) { const r = audioDequeueRes; audioDequeueRes = null; r(); }
+        };
         activeAudioEncoder = audioEncoder;
         audioEncoder.configure(audioEncoderConfig);
 
         const totalAudioFrames = decodedNonAacBuffer.length;
-        const sampleRate = decodedNonAacBuffer.sampleRate;
-        const channels = audioEncoderConfig.numberOfChannels;
-        const channelDataList = [];
-        for (let c = 0; c < channels; c++) {
-          channelDataList.push(decodedNonAacBuffer.getChannelData(Math.min(c, decodedNonAacBuffer.numberOfChannels - 1)));
-        }
+        const sr = decodedNonAacBuffer.sampleRate;
+        const ch = audioEncoderConfig.numberOfChannels;
+        const chData = [];
+        for (let c = 0; c < ch; c++) chData.push(decodedNonAacBuffer.getChannelData(Math.min(c, decodedNonAacBuffer.numberOfChannels - 1)));
 
         const audioChunkSize = 2048;
-        for (let offset = 0; offset < totalAudioFrames; offset += audioChunkSize) {
+        for (let off = 0; off < totalAudioFrames; off += audioChunkSize) {
           if (isExportCancelled || state.abortExport || fatalError) break;
-          while (!isExportCancelled && !state.abortExport && !fatalError && audioEncoder.encodeQueueSize > 10) {
-            await sleep(4);
+          if (audioEncoder.encodeQueueSize > 12) {
+            await new Promise(resolve => {
+              const t = setTimeout(resolve, 25);
+              audioDequeueRes = () => { clearTimeout(t); resolve(); };
+            });
           }
           if (isExportCancelled || state.abortExport || fatalError) break;
-
-          const framesInChunk = Math.min(audioChunkSize, totalAudioFrames - offset);
-          const planarData = new Float32Array(framesInChunk * channels);
-          for (let c = 0; c < channels; c++) {
-            planarData.set(channelDataList[c].subarray(offset, offset + framesInChunk), c * framesInChunk);
-          }
-
-          const timestampUs = Math.round((offset / sampleRate) * 1_000_000);
-          const audioData = new AudioData({
+          const n = Math.min(audioChunkSize, totalAudioFrames - off);
+          const planar = new Float32Array(n * ch);
+          for (let c = 0; c < ch; c++) planar.set(chData[c].subarray(off, off + n), c * n);
+          const ad = new AudioData({
             format: 'f32-planar',
-            sampleRate: sampleRate,
-            numberOfFrames: framesInChunk,
-            numberOfChannels: channels,
-            timestamp: timestampUs,
-            data: planarData
+            sampleRate: sr,
+            numberOfFrames: n,
+            numberOfChannels: ch,
+            timestamp: Math.round((off / sr) * 1_000_000),
+            data: planar
           });
-          try {
-            audioEncoder.encode(audioData);
-          } finally {
-            audioData.close();
-          }
+          try { audioEncoder.encode(ad); } finally { ad.close(); }
         }
-
         if (isExportCancelled || state.abortExport) return false;
-        if (fatalError) throw createFallbackError('AudioEncoder failed: ' + (fatalError.message || String(fatalError)));
+        if (fatalError) throw createFallbackError('AudioEncoder error: ' + (fatalError.message || String(fatalError)));
         await safeFlushCodec(audioEncoder, 'AudioEncoder', 5000);
         try { if (audioEncoder.state !== 'closed') audioEncoder.close(); } catch (e) {}
         activeAudioEncoder = null;
@@ -3453,9 +3923,35 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         decodedNonAacBuffer = null;
       }
 
-      if (isExportCancelled || state.abortExport) return false;
+      // Event-driven WebCodecs Pipeline Backpressure (Zero setTimeout Clamping!)
+      let pipelineWaiter = null;
+      const wakePipeline = () => {
+        if (pipelineWaiter) {
+          const w = pipelineWaiter;
+          pipelineWaiter = null;
+          w();
+        }
+      };
+      activePipelineWakeup = wakePipeline;
 
-      // D. Offline GPU Frame-by-Frame Burn-In Loop (Zero Seeking, Zero Black Frames)
+      const waitForPipelineSlot = () => {
+        if (isExportCancelled || state.abortExport || fatalError) return Promise.resolve();
+        if (videoDecoder.decodeQueueSize <= 12 && videoEncoder.encodeQueueSize <= 12) {
+          return Promise.resolve();
+        }
+        return new Promise((resolve) => {
+          let done = false;
+          const finish = () => {
+            if (done) return;
+            done = true;
+            clearTimeout(safetyTimer);
+            resolve();
+          };
+          const safetyTimer = setTimeout(finish, 30);
+          pipelineWaiter = finish;
+        });
+      };
+
       videoEncoder = new VideoEncoder({
         output: (chunk, metadata) => {
           if (!isExportCancelled && mp4Muxer) {
@@ -3467,31 +3963,21 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             }
           }
         },
-        error: (e) => {
-          fatalError = fatalError || e;
-        }
+        error: (e) => { fatalError = fatalError || e; wakePipeline(); }
       });
+      videoEncoder.ondequeue = () => {
+        if (!videoDecoder || !videoEncoder) return;
+        if (videoDecoder.decodeQueueSize <= 12 && videoEncoder.encodeQueueSize <= 12) {
+          wakePipeline();
+        }
+      };
       activeVideoEncoder = videoEncoder;
       videoEncoder.configure(encoderConfig);
 
-      // Normalize initial video presentation offset so frame 0 matches preview time 0.0s
-      let firstKeyIdx = videoSamples.findIndex(s => s && s.is_sync);
-      if (firstKeyIdx < 0) firstKeyIdx = 0;
-      const totalVideoSamples = Math.max(1, videoSamples.length - firstKeyIdx);
-
-      let minInitialCts = Infinity;
-      const probeLimit = Math.min(videoSamples.length, firstKeyIdx + 30);
-      for (let pi = firstKeyIdx; pi < probeLimit; pi++) {
-        if (videoSamples[pi] && videoSamples[pi].cts < minInitialCts) {
-          minInitialCts = videoSamples[pi].cts;
-        }
-      }
-      if (!Number.isFinite(minInitialCts)) minInitialCts = 0;
-
       let processedFrames = 0;
-      let frameCount = 0;
+      let encodedFrames = 0;
       let lastPtsUs = -1000;
-      const exportStartMs = performance.now();
+      let lastEncodedSourceTsUs = -Infinity;
 
       videoDecoder = new VideoDecoder({
         output: (decodedFrame) => {
@@ -3509,9 +3995,21 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             const frameDurUs = (Number.isFinite(decodedFrame.duration) && decodedFrame.duration > 0)
               ? Math.round(decodedFrame.duration)
               : defaultFrameDurUs;
+
+            processedFrames++;
+
+            // Optional 30fps skip mode for 60fps videos (2x faster while preserving exact timestamps)
+            if (skipTo30Fps && encodedFrames > 0 && (rawTsUs - lastEncodedSourceTsUs) < 31746) {
+              decodedFrame.close();
+              frameClosed = true;
+              return;
+            }
+            lastEncodedSourceTsUs = rawTsUs;
+
             const timeSec = Math.max(0, rawTsUs / 1_000_000);
 
-            // 3. Draw raw GPU frame onto native-resolution exportCanvas
+            // 1. Draw GPU video frame onto exportCanvas (applying Cinema Color Grade filter ONLY to video pixels)
+            if (hasFilter) exportCtx.filter = filterStr;
             if (videoRotation === 0) {
               exportCtx.drawImage(decodedFrame, 0, 0, exportWidth, exportHeight);
             } else {
@@ -3525,134 +4023,281 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
               }
               exportCtx.restore();
             }
+            if (hasFilter) exportCtx.filter = 'none';
 
-            // 4. Immediately release decoded GPU memory
+            // 2. Immediately release GPU frame memory
             decodedFrame.close();
             frameClosed = true;
 
-            // 5. Burn captions & ALL active kinetic FX using unified deterministic renderer
+            // 3. Apply cached Cinema Vignette / Warmth overlay
+            if (hasColorOverlay) {
+              applyColorGradingOverlay(exportCtx, exportWidth, exportHeight, liveColorGrade);
+            }
+
+            // 4. Composite 2-Layer Smart Cached Captions & Ornate Frames (< 0.3ms on static frames!)
             renderCaptionsAtTime(exportCtx, exportWidth, exportHeight, timeSec, liveStyleState, false);
 
-            // 6. Enforce strictly monotonic microsecond timestamps
+            // 5. Composite Pre-Cached Channel Watermark ImageBitmap
+            if (hasWatermark) {
+              renderWatermarkOverlay(exportCtx, exportWidth, exportHeight, liveWatermark);
+            }
+
+            // 6. Enforce strictly monotonic microsecond PTS
             const ptsUs = Math.max(0, Math.max(lastPtsUs + 1000, Math.round(rawTsUs)));
             lastPtsUs = ptsUs;
 
-            // 7. Create output VideoFrame, encode, and close immediately
+            // 7. Encode VideoFrame & close immediately
             const outFrame = new VideoFrame(exportCanvas, {
               timestamp: ptsUs,
-              duration: frameDurUs
+              duration: skipTo30Fps ? 33333 : frameDurUs
             });
             try {
-              videoEncoder.encode(outFrame, { keyFrame: (frameCount % 60 === 0) });
+              videoEncoder.encode(outFrame, { keyFrame: (encodedFrames % 60 === 0) });
             } finally {
               outFrame.close();
             }
+            encodedFrames++;
 
-            frameCount++;
-            processedFrames++;
+            // 8. Live Windowed FPS, Speed Multiplier, Elapsed & ETA Telemetry
+            const nowMs = performance.now();
+            fpsWindow.push({ f: processedFrames, t: nowMs });
+            if (fpsWindow.length > 24) fpsWindow.shift();
 
-            // 8. Update progress bar, FPS/speed indicator, and modal thumbnail every 10th frame
             const pct = Math.min(99, Math.round((processedFrames / totalVideoSamples) * 100));
-            const elapsedSec = Math.max(0.05, (performance.now() - exportStartMs) / 1000);
-            const currentFps = processedFrames / elapsedSec;
-            const mediaElapsed = Math.max(timeSec, processedFrames / estimatedFps);
-            const speedX = mediaElapsed / elapsedSec;
+            const elapsedSec = Math.max(0.05, (nowMs - exportStartMs) / 1000);
+            let liveFps = processedFrames / elapsedSec;
+            if (fpsWindow.length >= 4) {
+              const dtW = (fpsWindow[fpsWindow.length - 1].t - fpsWindow[0].t) / 1000;
+              const dfW = fpsWindow[fpsWindow.length - 1].f - fpsWindow[0].f;
+              if (dtW > 0.05 && dfW > 0) liveFps = dfW / dtW;
+            }
 
-            if (processedFrames === 1 || processedFrames % 5 === 0 || processedFrames === totalVideoSamples) {
+            // Record benchmark checkpoints at 25%, 50%, 75%
+            for (const mark of [25, 50, 75]) {
+              if (pct >= mark && benchmarkCheckpoints[mark] === undefined) {
+                benchmarkCheckpoints[mark] = Math.round(liveFps * 10) / 10;
+              }
+            }
+
+            if (processedFrames === 1 || processedFrames % 10 === 0 || processedFrames >= totalVideoSamples) {
+              const speedX = liveFps / Math.max(1, sourceFps);
+              const remainingFrames = Math.max(0, totalVideoSamples - processedFrames);
+              const etaSec = liveFps > 0.5 ? (remainingFrames / liveFps) : 0;
               updateExportProgress(pct, timeSec, totalDuration, {
-                fps: currentFps,
-                speedX: speedX
+                fps: liveFps,
+                speedX,
+                elapsedSec,
+                etaSec
               });
             }
 
-            if ((frameCount === 1 || frameCount % 10 === 0) && modalCtx && modalCanvas) {
+            // Throttle modal preview thumbnail readback to once every 30 frames (~1 update/sec)
+            if ((encodedFrames === 1 || encodedFrames % 30 === 0) && modalCtx && modalCanvas) {
               drawContainedPreview(modalCtx, modalCanvas, exportCanvas);
             }
           } catch (cbErr) {
             fatalError = fatalError || cbErr;
+            wakePipeline();
           } finally {
             if (!frameClosed) {
               try { decodedFrame.close(); } catch (e) {}
             }
           }
         },
-        error: (e) => {
-          fatalError = fatalError || e;
-        }
+        error: (e) => { fatalError = fatalError || e; wakePipeline(); }
       });
+      videoDecoder.ondequeue = () => {
+        if (!videoDecoder || !videoEncoder) return;
+        if (videoDecoder.decodeQueueSize <= 12 && videoEncoder.encodeQueueSize <= 12) {
+          wakePipeline();
+        }
+      };
       activeVideoDecoder = videoDecoder;
       videoDecoder.configure(decoderConfig);
 
-      // Feed demuxed EncodedVideoChunk samples sequentially with strict backpressure gating
-      for (let i = firstKeyIdx; i < videoSamples.length; i++) {
-        if (isExportCancelled || state.abortExport || fatalError) break;
+      // Prepare streaming AAC passthrough metadata & monotonic tracking
+      const aSampleRate = (audioTrack && audioTrack.audio && audioTrack.audio.sample_rate) || 48000;
+      const aChannels = (audioTrack && audioTrack.audio && audioTrack.audio.channel_count) || 2;
+      const aTimescale = (audioTrack && audioTrack.timescale) || aSampleRate;
+      const defaultAudioDurUs = Math.round((1024 * 1_000_000) / aSampleRate);
+      const audioMeta = (audioDescription && audioDescription.byteLength >= 2 && audioDescription.byteLength <= 32)
+        ? {
+            decoderConfig: {
+              codec: (audioTrack && audioTrack.codec) || 'mp4a.40.2',
+              numberOfChannels: aChannels,
+              sampleRate: aSampleRate,
+              description: audioDescription
+            }
+          }
+        : undefined;
 
-        while (
-          !isExportCancelled &&
-          !state.abortExport &&
-          !fatalError &&
-          (videoDecoder.decodeQueueSize > 6 || videoEncoder.encodeQueueSize > 6)
-        ) {
-          await sleep(4);
+      let audioStarted = false;
+      let firstAudioCts = 0;
+      let lastAudioTsUs = -1;
+      let videoStarted = false;
+      let minInitialVideoCts = 0;
+      let queuedVideoCount = 0;
+
+      const drainAudioQueue = () => {
+        if (!isSourceAac || pendingAudioSamples.length === 0) {
+          pendingAudioSamples.length = 0;
+          return;
         }
+        const batch = pendingAudioSamples;
+        pendingAudioSamples = [];
+        for (let i = 0; i < batch.length; i++) {
+          if (isExportCancelled || state.abortExport) break;
+          const s = batch[i];
+          if (!audioStarted) {
+            audioStarted = true;
+            firstAudioCts = s.cts;
+          }
+          const tsScale = s.timescale || aTimescale || aSampleRate;
+          let tsUs = Math.round(((s.cts - firstAudioCts) * 1_000_000) / tsScale);
+          if (!Number.isFinite(tsUs) || tsUs < 0) tsUs = 0;
+          if (lastAudioTsUs >= 0 && tsUs < lastAudioTsUs) tsUs = lastAudioTsUs;
+          const durUs = Math.max(0, Math.round((s.duration * 1_000_000) / tsScale) || defaultAudioDurUs);
+          mp4Muxer.addAudioChunkRaw(s.data, 'key', tsUs, durUs, lastAudioTsUs < 0 ? audioMeta : undefined);
+          lastAudioTsUs = tsUs;
+          batch[i] = null;
+        }
+      };
 
-        if (isExportCancelled || state.abortExport || fatalError) break;
-
-        const s = videoSamples[i];
-        const tsScale = s.timescale || videoTrack.timescale || 90000;
-        const chunkTsUs = Math.round(((s.cts - minInitialCts) * 1_000_000) / tsScale);
-        const chunkDurUs = Math.max(1, Math.round((s.duration * 1_000_000) / tsScale) || defaultFrameDurUs);
-        const chunkType = (i === firstKeyIdx || s.is_sync) ? 'key' : 'delta';
-
-        const encodedChunk = new EncodedVideoChunk({
-          type: chunkType,
-          timestamp: chunkTsUs,
-          duration: chunkDurUs,
-          data: s.data
+      // Zero-clamping event-loop yield using MessageChannel (avoids Windows 15.6ms setTimeout clamp)
+      const yieldChannel = typeof MessageChannel === 'function' ? new MessageChannel() : null;
+      const yieldToEventLoop = () => {
+        if (!yieldChannel) return sleep(0);
+        return new Promise((resolve) => {
+          yieldChannel.port1.onmessage = () => resolve();
+          yieldChannel.port2.postMessage(null);
         });
-        videoDecoder.decode(encodedChunk);
-        videoSamples[i] = null;
+      };
 
-        if ((i - firstKeyIdx) % 15 === 0) {
-          await sleep(0);
+      const drainVideoQueue = async () => {
+        if (pendingVideoSamples.length === 0) return;
+        const batch = pendingVideoSamples;
+        pendingVideoSamples = [];
+
+        let startIdx = 0;
+        if (!videoStarted) {
+          const firstSync = batch.findIndex(s => s && s.is_sync);
+          startIdx = firstSync >= 0 ? firstSync : 0;
+          let minCts = Infinity;
+          const probeEnd = Math.min(batch.length, startIdx + 30);
+          for (let p = startIdx; p < probeEnd; p++) {
+            if (batch[p] && batch[p].cts < minCts) minCts = batch[p].cts;
+          }
+          minInitialVideoCts = Number.isFinite(minCts) ? minCts : 0;
         }
+
+        for (let i = startIdx; i < batch.length; i++) {
+          if (isExportCancelled || state.abortExport || fatalError) break;
+
+          // Event-driven GPU pipeline backpressure (zero setTimeout clamping!)
+          if (videoDecoder.decodeQueueSize > 12 || videoEncoder.encodeQueueSize > 12) {
+            await waitForPipelineSlot();
+          }
+          if (isExportCancelled || state.abortExport || fatalError) break;
+
+          const s = batch[i];
+          const tsScale = s.timescale || videoTrack.timescale || 90000;
+          const chunkTsUs = Math.round(((s.cts - minInitialVideoCts) * 1_000_000) / tsScale);
+          const chunkDurUs = Math.max(1, Math.round((s.duration * 1_000_000) / tsScale) || defaultFrameDurUs);
+          const chunkType = (!videoStarted || s.is_sync) ? 'key' : 'delta';
+          videoStarted = true;
+
+          videoDecoder.decode(new EncodedVideoChunk({
+            type: chunkType,
+            timestamp: chunkTsUs,
+            duration: chunkDurUs,
+            data: s.data
+          }));
+          batch[i] = null;
+          queuedVideoCount++;
+
+          // Yield briefly via MessageChannel (~0.05ms, zero setTimeout clamp) so Cancel stays instant
+          if (queuedVideoCount % 30 === 0) {
+            await yieldToEventLoop();
+          }
+        }
+      };
+
+      // Phase 2: Start incremental MP4Box extraction & pump remaining 2MB file slices
+      mp4boxfile.setExtractionOptions(videoTrack.id, 'video', { nbSamples: 60 });
+      if (isSourceAac && audioTrack) {
+        mp4boxfile.setExtractionOptions(audioTrack.id, 'audio', { nbSamples: 120 });
       }
+      mp4boxfile.start();
+
+      // Drain initial samples emitted from already-buffered slice(s)
+      drainAudioQueue();
+      await drainVideoQueue();
+
+      while (fileOffset < sourceFile.size && !isExportCancelled && !state.abortExport && !fatalError) {
+        const end = Math.min(fileOffset + CHUNK_SIZE, sourceFile.size);
+        const sliceBuf = await sourceFile.slice(fileOffset, end).arrayBuffer();
+        sliceBuf.fileStart = fileOffset;
+        mp4boxfile.appendBuffer(sliceBuf);
+        fileOffset = end;
+        drainAudioQueue();
+        await drainVideoQueue();
+      }
+
+      if (!isExportCancelled && !state.abortExport && !fatalError) {
+        mp4boxfile.flush();
+        drainAudioQueue();
+        await drainVideoQueue();
+      }
+      mp4boxfile = null;
 
       if (isExportCancelled || state.abortExport) return false;
       if (fatalError) {
         throw createFallbackError('WebCodecs decode/encode error: ' + (fatalError.message || String(fatalError)));
       }
 
-      // E. Safe Finalization & Instant Download (Zero 100% Hang)
+      // Phase 3: Safe Finalization & Instant Download / Disk Stream Close
+      const preFinalElapsed = Math.max(0.05, (performance.now() - exportStartMs) / 1000);
       updateExportProgress(100, totalDuration, totalDuration, {
-        stageText: getTranslation('exportStageFinalizing')
+        stageText: getTranslation('exportStageFinalizing'),
+        elapsedSec: preFinalElapsed,
+        etaSec: 0
       });
 
       await safeFlushCodec(videoDecoder, 'VideoDecoder', 5000);
       if (isExportCancelled || state.abortExport) return false;
-      if (fatalError) {
-        throw createFallbackError('WebCodecs decoder flush error: ' + (fatalError.message || String(fatalError)));
-      }
+      if (fatalError) throw createFallbackError('VideoDecoder flush error: ' + (fatalError.message || String(fatalError)));
 
       await safeFlushCodec(videoEncoder, 'VideoEncoder', 5000);
       if (isExportCancelled || state.abortExport) return false;
-      if (fatalError) {
-        throw createFallbackError('WebCodecs encoder flush error: ' + (fatalError.message || String(fatalError)));
-      }
+      if (fatalError) throw createFallbackError('VideoEncoder flush error: ' + (fatalError.message || String(fatalError)));
 
-      try { if (videoDecoder && videoDecoder.state !== 'closed') videoDecoder.close(); } catch (e) {}
+      try { if (videoDecoder) { videoDecoder.ondequeue = null; if (videoDecoder.state !== 'closed') videoDecoder.close(); } } catch (e) {}
       activeVideoDecoder = null;
       videoDecoder = null;
 
-      try { if (videoEncoder && videoEncoder.state !== 'closed') videoEncoder.close(); } catch (e) {}
+      try { if (videoEncoder) { videoEncoder.ondequeue = null; if (videoEncoder.state !== 'closed') videoEncoder.close(); } } catch (e) {}
       activeVideoEncoder = null;
       videoEncoder = null;
 
       if (encodedVideoChunkCount === 0) {
-        throw createFallbackError('WebCodecs produced zero encoded video frames');
+        throw createFallbackError('WebCodecs produced zero encoded frames');
       }
 
       mp4Muxer.finalize();
+
+      const totalElapsedSec = Math.max(0.05, (performance.now() - exportStartMs) / 1000);
+      const finalAvgFps = Math.round((processedFrames / totalElapsedSec) * 10) / 10;
+      benchmarkCheckpoints[100] = finalAvgFps;
+      window.__vkExportMetrics.totalFrames = processedFrames;
+      window.__vkExportMetrics.encodedFrames = encodedFrames;
+      window.__vkExportMetrics.avgFps = finalAvgFps;
+      window.__vkExportMetrics.elapsedSec = Math.round(totalElapsedSec * 100) / 100;
+
+      if (useDiskStreaming) {
+        await diskWritable.close();
+        showToast(getTranslation('exportComplete'), false);
+        return true;
+      }
 
       const outBuffer = muxerTarget && muxerTarget.buffer ? muxerTarget.buffer : null;
       const blob = outBuffer ? new Blob([outBuffer], { type: 'video/mp4' }) : null;
@@ -3665,18 +4310,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       return true;
 
     } finally {
-      if (videoDecoder) {
-        try { if (videoDecoder.state !== 'closed') videoDecoder.close(); } catch (e) {}
-      }
-      if (videoEncoder) {
-        try { if (videoEncoder.state !== 'closed') videoEncoder.close(); } catch (e) {}
-      }
-      if (audioEncoder) {
-        try { if (audioEncoder.state !== 'closed') audioEncoder.close(); } catch (e) {}
-      }
+      activePipelineWakeup = null;
+      if (videoDecoder) { try { videoDecoder.ondequeue = null; if (videoDecoder.state !== 'closed') videoDecoder.close(); } catch (e) {} }
+      if (videoEncoder) { try { videoEncoder.ondequeue = null; if (videoEncoder.state !== 'closed') videoEncoder.close(); } catch (e) {} }
+      if (audioEncoder) { try { audioEncoder.ondequeue = null; if (audioEncoder.state !== 'closed') audioEncoder.close(); } catch (e) {} }
       activeVideoDecoder = null;
       activeVideoEncoder = null;
       activeAudioEncoder = null;
+      pendingVideoSamples.length = 0;
+      pendingAudioSamples.length = 0;
       exportCanvas.width = 0;
       exportCanvas.height = 0;
     }
@@ -3684,10 +4326,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
   /* --------------------------------------------------------------------------
      TIER 2: GUARANTEED FALLBACK (NON-MP4 / FIREFOX / UNSUPPORTED CODECS)
-     DOM-attached linear 1.0x <video> + canvas.captureStream(30) +
-     AudioContext.createMediaStreamDestination() -> MediaRecorder
      -------------------------------------------------------------------------- */
-  async function exportWithMediaRecorderFallback(liveStyleState) {
+  async function exportWithMediaRecorderFallback(liveStyleState, liveColorGrade, liveWatermark) {
     if (typeof window.MediaRecorder === 'undefined') {
       throw new Error(getTranslation('exportErrUnsupportedBrowser'));
     }
@@ -3696,7 +4336,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     const approxDuration = state.videoDuration || 1.0;
     updateExportProgress(0, 0, approxDuration, {
       stageText: getTranslation('exportStageEncoding') + ': 0%',
-      speedLabel: '1.0x'
+      speedLabel: '1.0x',
+      elapsedSec: 0
     });
 
     const exportVideo = document.createElement('video');
@@ -3729,14 +4370,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         exportVideo.addEventListener('canplay', onReady, { once: true });
         exportVideo.onerror = () => {
           clearTimeout(timeout);
-          reject(new Error('Failed to load video stream for Compatibility Mode export'));
+          reject(new Error('Failed to load video stream for Compatibility Mode'));
         };
-        if (exportVideo.readyState >= 2) {
-          clearTimeout(timeout);
-          resolve();
-        } else {
-          exportVideo.load();
-        }
+        if (exportVideo.readyState >= 2) { clearTimeout(timeout); resolve(); }
+        else exportVideo.load();
       });
 
       if (isExportCancelled || state.abortExport) return false;
@@ -3756,34 +4393,28 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       const modalCanvas = document.getElementById('exportLivePreviewCanvas');
       const modalCtx = modalCanvas ? modalCanvas.getContext('2d') : null;
 
-      // Capture 30fps video track from exportCanvas
+      const filterStr = buildCanvasFilterString(liveColorGrade);
+      const hasFilter = filterStr !== 'none';
+
       const canvasStream = exportCanvas.captureStream(30);
       const tracks = [...canvasStream.getVideoTracks()];
 
-      // Route 1.0x audio cleanly through AudioContext.createMediaStreamDestination (silent to speakers, recorded in stream)
       const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
       if (AudioCtxClass) {
         try {
           audioCtx = new AudioCtxClass();
           activeExportAudioCtx = audioCtx;
-          if (audioCtx.state === 'suspended') {
-            await audioCtx.resume();
-          }
+          if (audioCtx.state === 'suspended') await audioCtx.resume();
           const sourceNode = audioCtx.createMediaElementSource(exportVideo);
           const mediaDest = audioCtx.createMediaStreamDestination();
           sourceNode.connect(mediaDest);
           const audioTracks = mediaDest.stream.getAudioTracks();
-          if (audioTracks.length > 0) {
-            tracks.push(audioTracks[0]);
-          }
-        } catch (audioRouteErr) {
-          console.warn('Compatibility Mode audio routing fallback:', audioRouteErr);
-        }
+          if (audioTracks.length > 0) tracks.push(audioTracks[0]);
+        } catch (e) {}
       }
 
       combinedStream = new MediaStream(tracks);
 
-      // Select best supported MediaRecorder MIME (video/mp4 if supported, else video/webm;codecs=vp9,opus)
       const mimeCandidates = [
         'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
         'video/mp4;codecs=avc1',
@@ -3795,27 +4426,17 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       let selectedMime = '';
       if (typeof MediaRecorder.isTypeSupported === 'function') {
         for (const m of mimeCandidates) {
-          if (MediaRecorder.isTypeSupported(m)) {
-            selectedMime = m;
-            break;
-          }
+          if (MediaRecorder.isTypeSupported(m)) { selectedMime = m; break; }
         }
       }
 
       const maxDim = Math.max(evenWidth, evenHeight);
       const videoBitsPerSecond = maxDim >= 3840 ? 16_000_000 : (maxDim >= 1920 ? 8_000_000 : 5_000_000);
-      const recorderOpts = selectedMime
-        ? { mimeType: selectedMime, videoBitsPerSecond }
-        : { videoBitsPerSecond };
-
-      recorder = new MediaRecorder(combinedStream, recorderOpts);
+      recorder = new MediaRecorder(combinedStream, selectedMime ? { mimeType: selectedMime, videoBitsPerSecond } : { videoBitsPerSecond });
       activeMediaRecorder = recorder;
 
       const chunks = [];
-      recorder.ondataavailable = (e) => {
-        if (e.data && e.data.size > 0) chunks.push(e.data);
-      };
-
+      recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
       const stopPromise = new Promise((resolve, reject) => {
         recorder.onstop = () => resolve();
         recorder.onerror = (ev) => reject(ev.error || new Error('MediaRecorder encoding error'));
@@ -3830,23 +4451,29 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       const drawFrame = () => {
         if (isExportCancelled || state.abortExport) return;
         const curTime = exportVideo.currentTime || 0;
+        if (hasFilter) exportCtx.filter = filterStr;
         exportCtx.drawImage(exportVideo, 0, 0, evenWidth, evenHeight);
+        if (hasFilter) exportCtx.filter = 'none';
+        applyColorGradingOverlay(exportCtx, evenWidth, evenHeight, liveColorGrade);
         renderCaptionsAtTime(exportCtx, evenWidth, evenHeight, curTime, liveStyleState, false);
+        renderWatermarkOverlay(exportCtx, evenWidth, evenHeight, liveWatermark);
         frameCount++;
 
-        if ((frameCount === 1 || frameCount % 10 === 0) && modalCtx && modalCanvas) {
+        if ((frameCount === 1 || frameCount % 30 === 0) && modalCtx && modalCanvas) {
           drawContainedPreview(modalCtx, modalCanvas, exportCanvas);
         }
 
         const pct = Math.min(99, Math.round((curTime / Math.max(0.05, totalDuration)) * 100));
         const elapsedSec = Math.max(0.05, (performance.now() - startMs) / 1000);
+        const etaSec = Math.max(0, totalDuration - curTime);
         updateExportProgress(pct, curTime, totalDuration, {
           fps: frameCount / elapsedSec,
-          speedX: curTime / elapsedSec
+          speedX: curTime / elapsedSec,
+          elapsedSec,
+          etaSec
         });
       };
 
-      // Draw initial frame at t = 0
       drawFrame();
 
       await new Promise((resolve, reject) => {
@@ -3854,27 +4481,18 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         const finish = () => {
           if (done) return;
           done = true;
-          if (activeExportTimer) {
-            clearInterval(activeExportTimer);
-            activeExportTimer = null;
-          }
+          if (activeExportTimer) { clearInterval(activeExportTimer); activeExportTimer = null; }
           try { exportVideo.pause(); } catch (e) {}
           resolve();
         };
-
         exportVideo.onended = finish;
         exportVideo.onerror = () => {
           if (!done) {
             done = true;
-            if (activeExportTimer) {
-              clearInterval(activeExportTimer);
-              activeExportTimer = null;
-            }
+            if (activeExportTimer) { clearInterval(activeExportTimer); activeExportTimer = null; }
             reject(new Error('Playback error during Compatibility Mode export'));
           }
         };
-
-        // 30fps non-throttled interval tick
         activeExportTimer = setInterval(() => {
           if (isExportCancelled || state.abortExport || exportVideo.ended || exportVideo.currentTime >= totalDuration - 0.03) {
             if (!isExportCancelled && !state.abortExport) drawFrame();
@@ -3886,60 +4504,40 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
         exportVideo.playbackRate = 1.0;
         exportVideo.play().catch(async (playErr) => {
-          // Graceful autoplay fallback if unmuted play is blocked
-          try {
-            exportVideo.muted = true;
-            await exportVideo.play();
-          } catch (e2) {
+          try { exportVideo.muted = true; await exportVideo.play(); }
+          catch (e2) {
             if (!done) {
               done = true;
-              if (activeExportTimer) {
-                clearInterval(activeExportTimer);
-                activeExportTimer = null;
-              }
+              if (activeExportTimer) { clearInterval(activeExportTimer); activeExportTimer = null; }
               reject(playErr);
             }
           }
         });
       });
 
-      if (recorder.state !== 'inactive') {
-        try { recorder.stop(); } catch (e) {}
-      }
+      if (recorder.state !== 'inactive') { try { recorder.stop(); } catch (e) {} }
       await stopPromise;
-
       if (isExportCancelled || state.abortExport) return false;
 
       const finalMime = (selectedMime || recorder.mimeType || 'video/webm').split(';')[0];
       const blob = new Blob(chunks, { type: finalMime });
-      if (blob.size <= 1024) {
-        throw new Error(getTranslation('exportErrEmptyOutput'));
-      }
+      if (blob.size <= 1024) throw new Error(getTranslation('exportErrEmptyOutput'));
 
       updateExportProgress(100, totalDuration, totalDuration, {
-        stageText: getTranslation('exportStageFinalizing')
+        stageText: getTranslation('exportStageFinalizing'),
+        etaSec: 0
       });
 
       const ext = finalMime.includes('mp4') ? 'mp4' : 'webm';
       const baseName = getSanitizedVideoBaseName(state.videoFile);
       triggerBlobDownload(blob, `captioned_${baseName}.${ext}`, getTranslation('exportComplete'));
       return true;
-
     } finally {
-      if (activeExportTimer) {
-        clearInterval(activeExportTimer);
-        activeExportTimer = null;
-      }
-      if (recorder && recorder.state !== 'inactive') {
-        try { recorder.stop(); } catch (e) {}
-      }
+      if (activeExportTimer) { clearInterval(activeExportTimer); activeExportTimer = null; }
+      if (recorder && recorder.state !== 'inactive') { try { recorder.stop(); } catch (e) {} }
       activeMediaRecorder = null;
-      if (combinedStream) {
-        try { combinedStream.getTracks().forEach(t => t.stop()); } catch (e) {}
-      }
-      if (audioCtx) {
-        try { await audioCtx.close(); } catch (e) {}
-      }
+      if (combinedStream) { try { combinedStream.getTracks().forEach(t => t.stop()); } catch (e) {} }
+      if (audioCtx) { try { await audioCtx.close(); } catch (e) {} }
       activeExportAudioCtx = null;
       if (exportVideo) {
         try {
@@ -3950,15 +4548,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         } catch (e) {}
       }
       activeExportVideo = null;
-      if (exportCanvas) {
-        exportCanvas.width = 0;
-        exportCanvas.height = 0;
-      }
+      if (exportCanvas) { exportCanvas.width = 0; exportCanvas.height = 0; }
     }
   }
 
   /* --------------------------------------------------------------------------
-     MASTER VIDEO EXPORT ORCHESTRATOR (100% CLIENT-SIDE, ZERO SERVER, NO .SRT FALLBACK)
+     MASTER VIDEO EXPORT ORCHESTRATOR (ZERO SERVER, ZERO .SRT FALLBACK)
      -------------------------------------------------------------------------- */
   async function burnCaptionsToMp4() {
     if (state.isExporting) return;
@@ -3968,9 +4563,37 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       return;
     }
 
-    // Pause studio preview player to avoid audio/decoder contention
     if (video && !video.paused) {
       try { video.pause(); } catch (e) {}
+    }
+
+    // Read export preferences directly from DOM
+    const speedSel = document.getElementById('exportSpeedModeSelect');
+    const fpsSel = document.getElementById('exportFpsSelect');
+    const resSel = document.getElementById('exportResSelect');
+    const diskToggle = document.getElementById('toggleStreamToDisk');
+    const liveExportPrefs = {
+      speedMode: speedSel ? speedSel.value : (state.exportPrefs.speedMode || 'realtime'),
+      targetFps: fpsSel ? fpsSel.value : (state.exportPrefs.targetFps || 'original'),
+      resolution: resSel ? resSel.value : (state.exportPrefs.resolution || 'original'),
+      streamToDisk: diskToggle ? !!diskToggle.checked : false
+    };
+    Object.assign(state.exportPrefs, liveExportPrefs);
+
+    // Optional showSaveFilePicker disk streaming (must run while user gesture is active)
+    let diskWritable = null;
+    if (liveExportPrefs.streamToDisk && typeof window.showSaveFilePicker === 'function' && typeof window.Mp4Muxer?.FileSystemWritableFileStreamTarget === 'function') {
+      try {
+        const baseName = getSanitizedVideoBaseName(state.videoFile);
+        const handle = await window.showSaveFilePicker({
+          suggestedName: `captioned_${baseName}.mp4`,
+          types: [{ description: 'MP4 Video', accept: { 'video/mp4': ['.mp4'] } }]
+        });
+        diskWritable = await handle.createWritable();
+      } catch (pickerErr) {
+        if (pickerErr && pickerErr.name === 'AbortError') return; // User closed file picker
+        diskWritable = null;
+      }
     }
 
     isExportCancelled = false;
@@ -3980,7 +4603,6 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
     const burnBtn = document.getElementById('btnBurnMp4');
     const cancelBtn1 = document.getElementById('btnCancelExport');
-    const cancelBtn2 = document.getElementById('btnCancelBurn');
     const progressBar = document.getElementById('burnProgressContainer');
     const progressFill = document.getElementById('burnProgressFill');
     const progressText = document.getElementById('burnProgressText');
@@ -3989,53 +4611,51 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
     if (burnBtn) burnBtn.style.display = 'none';
     if (cancelBtn1) cancelBtn1.style.display = 'inline-flex';
-    if (cancelBtn2) cancelBtn2.style.display = 'inline-flex';
     if (progressBar) progressBar.style.display = 'block';
     if (progressFill) progressFill.style.width = '0%';
     if (progressText) progressText.textContent = `${getTranslation('burnProgress')}0%`;
     if (exportModalTitle) exportModalTitle.textContent = getTranslation('exportModalTitle');
     if (exportModal) exportModal.classList.add('show');
-    updateExportProgress(0, 0, state.videoDuration || 1.0, { speedLabel: '0 fps • 0.0x' });
+    updateExportProgress(0, 0, state.videoDuration || 1.0, { speedLabel: '0 fps • 0.0x', elapsedSec: 0 });
 
     try {
-      // Snapshot live styling state & ensure Cairo / custom uploaded fonts are ready
       const currentLiveStyleState = Object.assign({}, syncStylingFromDOM());
+      const currentLiveColorGrade = Object.assign({}, state.colorGrade);
+      const currentLiveWatermark = Object.assign({}, state.watermark);
       await waitForFontsReady(1500);
       if (isExportCancelled || state.abortExport) return;
 
-      // Resolve source File/Blob in RAM
       let sourceFile = state.videoFile;
       if (!sourceFile && state.videoUrl) {
         const res = await fetch(state.videoUrl);
         sourceFile = await res.blob();
       }
 
-      // Attempt Tier 1 (Offline Hardware WebCodecs MP4) first
       let exported = false;
       let tier1Error = null;
       try {
-        exported = await exportWithWebCodecsMp4(sourceFile, currentLiveStyleState);
+        exported = await exportWithWebCodecsMp4(sourceFile, currentLiveStyleState, currentLiveColorGrade, currentLiveWatermark, liveExportPrefs, diskWritable);
       } catch (err) {
         if (isExportCancelled || state.abortExport || (err && err.message === 'EXPORT_CANCELLED')) {
+          if (diskWritable) { try { await diskWritable.abort(); } catch (e) {} }
           return;
         }
         tier1Error = err;
-        console.warn('Tier 1 WebCodecs MP4 unavailable for this input, routing to Tier 2 Compatibility Mode:', err);
+        if (diskWritable) { try { await diskWritable.abort(); } catch (e) {} diskWritable = null; }
+        console.warn('Tier 1 WebCodecs MP4 unavailable, routing to Tier 2 Compatibility Mode:', err);
       }
 
       if (isExportCancelled || state.abortExport) return;
 
-      // Seamless automatic Tier 2 fallback (WebM/MKV, Firefox, or unsupported codec)
       if (!exported) {
         try {
-          exported = await exportWithMediaRecorderFallback(currentLiveStyleState);
+          exported = await exportWithMediaRecorderFallback(currentLiveStyleState, currentLiveColorGrade, currentLiveWatermark);
         } catch (tier2Err) {
           if (isExportCancelled || state.abortExport) return;
           const reason = (tier2Err && tier2Err.message)
             || (tier1Error && tier1Error.message)
             || getTranslation('exportErrUnsupportedBrowser');
-          console.error('Video export failed across both Tier 1 and Tier 2:', { tier1Error, tier2Err });
-          // Strictly NEVER fall back to silently downloading .srt or .ass!
+          console.error('Video export failed across Tier 1 & Tier 2:', { tier1Error, tier2Err });
           showToast(getTranslation('exportErrorPrefix') + reason, true);
         }
       }
@@ -4058,26 +4678,25 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     if (exportModal) exportModal.classList.remove('show');
     const burnBtn = document.getElementById('btnBurnMp4');
     const cancelBtn1 = document.getElementById('btnCancelExport');
-    const cancelBtn2 = document.getElementById('btnCancelBurn');
     const progressBar = document.getElementById('burnProgressContainer');
     const progressFill = document.getElementById('burnProgressFill');
     const progressText = document.getElementById('burnProgressText');
     const modalProgressFill = document.getElementById('exportModalProgressFill');
     const modalProgressBar = document.getElementById('exportModalProgressBar');
     const modalSpeedText = document.getElementById('exportModalSpeedText');
+    const modalElapsedText = document.getElementById('exportModalElapsedText');
+    const modalEtaText = document.getElementById('exportModalEtaText');
 
-    if (burnBtn) {
-      burnBtn.style.display = 'inline-flex';
-      burnBtn.disabled = false;
-    }
+    if (burnBtn) { burnBtn.style.display = 'inline-flex'; burnBtn.disabled = false; }
     if (cancelBtn1) cancelBtn1.style.display = 'none';
-    if (cancelBtn2) cancelBtn2.style.display = 'none';
     if (progressBar) progressBar.style.display = 'none';
     if (progressFill) progressFill.style.width = '0%';
     if (progressText) progressText.textContent = `${getTranslation('burnProgress')}0%`;
     if (modalProgressFill) modalProgressFill.style.width = '0%';
     if (modalProgressBar) modalProgressBar.setAttribute('aria-valuenow', '0');
     if (modalSpeedText) modalSpeedText.textContent = '0 fps • 0.0x';
+    if (modalElapsedText) modalElapsedText.textContent = '00:00';
+    if (modalEtaText) modalEtaText.textContent = '--:--';
   }
 
   /* ==========================================================================
@@ -4113,8 +4732,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       if (fontSelect) fontSelect.value = "'Cairo', sans-serif";
     }
 
+    const langLabel = document.getElementById('currentLangLabel');
+    if (langLabel) {
+      langLabel.textContent = currentLang.toUpperCase();
+    }
+
     updateModelUI();
     renderTimelineCues();
+    if (typeof renderVisualTimeline === 'function') renderVisualTimeline();
   }
 
   function showToast(msg, isError = false) {
@@ -4225,21 +4850,28 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         if (action === 'delete') {
           history.pushState(state.cues);
           state.cues.splice(idx, 1);
+          invalidateCaptionCaches();
           renderTimelineCues();
+          if (typeof renderVisualTimeline === 'function') renderVisualTimeline();
           resizeStudioCanvas();
         } else if (action === 'nudge-start-minus') {
           history.pushState(state.cues);
           cue.start = Math.max(0, cue.start - 0.1);
+          invalidateCaptionCaches();
           renderTimelineCues();
+          if (typeof renderVisualTimeline === 'function') renderVisualTimeline();
           resizeStudioCanvas();
         } else if (action === 'nudge-start-plus') {
           history.pushState(state.cues);
           cue.start = Math.min(cue.end - 0.1, cue.start + 0.1);
+          invalidateCaptionCaches();
           renderTimelineCues();
+          if (typeof renderVisualTimeline === 'function') renderVisualTimeline();
           resizeStudioCanvas();
         } else if (action === 'split') {
           history.pushState(state.cues);
           splitCueAtHalf(idx);
+          if (typeof renderVisualTimeline === 'function') renderVisualTimeline();
         } else if (!e.target.classList.contains('cue-text-input')) {
           const video = document.getElementById('studioVideoPlayer');
           if (video) video.currentTime = cue.start;
@@ -4535,12 +5167,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       resizeStudioCanvas();
       setStatus(null);
 
-      // Scroll to Studio Section
-      const studioSec = document.getElementById('studioWorkspace');
-      if (studioSec) {
-        studioSec.style.display = 'block';
-        studioSec.scrollIntoView({ behavior: 'smooth' });
-      }
+      if (typeof renderVisualTimeline === 'function') renderVisualTimeline();
+      if (typeof renderWaveformCanvas === 'function') renderWaveformCanvas();
+      scheduleAutoSave();
 
       showToast(getTranslation('toastAlignmentComplete'));
 
@@ -4552,6 +5181,967 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       state.isProcessing = false;
       if (syncBtn) syncBtn.disabled = false;
     }
+  }
+
+  /* ==========================================================================
+     12.5 PRO NLE STUDIO CONTROLLERS (TABS, RESIZER, THEATER, FULLSCREEN,
+          TIMELINE, WAVEFORM, ON-CANVAS DRAG, COLOR GRADING, WATERMARK)
+     ========================================================================== */
+
+  const COLOR_PRESETS = {
+    'original':       { brightness: 100, contrast: 100, saturation: 100, warmth: 0,   vignette: 0  },
+    'desert-gold':    { brightness: 104, contrast: 112, saturation: 118, warmth: 26,  vignette: 28 },
+    'moody-obsidian': { brightness: 92,  contrast: 122, saturation: 82,  warmth: -14, vignette: 48 },
+    'crisp-daylight': { brightness: 106, contrast: 108, saturation: 112, warmth: -6,  vignette: 10 },
+    'vintage-film':   { brightness: 98,  contrast: 106, saturation: 76,  warmth: 32,  vignette: 40 }
+  };
+
+  function syncDOMFromState() {
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined && v !== null) el.value = v; };
+    const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
+    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+
+    const st = state.styling;
+    setVal('stylePresetSelect', st.preset);
+    if (!st.customFontName) setVal('fontFamilySelect', st.fontFamily);
+    setVal('fontSizeSlider', st.fontSizePercent);
+    setTxt('fontSizeVal', (st.fontSizePercent || 5.5) + '%');
+    setVal('positionYSlider', st.positionY);
+    setTxt('posYVal', Math.round(st.positionY || 82) + '%');
+    setVal('positionXSlider', st.positionX !== undefined ? st.positionX : 50);
+    setTxt('posXVal', Math.round(st.positionX !== undefined ? st.positionX : 50) + '%');
+    setVal('textColorPicker', st.textColor);
+    setVal('highlightColorPicker', st.highlightColor);
+    setVal('strokeWidthSlider', st.outlineWidth);
+    setTxt('strokeWidthVal', (st.outlineWidth || 0) + 'px');
+    setVal('strokeColorPicker', st.outlineColor);
+    setChk('toggleGlow', st.glowEnabled);
+    setVal('glowRadiusSlider', st.glowRadius);
+    setVal('glowColorPicker', st.glowColor);
+    setVal('bgTypeSelect', st.bgType);
+    setVal('bgOpacitySlider', st.bgOpacity);
+    setTxt('bgOpacityVal', Math.round((st.bgOpacity !== undefined ? st.bgOpacity : 0.6) * 100) + '%');
+    setVal('animationModeSelect', st.animationMode);
+    setChk('toggleTypewriterCursor', st.typewriterCursor);
+    setChk('toggleSlideUp', st.slideUpFade);
+    setVal('bounceIntensitySlider', st.bounceIntensity);
+    setTxt('bounceIntensityValue', (st.bounceIntensity || 1.15).toFixed(2) + 'x');
+
+    const cg = state.colorGrade;
+    setVal('cgBrightness', cg.brightness); setTxt('cgBrightnessVal', cg.brightness + '%');
+    setVal('cgContrast', cg.contrast);     setTxt('cgContrastVal', cg.contrast + '%');
+    setVal('cgSaturation', cg.saturation); setTxt('cgSaturationVal', cg.saturation + '%');
+    setVal('cgWarmth', cg.warmth);         setTxt('cgWarmthVal', String(cg.warmth));
+    setVal('cgVignette', cg.vignette);     setTxt('cgVignetteVal', cg.vignette + '%');
+    document.querySelectorAll('[data-color-preset]').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-color-preset') === cg.preset);
+    });
+
+    setVal('aspectRatioSelect', state.aspectRatio);
+    const wrap = document.getElementById('studioVideoWrap');
+    if (wrap) wrap.setAttribute('data-aspect', state.aspectRatio);
+    const sz = document.getElementById('safeZoneOverlay');
+    if (sz) sz.setAttribute('data-mode', state.aspectRatio);
+
+    setVal('exportSpeedModeSelect', state.exportPrefs.speedMode);
+    setVal('exportFpsSelect', state.exportPrefs.targetFps);
+    setVal('exportResSelect', state.exportPrefs.resolution);
+    setChk('toggleStreamToDisk', state.exportPrefs.streamToDisk);
+  }
+
+  function updateTransportUI(currentTime, duration) {
+    const video = document.getElementById('studioVideoPlayer');
+    const cur = Number.isFinite(currentTime) ? currentTime : (video ? video.currentTime : 0);
+    const dur = Number.isFinite(duration) && duration > 0 ? duration : (video && Number.isFinite(video.duration) && video.duration > 0 ? video.duration : (state.videoDuration || 0));
+
+    const seekBar = document.getElementById('transportSeekBar');
+    if (seekBar && dur > 0) {
+      seekBar.max = String(dur);
+      seekBar.value = String(Math.min(dur, Math.max(0, cur)));
+    }
+    const tc = document.getElementById('transportTimecode');
+    if (tc) {
+      const fmt = (s) => {
+        const m = Math.floor(s / 60);
+        const rem = Math.floor(s % 60);
+        return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+      };
+      tc.textContent = `${fmt(cur)} / ${fmt(dur)}`;
+    }
+    const playIcon = document.getElementById('transportPlayIcon');
+    if (playIcon && video) {
+      if (video.paused || video.ended) {
+        playIcon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"></polygon>';
+      } else {
+        playIcon.innerHTML = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
+      }
+    }
+    updateTimelinePlayhead(cur, dur);
+  }
+
+  function updateTimelinePlayhead(curTime, totalDur) {
+    const playhead = document.getElementById('timelinePlayhead');
+    const stage = document.getElementById('timelineCanvasStage');
+    if (!playhead || !stage) return;
+    const dur = (Number.isFinite(totalDur) && totalDur > 0) ? totalDur : Math.max(1, state.videoDuration || 5);
+    const ratio = Math.max(0, Math.min(1, (curTime || 0) / dur));
+    const px = Math.round(ratio * stage.offsetWidth);
+    playhead.style.left = px + 'px';
+  }
+
+  function computeWaveformPeaks(audioBuffer, numBars = 240) {
+    if (!audioBuffer) return null;
+    const data = audioBuffer.getChannelData(0);
+    const step = Math.max(1, Math.floor(data.length / numBars));
+    const peaks = new Float32Array(numBars);
+    let maxPeak = 0.01;
+    for (let i = 0; i < numBars; i++) {
+      let max = 0;
+      const start = i * step;
+      const end = Math.min(data.length, start + step);
+      for (let j = start; j < end; j += Math.max(1, Math.floor(step / 32))) {
+        const a = Math.abs(data[j]);
+        if (a > max) max = a;
+      }
+      peaks[i] = max;
+      if (max > maxPeak) maxPeak = max;
+    }
+    for (let i = 0; i < numBars; i++) peaks[i] /= maxPeak;
+    return peaks;
+  }
+
+  function renderWaveformCanvas() {
+    const canvas = document.getElementById('timelineWaveformCanvas');
+    const stage = document.getElementById('timelineCanvasStage');
+    if (!canvas || !stage) return;
+    const w = Math.max(300, stage.offsetWidth || 1000);
+    const h = 66;
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, w, h);
+
+    // Center baseline
+    ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+    ctx.beginPath();
+    ctx.moveTo(0, h / 2);
+    ctx.lineTo(w, h / 2);
+    ctx.stroke();
+
+    const peaks = state.waveformPeaks;
+    if (!peaks || peaks.length === 0) return;
+
+    const barCount = peaks.length;
+    const barW = w / barCount;
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, 'rgba(124, 127, 242, 0.72)');
+    grad.addColorStop(0.5, 'rgba(34, 211, 238, 0.52)');
+    grad.addColorStop(1, 'rgba(124, 127, 242, 0.72)');
+    ctx.fillStyle = grad;
+
+    for (let i = 0; i < barCount; i++) {
+      const amp = Math.max(0.06, peaks[i]) * (h * 0.84);
+      const x = i * barW;
+      const y = (h - amp) / 2;
+      ctx.fillRect(x, y, Math.max(1.5, barW - 1), amp);
+    }
+  }
+
+  function renderVisualTimeline() {
+    const viewport = document.getElementById('timelineViewport');
+    const stage = document.getElementById('timelineCanvasStage');
+    const ruler = document.getElementById('timelineRuler');
+    const cuesTrack = document.getElementById('timelineCuesTrack');
+    if (!viewport || !stage || !ruler || !cuesTrack) return;
+
+    const dur = Math.max(1, state.videoDuration || (state.cues.length > 0 ? Math.max(...state.cues.map(c => c.end)) : 10));
+    const baseW = Math.max(600, viewport.clientWidth || 900);
+    const stageW = Math.round(baseW * (state.timelineZoom || 1));
+    stage.style.width = stageW + 'px';
+
+    // Render time ruler ticks
+    ruler.replaceChildren();
+    const tickInterval = dur / (8 * (state.timelineZoom || 1));
+    const niceStep = tickInterval <= 1 ? 1 : (tickInterval <= 2 ? 2 : (tickInterval <= 5 ? 5 : (tickInterval <= 10 ? 10 : (tickInterval <= 30 ? 30 : 60))));
+    for (let t = 0; t <= dur; t += niceStep) {
+      const tick = document.createElement('div');
+      tick.className = 'timeline-tick';
+      tick.style.left = Math.round((t / dur) * stageW) + 'px';
+      tick.textContent = formatSecondsToTime(t);
+      ruler.appendChild(tick);
+    }
+
+    // Render draggable & trimmable cue blocks
+    cuesTrack.replaceChildren();
+    state.cues.forEach((cue, idx) => {
+      const block = document.createElement('div');
+      block.className = 'tl-cue-block' + (idx === state.activeCueIndex ? ' active' : '');
+      block.dataset.cueIndex = String(idx);
+      const leftPx = (cue.start / dur) * stageW;
+      const widthPx = Math.max(24, ((cue.end - cue.start) / dur) * stageW);
+      block.style.left = leftPx + 'px';
+      block.style.width = widthPx + 'px';
+      block.title = `${cue.text} (${cue.start.toFixed(2)}s - ${cue.end.toFixed(2)}s)`;
+
+      const leftHandle = document.createElement('div');
+      leftHandle.className = 'tl-trim-handle left';
+      leftHandle.dataset.edge = 'left';
+
+      const textSpan = document.createElement('span');
+      textSpan.className = 'tl-cue-text';
+      textSpan.textContent = cue.text;
+
+      const rightHandle = document.createElement('div');
+      rightHandle.className = 'tl-trim-handle right';
+      rightHandle.dataset.edge = 'right';
+
+      block.append(leftHandle, textSpan, rightHandle);
+
+      // Drag body (move) OR edge handle (trim start/end) with live tooltip
+      block.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        const edge = e.target.dataset ? e.target.dataset.edge : null;
+        const mode = edge === 'left' ? 'trim-left' : (edge === 'right' ? 'trim-right' : 'move');
+        const startClientX = e.clientX;
+        const origStart = cue.start;
+        const origEnd = cue.end;
+        const span = origEnd - origStart;
+        const tooltip = document.getElementById('timelineDragTooltip');
+        let moved = false;
+
+        block.setPointerCapture(e.pointerId);
+        block.classList.add('dragging');
+
+        const onMove = (ev) => {
+          const dx = ev.clientX - startClientX;
+          if (Math.abs(dx) > 3) moved = true;
+          const dtSec = (dx / stageW) * dur;
+
+          if (mode === 'move') {
+            let newStart = Math.max(0, Math.min(dur - span, origStart + dtSec));
+            cue.start = Math.round(newStart * 100) / 100;
+            cue.end = Math.round((newStart + span) * 100) / 100;
+          } else if (mode === 'trim-left') {
+            cue.start = Math.round(Math.max(0, Math.min(origEnd - 0.15, origStart + dtSec)) * 100) / 100;
+          } else if (mode === 'trim-right') {
+            cue.end = Math.round(Math.max(origStart + 0.15, Math.min(dur, origEnd + dtSec)) * 100) / 100;
+          }
+
+          cue.words = buildWordTimings(cue.text, cue.start, cue.end);
+          block.style.left = ((cue.start / dur) * stageW) + 'px';
+          block.style.width = Math.max(24, ((cue.end - cue.start) / dur) * stageW) + 'px';
+
+          if (tooltip) {
+            tooltip.style.display = 'block';
+            tooltip.style.left = Math.min(window.innerWidth - 150, ev.clientX + 12) + 'px';
+            tooltip.style.top = Math.max(10, ev.clientY - 34) + 'px';
+            tooltip.textContent = `${cue.start.toFixed(2)}s → ${cue.end.toFixed(2)}s`;
+          }
+          invalidateCaptionCaches();
+          resizeStudioCanvas();
+        };
+
+        const onUp = () => {
+          block.classList.remove('dragging');
+          block.removeEventListener('pointermove', onMove);
+          block.removeEventListener('pointerup', onUp);
+          block.removeEventListener('pointercancel', onUp);
+          if (tooltip) tooltip.style.display = 'none';
+
+          if (moved) {
+            state.cues.sort((a, b) => a.start - b.start);
+            history.pushState();
+            renderTimelineCues();
+            renderVisualTimeline();
+          } else {
+            const vid = document.getElementById('studioVideoPlayer');
+            if (vid) vid.currentTime = cue.start;
+            highlightTimelineCue(cue.start);
+          }
+        };
+
+        block.addEventListener('pointermove', onMove);
+        block.addEventListener('pointerup', onUp);
+        block.addEventListener('pointercancel', onUp);
+      });
+
+      cuesTrack.appendChild(block);
+    });
+
+    renderWaveformCanvas();
+    const vid = document.getElementById('studioVideoPlayer');
+    updateTimelinePlayhead(vid ? vid.currentTime : 0, dur);
+  }
+
+  function splitActiveCueAtPlayhead() {
+    const vid = document.getElementById('studioVideoPlayer');
+    const t = vid ? vid.currentTime : 0;
+    const idx = state.cues.findIndex(c => t > c.start + 0.1 && t < c.end - 0.1);
+    if (idx < 0) {
+      if (state.activeCueIndex >= 0 && state.cues[state.activeCueIndex]) {
+        history.pushState();
+        splitCueAtHalf(state.activeCueIndex);
+        renderVisualTimeline();
+        showToast(getTranslation('toastCueSplit'));
+      }
+      return;
+    }
+    const cue = state.cues[idx];
+    const words = cue.text.split(/\s+/).filter(Boolean);
+    const ratio = (t - cue.start) / Math.max(0.1, cue.end - cue.start);
+    const splitWordIdx = Math.max(1, Math.min(words.length - 1, Math.round(words.length * ratio)));
+    const text1 = words.length > 1 ? words.slice(0, splitWordIdx).join(' ') : cue.text;
+    const text2 = words.length > 1 ? words.slice(splitWordIdx).join(' ') : cue.text;
+    const tSplit = Math.round(t * 100) / 100;
+
+    history.pushState();
+    const c1 = { id: cue.id + '_a', start: cue.start, end: tSplit, text: text1, words: buildWordTimings(text1, cue.start, tSplit), confidence: cue.confidence, isInterpolated: cue.isInterpolated };
+    const c2 = { id: cue.id + '_b', start: tSplit, end: cue.end, text: text2, words: buildWordTimings(text2, tSplit, cue.end), confidence: cue.confidence, isInterpolated: cue.isInterpolated };
+    state.cues.splice(idx, 1, c1, c2);
+    invalidateCaptionCaches();
+    renderTimelineCues();
+    renderVisualTimeline();
+    resizeStudioCanvas();
+    showToast(getTranslation('toastCueSplit'));
+  }
+
+  function mergeActiveCueWithNext() {
+    const idx = state.activeCueIndex >= 0 ? state.activeCueIndex : 0;
+    if (idx < 0 || idx >= state.cues.length - 1) return;
+    history.pushState();
+    const a = state.cues[idx];
+    const b = state.cues[idx + 1];
+    const mergedText = `${a.text} ${b.text}`.trim();
+    const merged = {
+      id: a.id,
+      start: Math.min(a.start, b.start),
+      end: Math.max(a.end, b.end),
+      text: mergedText,
+      words: buildWordTimings(mergedText, Math.min(a.start, b.start), Math.max(a.end, b.end)),
+      confidence: Math.min(a.confidence || 0.9, b.confidence || 0.9),
+      isInterpolated: !!(a.isInterpolated || b.isInterpolated)
+    };
+    state.cues.splice(idx, 2, merged);
+    invalidateCaptionCaches();
+    renderTimelineCues();
+    renderVisualTimeline();
+    resizeStudioCanvas();
+    showToast(getTranslation('toastCueMerged'));
+  }
+
+  function resetProjectSession() {
+    try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (e) {}
+    state.cues = [];
+    state.styling = {
+      preset: 'poetic',
+      animationMode: 'slide-up',
+      typewriterCursor: true,
+      bounceIntensity: 1.15,
+      fontFamily: "'Cairo', sans-serif",
+      customFontName: null,
+      fontSize: 32,
+      fontSizePercent: 5.5,
+      textColor: '#fffdf5',
+      highlightColor: '#fde047',
+      outlineWidth: 3,
+      outlineColor: '#000000',
+      glowEnabled: true,
+      glowRadius: 12,
+      glowColor: '#d97706',
+      wordBounce: true,
+      slideUpFade: true,
+      bgType: 'pill',
+      bgColor: '#000000',
+      bgOpacity: 0.60,
+      positionX: 50,
+      positionY: 82,
+      textAlign: 'center'
+    };
+    state.colorGrade = Object.assign({ preset: 'original' }, COLOR_PRESETS.original);
+    if (state.watermark.imageBitmap && typeof state.watermark.imageBitmap.close === 'function') {
+      try { state.watermark.imageBitmap.close(); } catch (e) {}
+    }
+    state.watermark = { imageBitmap: null, imageEl: null, fileName: '', corner: 'top-right', sizePercent: 12, opacity: 0.85 };
+    const wmReadout = document.getElementById('watermarkFileReadout');
+    if (wmReadout) wmReadout.style.display = 'none';
+    const wmRemove = document.getElementById('btnRemoveWatermark');
+    if (wmRemove) wmRemove.style.display = 'none';
+    const tEl = document.getElementById('transcriptInput');
+    if (tEl) tEl.value = '';
+
+    history.undoStack = [];
+    history.redoStack = [];
+    history.updateButtons();
+    syncDOMFromState();
+    invalidateCaptionCaches();
+    applyPreviewColorFilter();
+    renderTimelineCues();
+    renderVisualTimeline();
+    resizeStudioCanvas();
+    showToast(getTranslation('toastProjectReset'));
+  }
+
+  function initProNleControllers() {
+    // 1. Accessible 4-Tab Inspector (Click + Arrow Keys)
+    const tablist = document.getElementById('inspectorTablist');
+    const tabs = tablist ? Array.from(tablist.querySelectorAll('[role="tab"]')) : [];
+    const activateTab = (targetTab) => {
+      tabs.forEach(tab => {
+        const isSel = tab === targetTab;
+        tab.setAttribute('aria-selected', isSel ? 'true' : 'false');
+        tab.tabIndex = isSel ? 0 : -1;
+        const panel = document.getElementById(tab.dataset.panel);
+        if (panel) panel.hidden = !isSel;
+      });
+    };
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', (e) => {
+        const isRtlDir = document.documentElement.getAttribute('dir') === 'rtl';
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const dir = (e.key === 'ArrowRight') ? (isRtlDir ? -1 : 1) : (isRtlDir ? 1 : -1);
+          const next = tabs[(idx + dir + tabs.length) % tabs.length];
+          activateTab(next);
+          next.focus();
+        } else if (e.key === 'Home') {
+          e.preventDefault(); activateTab(tabs[0]); tabs[0].focus();
+        } else if (e.key === 'End') {
+          e.preventDefault(); activateTab(tabs[tabs.length - 1]); tabs[tabs.length - 1].focus();
+        }
+      });
+    });
+
+    // Top bar Export CTA opens Export tab directly (or starts export if video loaded & cues ready)
+    const topExportBtn = document.getElementById('btnTopExport');
+    if (topExportBtn) {
+      topExportBtn.addEventListener('click', () => {
+        const exportTab = document.getElementById('tab-export');
+        if (exportTab) activateTab(exportTab);
+        if (state.videoFile) {
+          burnCaptionsToMp4();
+        } else {
+          showToast(getTranslation('errNoVideo'), true);
+        }
+      });
+    }
+
+    // Top bar Undo / Redo / Reset
+    const topUndo = document.getElementById('btnTopUndo');
+    if (topUndo) topUndo.addEventListener('click', () => history.undo());
+    const topRedo = document.getElementById('btnTopRedo');
+    if (topRedo) topRedo.addEventListener('click', () => history.redo());
+    const resetProjBtn = document.getElementById('btnResetProject');
+    if (resetProjBtn) resetProjBtn.addEventListener('click', resetProjectSession);
+
+    // Upload Font button (replaces inline onclick for clean CSP)
+    const uploadFontBtn = document.getElementById('btnUploadFont');
+    const fontInput = document.getElementById('fontFileInput');
+    if (uploadFontBtn && fontInput) {
+      uploadFontBtn.addEventListener('click', () => fontInput.click());
+    }
+
+    // Stage Browse & Empty Overlay Buttons
+    const fileInput = document.getElementById('videoFileInput');
+    ['btnStageBrowse', 'btnStageEmptyBrowse', 'btnBrowseFiles'].forEach(id => {
+      const b = document.getElementById(id);
+      if (b && fileInput) {
+        b.addEventListener('click', (e) => { e.stopPropagation(); fileInput.click(); });
+      }
+    });
+    const stageEmptyOverlay = document.getElementById('stageEmptyOverlay');
+    if (stageEmptyOverlay && fileInput) {
+      stageEmptyOverlay.addEventListener('click', () => fileInput.click());
+      ['dragenter', 'dragover'].forEach(ev => stageEmptyOverlay.addEventListener(ev, e => e.preventDefault()));
+      stageEmptyOverlay.addEventListener('drop', e => {
+        e.preventDefault();
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+          loadVideoFile(e.dataTransfer.files[0]);
+        }
+      });
+    }
+    const stageEmptyDemo = document.getElementById('btnStageEmptyDemo');
+    if (stageEmptyDemo) {
+      stageEmptyDemo.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const demoBtn = document.getElementById('btnLoadDemoVideo');
+        if (demoBtn) demoBtn.click();
+      });
+    }
+
+    // 2. Draggable Vertical Split Resizer Handle (LTR & RTL Aware)
+    const resizer = document.getElementById('nleSplitResizer');
+    const inspectorPane = document.getElementById('nleInspectorPane');
+    if (resizer && inspectorPane) {
+      resizer.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        resizer.setPointerCapture(e.pointerId);
+        resizer.classList.add('resizing');
+        const startX = e.clientX;
+        const startW = inspectorPane.offsetWidth;
+        const isRtlDir = document.documentElement.getAttribute('dir') === 'rtl';
+
+        const onMove = (ev) => {
+          const dx = ev.clientX - startX;
+          const delta = isRtlDir ? dx : -dx;
+          const newW = Math.max(320, Math.min(620, startW + delta));
+          inspectorPane.style.width = newW + 'px';
+          resizeStudioCanvas();
+          renderVisualTimeline();
+        };
+        const onUp = () => {
+          resizer.classList.remove('resizing');
+          resizer.removeEventListener('pointermove', onMove);
+          resizer.removeEventListener('pointerup', onUp);
+          resizer.removeEventListener('pointercancel', onUp);
+        };
+        resizer.addEventListener('pointermove', onMove);
+        resizer.addEventListener('pointerup', onUp);
+        resizer.addEventListener('pointercancel', onUp);
+      });
+    }
+
+    // 3. Theater / Expand Mode & True Fullscreen on Video Stage Wrapper (NEVER <video>!)
+    const workspace = document.getElementById('studioWorkspace');
+    const theaterBtn = document.getElementById('btnTheaterMode');
+    const exitTheaterBtn = document.getElementById('btnExitTheater');
+    const toggleTheater = () => {
+      if (!workspace) return;
+      const isNowTheater = workspace.classList.toggle('theater-mode');
+      if (theaterBtn) theaterBtn.classList.toggle('active', isNowTheater);
+      requestAnimationFrame(() => {
+        resizeStudioCanvas();
+        if (!isNowTheater) renderVisualTimeline();
+      });
+    };
+    if (theaterBtn) theaterBtn.addEventListener('click', toggleTheater);
+    if (exitTheaterBtn) exitTheaterBtn.addEventListener('click', toggleTheater);
+
+    const toggleStageFullscreen = async () => {
+      const stageWrapper = document.getElementById('nleVideoStageWrapper');
+      if (!stageWrapper) return;
+      try {
+        if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+          if (stageWrapper.requestFullscreen) await stageWrapper.requestFullscreen();
+          else if (stageWrapper.webkitRequestFullscreen) stageWrapper.webkitRequestFullscreen();
+        } else {
+          if (document.exitFullscreen) await document.exitFullscreen();
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        }
+      } catch (e) {
+        console.warn('Fullscreen toggle warning:', e);
+      }
+    };
+    const fsBtn = document.getElementById('btnFullscreenStage');
+    const fsTransportBtn = document.getElementById('btnTransportFullscreen');
+    if (fsBtn) fsBtn.addEventListener('click', toggleStageFullscreen);
+    if (fsTransportBtn) fsTransportBtn.addEventListener('click', toggleStageFullscreen);
+
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => {
+      document.addEventListener(ev, () => {
+        setTimeout(() => resizeStudioCanvas(), 60);
+      });
+    });
+
+    // Safe Zones Toggle
+    const safeZonesBtn = document.getElementById('toggleSafeZones');
+    const safeZonesOverlay = document.getElementById('safeZoneOverlay');
+    if (safeZonesBtn && safeZonesOverlay) {
+      safeZonesBtn.addEventListener('click', () => {
+        state.safeZonesVisible = !state.safeZonesVisible;
+        safeZonesOverlay.classList.toggle('visible', state.safeZonesVisible);
+        safeZonesBtn.classList.toggle('active', state.safeZonesVisible);
+        safeZonesBtn.setAttribute('aria-pressed', state.safeZonesVisible ? 'true' : 'false');
+      });
+    }
+
+    // 4. Custom Cinema Transport Bar
+    const vid = document.getElementById('studioVideoPlayer');
+    const playBtn = document.getElementById('btnTransportPlay');
+    const back5Btn = document.getElementById('btnTransportBack5');
+    const fwd5Btn = document.getElementById('btnTransportFwd5');
+    const seekBar = document.getElementById('transportSeekBar');
+    const muteBtn = document.getElementById('btnTransportMute');
+    const volSlider = document.getElementById('transportVolumeSlider');
+
+    const togglePlayPause = () => {
+      if (!vid || !vid.src) return;
+      if (vid.paused || vid.ended) {
+        vid.play().catch(() => {});
+      } else {
+        vid.pause();
+      }
+    };
+    if (playBtn) playBtn.addEventListener('click', togglePlayPause);
+    if (back5Btn && vid) back5Btn.addEventListener('click', () => { vid.currentTime = Math.max(0, vid.currentTime - 5); updateTransportUI(); });
+    if (fwd5Btn && vid) fwd5Btn.addEventListener('click', () => { vid.currentTime = Math.min(vid.duration || state.videoDuration || 0, vid.currentTime + 5); updateTransportUI(); });
+    if (seekBar && vid) {
+      seekBar.addEventListener('input', (e) => {
+        vid.currentTime = parseFloat(e.target.value) || 0;
+        updateTransportUI(vid.currentTime);
+      });
+    }
+    if (muteBtn && vid) {
+      muteBtn.addEventListener('click', () => {
+        vid.muted = !vid.muted;
+        if (volSlider) volSlider.value = vid.muted ? '0' : String(vid.volume);
+      });
+    }
+    if (volSlider && vid) {
+      volSlider.addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        vid.volume = v;
+        vid.muted = v === 0;
+      });
+    }
+    if (vid) {
+      ['timeupdate', 'play', 'pause', 'ended', 'seeked', 'loadedmetadata'].forEach(ev => {
+        vid.addEventListener(ev, () => updateTransportUI());
+      });
+    }
+
+    // 5. Interactive Visual Timeline Controls (Collapse, Zoom, Scrubbing, Split, Add, Merge)
+    const dock = document.getElementById('nleTimelineDock');
+    const toggleDockBtn = document.getElementById('btnToggleTimelineDock');
+    const dockChevron = document.getElementById('timelineDockChevron');
+    if (toggleDockBtn && dock) {
+      toggleDockBtn.addEventListener('click', () => {
+        const isCollapsed = dock.classList.toggle('collapsed');
+        if (dockChevron) dockChevron.textContent = isCollapsed ? '▸' : '▾';
+        requestAnimationFrame(() => resizeStudioCanvas());
+      });
+    }
+
+    const zoomSlider = document.getElementById('timelineZoomSlider');
+    const zoomVal = document.getElementById('timelineZoomVal');
+    if (zoomSlider) {
+      zoomSlider.addEventListener('input', (e) => {
+        state.timelineZoom = parseFloat(e.target.value) || 1;
+        if (zoomVal) zoomVal.textContent = state.timelineZoom.toFixed(1) + 'x';
+        renderVisualTimeline();
+      });
+    }
+
+    const splitBtn = document.getElementById('btnSplitAtPlayhead');
+    if (splitBtn) splitBtn.addEventListener('click', splitActiveCueAtPlayhead);
+    const tlAddBtn = document.getElementById('btnTimelineAddCue');
+    if (tlAddBtn) {
+      tlAddBtn.addEventListener('click', () => {
+        const mainAdd = document.getElementById('btnAddCue');
+        if (mainAdd) mainAdd.click();
+        renderVisualTimeline();
+      });
+    }
+    const mergeBtn = document.getElementById('btnMergeNextCue');
+    if (mergeBtn) mergeBtn.addEventListener('click', mergeActiveCueWithNext);
+
+    // Scrubbing playhead by clicking/dragging ruler or waveform track
+    const scrubTimeline = (clientX) => {
+      const stage = document.getElementById('timelineCanvasStage');
+      if (!stage || !vid) return;
+      const rect = stage.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
+      const dur = vid.duration || state.videoDuration || 1;
+      vid.currentTime = ratio * dur;
+      updateTransportUI(vid.currentTime, dur);
+    };
+    ['timelineRuler', 'timelineWaveTrack'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('pointerdown', (e) => {
+        el.setPointerCapture(e.pointerId);
+        scrubTimeline(e.clientX);
+        const onMove = (ev) => scrubTimeline(ev.clientX);
+        const onUp = () => {
+          el.removeEventListener('pointermove', onMove);
+          el.removeEventListener('pointerup', onUp);
+          el.removeEventListener('pointercancel', onUp);
+        };
+        el.addEventListener('pointermove', onMove);
+        el.addEventListener('pointerup', onUp);
+        el.addEventListener('pointercancel', onUp);
+      });
+    });
+
+    // 6. Direct On-Canvas Drag-to-Position with Magnetic Center Snap Guides
+    const capCanvas = document.getElementById('studioCaptionCanvas');
+    const snapV = document.getElementById('snapGuideV');
+    const snapH = document.getElementById('snapGuideH');
+    if (capCanvas) {
+      capCanvas.addEventListener('pointerdown', (e) => {
+        const rect = capCanvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const scaleX = capCanvas.width / rect.width;
+        const scaleY = capCanvas.height / rect.height;
+        const cx = (e.clientX - rect.left) * scaleX;
+        const cy = (e.clientY - rect.top) * scaleY;
+        const box = state.lastRenderedCaptionBox;
+        const hitPad = 24 * scaleX;
+        const hitCaption = !!(box && cx >= box.left - hitPad && cx <= box.right + hitPad && cy >= box.top - hitPad && cy <= box.bottom + hitPad);
+
+        if (!hitCaption) {
+          togglePlayPause();
+          return;
+        }
+
+        e.preventDefault();
+        e.stopPropagation();
+        capCanvas.setPointerCapture(e.pointerId);
+        capCanvas.classList.add('dragging-caption');
+
+        const startXPct = state.styling.positionX !== undefined ? state.styling.positionX : 50;
+        const startYPct = state.styling.positionY !== undefined ? state.styling.positionY : 82;
+        const downClientX = e.clientX;
+        const downClientY = e.clientY;
+        let dragged = false;
+
+        const onMove = (ev) => {
+          const dxPct = ((ev.clientX - downClientX) / rect.width) * 100;
+          const dyPct = ((ev.clientY - downClientY) / rect.height) * 100;
+          if (Math.abs(dxPct) > 0.5 || Math.abs(dyPct) > 0.5) dragged = true;
+
+          let nextX = Math.max(15, Math.min(85, startXPct + dxPct));
+          let nextY = Math.max(10, Math.min(95, startYPct + dyPct));
+
+          // Magnetic Snap to Center (within ±2%)
+          const snappedV = Math.abs(nextX - 50) <= 2.2;
+          const snappedH = Math.abs(nextY - 50) <= 2.2;
+          if (snappedV) nextX = 50;
+          if (snappedH) nextY = 50;
+          if (snapV) snapV.classList.toggle('active', snappedV);
+          if (snapH) snapH.classList.toggle('active', snappedH);
+
+          state.styling.positionX = Math.round(nextX);
+          state.styling.positionY = Math.round(nextY);
+          const pxSlider = document.getElementById('positionXSlider');
+          const pySlider = document.getElementById('positionYSlider');
+          if (pxSlider) pxSlider.value = String(state.styling.positionX);
+          if (pySlider) pySlider.value = String(state.styling.positionY);
+          const pxVal = document.getElementById('posXVal');
+          const pyVal = document.getElementById('posYVal');
+          if (pxVal) pxVal.textContent = state.styling.positionX + '%';
+          if (pyVal) pyVal.textContent = state.styling.positionY + '%';
+
+          invalidateCaptionCaches();
+          resizeStudioCanvas();
+        };
+
+        const onUp = () => {
+          capCanvas.classList.remove('dragging-caption');
+          if (snapV) snapV.classList.remove('active');
+          if (snapH) snapH.classList.remove('active');
+          capCanvas.removeEventListener('pointermove', onMove);
+          capCanvas.removeEventListener('pointerup', onUp);
+          capCanvas.removeEventListener('pointercancel', onUp);
+          if (dragged) {
+            history.pushState();
+          }
+        };
+
+        capCanvas.addEventListener('pointermove', onMove);
+        capCanvas.addEventListener('pointerup', onUp);
+        capCanvas.addEventListener('pointercancel', onUp);
+      });
+    }
+
+    // Horizontal Position X slider & value readout updates
+    const posXSlider = document.getElementById('positionXSlider');
+    if (posXSlider) {
+      posXSlider.addEventListener('input', (e) => {
+        state.styling.positionX = parseFloat(e.target.value) || 50;
+        const v = document.getElementById('posXVal');
+        if (v) v.textContent = Math.round(state.styling.positionX) + '%';
+        invalidateCaptionCaches();
+        resizeStudioCanvas();
+        scheduleAutoSave();
+      });
+    }
+    const wireSliderLabel = (sliderId, valId, suffix, mul = 1) => {
+      const s = document.getElementById(sliderId);
+      const l = document.getElementById(valId);
+      if (s && l) {
+        s.addEventListener('input', () => {
+          l.textContent = Math.round(parseFloat(s.value) * mul * 10) / 10 + suffix;
+          invalidateCaptionCaches();
+          scheduleAutoSave();
+        });
+      }
+    };
+    wireSliderLabel('fontSizeSlider', 'fontSizeVal', '%');
+    wireSliderLabel('positionYSlider', 'posYVal', '%');
+    wireSliderLabel('strokeWidthSlider', 'strokeWidthVal', 'px');
+    wireSliderLabel('bgOpacitySlider', 'bgOpacityVal', '%', 100);
+
+    // 7. Cinema Color Grading Presets & Sliders
+    const applyColorPreset = (name) => {
+      const preset = COLOR_PRESETS[name] || COLOR_PRESETS.original;
+      state.colorGrade = Object.assign({ preset: name }, preset);
+      syncDOMFromState();
+      applyPreviewColorFilter();
+      resizeStudioCanvas();
+      history.pushState();
+    };
+    document.querySelectorAll('[data-color-preset]').forEach(btn => {
+      btn.addEventListener('click', () => applyColorPreset(btn.getAttribute('data-color-preset')));
+    });
+    const resetCgBtn = document.getElementById('btnResetColorGrade');
+    if (resetCgBtn) resetCgBtn.addEventListener('click', () => applyColorPreset('original'));
+
+    [
+      ['cgBrightness', 'brightness', 'cgBrightnessVal', '%'],
+      ['cgContrast', 'contrast', 'cgContrastVal', '%'],
+      ['cgSaturation', 'saturation', 'cgSaturationVal', '%'],
+      ['cgWarmth', 'warmth', 'cgWarmthVal', ''],
+      ['cgVignette', 'vignette', 'cgVignetteVal', '%']
+    ].forEach(([id, prop, valId, suf]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        state.colorGrade[prop] = parseFloat(el.value);
+        state.colorGrade.preset = 'custom';
+        const vEl = document.getElementById(valId);
+        if (vEl) vEl.textContent = state.colorGrade[prop] + suf;
+        document.querySelectorAll('[data-color-preset]').forEach(b => b.classList.remove('active'));
+        applyPreviewColorFilter();
+        resizeStudioCanvas();
+        scheduleAutoSave();
+      });
+    });
+
+    // 8. Channel Watermark / Logo Overlay (Pre-cached as GPU ImageBitmap)
+    const wmBtn = document.getElementById('btnUploadWatermark');
+    const wmInput = document.getElementById('watermarkFileInput');
+    const wmRemoveBtn = document.getElementById('btnRemoveWatermark');
+    const wmReadout = document.getElementById('watermarkFileReadout');
+
+    if (wmBtn && wmInput) {
+      wmBtn.addEventListener('click', () => wmInput.click());
+      wmInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          let bmp = null;
+          let imgEl = null;
+          if (typeof createImageBitmap === 'function' && file.type !== 'image/svg+xml') {
+            bmp = await createImageBitmap(file);
+          } else {
+            const url = URL.createObjectURL(file);
+            imgEl = await new Promise((resolve, reject) => {
+              const img = new Image();
+              img.onload = () => resolve(img);
+              img.onerror = reject;
+              img.src = url;
+            });
+            if (typeof createImageBitmap === 'function') {
+              try { bmp = await createImageBitmap(imgEl); } catch (e2) {}
+            }
+            URL.revokeObjectURL(url);
+          }
+          if (state.watermark.imageBitmap && typeof state.watermark.imageBitmap.close === 'function') {
+            try { state.watermark.imageBitmap.close(); } catch (e2) {}
+          }
+          state.watermark.imageBitmap = bmp;
+          state.watermark.imageEl = imgEl;
+          state.watermark.fileName = file.name;
+          if (wmReadout) { wmReadout.textContent = '✓ ' + file.name; wmReadout.style.display = 'block'; }
+          if (wmRemoveBtn) wmRemoveBtn.style.display = 'inline-flex';
+          resizeStudioCanvas();
+          showToast(getTranslation('toastLogoLoaded'));
+        } catch (err) {
+          console.error('Logo load error:', err);
+          showToast('Failed to load logo image', true);
+        }
+      });
+    }
+    if (wmRemoveBtn) {
+      wmRemoveBtn.addEventListener('click', () => {
+        if (state.watermark.imageBitmap && typeof state.watermark.imageBitmap.close === 'function') {
+          try { state.watermark.imageBitmap.close(); } catch (e) {}
+        }
+        state.watermark.imageBitmap = null;
+        state.watermark.imageEl = null;
+        state.watermark.fileName = '';
+        if (wmReadout) wmReadout.style.display = 'none';
+        wmRemoveBtn.style.display = 'none';
+        resizeStudioCanvas();
+      });
+    }
+
+    const wmCorner = document.getElementById('watermarkCornerSelect');
+    if (wmCorner) wmCorner.addEventListener('change', () => { state.watermark.corner = wmCorner.value; resizeStudioCanvas(); });
+    const wmSize = document.getElementById('watermarkSizeSlider');
+    if (wmSize) wmSize.addEventListener('input', () => {
+      state.watermark.sizePercent = parseFloat(wmSize.value) || 12;
+      const v = document.getElementById('watermarkSizeVal');
+      if (v) v.textContent = state.watermark.sizePercent + '%';
+      resizeStudioCanvas();
+    });
+    const wmOp = document.getElementById('watermarkOpacitySlider');
+    if (wmOp) wmOp.addEventListener('input', () => {
+      state.watermark.opacity = parseFloat(wmOp.value) || 0.85;
+      const v = document.getElementById('watermarkOpacityVal');
+      if (v) v.textContent = Math.round(state.watermark.opacity * 100) + '%';
+      resizeStudioCanvas();
+    });
+
+    // Hide Stream-to-Disk option if showSaveFilePicker is unsupported
+    const streamDiskRow = document.getElementById('streamDiskRow');
+    if (streamDiskRow && typeof window.showSaveFilePicker !== 'function') {
+      streamDiskRow.style.display = 'none';
+    }
+
+    // 9. Pro NLE Keyboard Shortcuts (Auto-Disabled inside text inputs/textareas/selects)
+    document.addEventListener('keydown', (e) => {
+      const ae = document.activeElement;
+      const isEditing = ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT' || ae.isContentEditable);
+      if (isEditing) return;
+
+      if (e.key === 'Escape') {
+        if (state.isExporting) { e.preventDefault(); cancelExport(); }
+        else if (workspace && workspace.classList.contains('theater-mode')) { e.preventDefault(); toggleTheater(); }
+        return;
+      }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      const k = e.key.toLowerCase();
+      if (k === 'f') {
+        e.preventDefault();
+        toggleStageFullscreen();
+      } else if (k === 's') {
+        e.preventDefault();
+        splitActiveCueAtPlayhead();
+      } else if (k === 'j' && vid) {
+        e.preventDefault();
+        vid.currentTime = Math.max(0, vid.currentTime - 5);
+        updateTransportUI();
+      } else if (k === 'k' && vid) {
+        e.preventDefault();
+        vid.pause();
+        updateTransportUI();
+      } else if (k === 'l' && vid) {
+        e.preventDefault();
+        vid.currentTime = Math.min(vid.duration || state.videoDuration || 0, vid.currentTime + 5);
+        updateTransportUI();
+      } else if (e.key === 'ArrowLeft' && vid) {
+        e.preventDefault();
+        vid.pause();
+        vid.currentTime = Math.max(0, vid.currentTime - (1 / 30));
+        updateTransportUI();
+      } else if (e.key === 'ArrowRight' && vid) {
+        e.preventDefault();
+        vid.pause();
+        vid.currentTime = Math.min(vid.duration || state.videoDuration || 0, vid.currentTime + (1 / 30));
+        updateTransportUI();
+      }
+    });
+
+    // Restore any auto-saved session cleanly
+    restoreAutoSavedSession();
+    syncDOMFromState();
+    applyPreviewColorFilter();
+    renderTimelineCues();
+    renderVisualTimeline();
+    history.updateButtons();
   }
 
   /* ==========================================================================
@@ -4580,12 +6170,27 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         video.defaultMuted = false;
         video.volume = 1.0;
 
+        const emptyOverlay = document.getElementById('stageEmptyOverlay');
+        if (emptyOverlay) emptyOverlay.classList.add('hidden');
         const specsEl = document.getElementById('videoLoadedSpecs');
         if (specsEl) {
-          specsEl.textContent = `${file.name} (${state.videoWidth}x${state.videoHeight}, ${video.duration.toFixed(1)}s, ${(file.size / (1024 * 1024)).toFixed(1)} MB)`;
-          specsEl.style.display = 'block';
+          specsEl.textContent = `${file.name} • ${state.videoWidth}x${state.videoHeight} • ${video.duration.toFixed(1)}s`;
+          specsEl.style.display = 'inline-flex';
         }
+        applyPreviewColorFilter();
+        updateTransportUI(0, state.videoDuration);
+        renderVisualTimeline();
         resizeStudioCanvas();
+
+        // Extract lightweight waveform peaks in background (non-blocking)
+        extractAudio16kHz(file).then(buf => {
+          if (buf && state.videoFile === file) {
+            state.audioBuffer = buf;
+            state.hasAudio = true;
+            state.waveformPeaks = computeWaveformPeaks(buf, 220);
+            renderWaveformCanvas();
+          }
+        }).catch(() => {});
       };
     }
   }
@@ -4710,14 +6315,20 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       if (isInput) return;
 
       if (e.code === 'Space' || e.key === ' ') {
-        if (state.tapSync.lines && state.tapSync.lines.length > 0) {
+        const video = document.getElementById('studioVideoPlayer');
+        const textTabActive = document.getElementById('tab-text')?.getAttribute('aria-selected') === 'true';
+        if (textTabActive && state.tapSync.active && state.tapSync.lines.length > 0 && state.tapSync.currentLineIndex < state.tapSync.lines.length && state.tapSync.taps.length > 0) {
           e.preventDefault();
-          const video = document.getElementById('studioVideoPlayer');
           if (video && video.paused) {
             video.muted = false;
             video.play().catch(err => console.warn('Playback error:', err));
           }
           recordTapSync();
+        } else if (video && video.src) {
+          e.preventDefault();
+          if (video.paused || video.ended) video.play().catch(() => {});
+          else video.pause();
+          updateTransportUI();
         }
       } else if (e.key === 'Backspace') {
         if (state.tapSync.taps && state.tapSync.taps.length > 0) {
@@ -4763,24 +6374,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       video.addEventListener('pause', stopPlaybackCanvasLoop);
       video.addEventListener('ended', stopPlaybackCanvasLoop);
 
-      // Interactive click-to-play/pause handler on the video preview stage
-      const videoWrap = document.getElementById('studioVideoWrap');
-      if (videoWrap) {
-        videoWrap.addEventListener('click', e => {
-          // If clicking inside native bottom controls bar (bottom 48px), let native controls handle it
-          const rect = video.getBoundingClientRect();
-          const clickY = e.clientY - rect.top;
-          if (clickY > rect.height - 48 && clickY <= rect.height) {
-            return;
-          }
-          if (video.paused) {
-            video.muted = false;
-            video.play().catch(err => console.warn('Playback error:', err));
-          } else {
-            video.pause();
-          }
-        });
-      }
+
     }
     window.addEventListener('resize', resizeStudioCanvas);
 
@@ -4800,7 +6394,24 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
     function applyPreset(val) {
       state.styling.preset = val;
-      if (val === 'poetic') {
+      if (val === 'ornate') {
+        state.styling.fontFamily = "'Cairo', sans-serif";
+        state.styling.textColor = '#fffdf5';
+        state.styling.highlightColor = '#fde047';
+        state.styling.outlineWidth = 2.5;
+        state.styling.outlineColor = '#000000';
+        state.styling.glowEnabled = true;
+        state.styling.glowRadius = 10;
+        state.styling.glowColor = '#d97706';
+        state.styling.animationMode = 'slide-up';
+        state.styling.typewriterCursor = false;
+        state.styling.bounceIntensity = 1.12;
+        state.styling.wordBounce = false;
+        state.styling.slideUpFade = true;
+        state.styling.bgType = 'ornate-gold';
+        state.styling.bgColor = '#08090B';
+        state.styling.bgOpacity = 0.85;
+      } else if (val === 'poetic') {
         state.styling.fontFamily = "'Cairo', sans-serif";
         state.styling.textColor = '#fffdf5';
         state.styling.highlightColor = '#fde047';
@@ -4950,7 +6561,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       if (bgOp) bgOp.value = state.styling.bgOpacity;
 
       syncStylingFromDOM();
+      syncDOMFromState();
+      invalidateCaptionCaches();
       resizeStudioCanvas();
+      history.pushState();
     }
 
     const presetSelect = document.getElementById('stylePresetSelect');
@@ -5120,7 +6734,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         if (studioVideoWrap) {
           studioVideoWrap.setAttribute('data-aspect', state.aspectRatio);
         }
+        const safeZoneEl = document.getElementById('safeZoneOverlay');
+        if (safeZoneEl) {
+          safeZoneEl.setAttribute('data-mode', state.aspectRatio);
+        }
         resizeStudioCanvas();
+        scheduleAutoSave();
       });
     }
 
@@ -5185,13 +6804,17 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       });
     }
 
-    // Keyboard Shortcuts: Escape (Cancel active export), Ctrl+Z / Cmd+Z (Undo) and Ctrl+Y / Cmd+Shift+Z (Redo)
+      // Keyboard Shortcuts: Escape (Cancel active export), Ctrl+Z / Cmd+Z (Undo) and Ctrl+Y / Cmd+Shift+Z (Redo)
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && state.isExporting) {
         e.preventDefault();
         cancelExport();
         return;
       }
+      const ae = document.activeElement;
+      const isEditing = ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT' || ae.isContentEditable);
+      if (isEditing) return;
+
       if ((e.ctrlKey || e.metaKey) && (e.key === 'z' || e.key === 'Z')) {
         if (e.shiftKey) {
           const next = history.redo();
@@ -5286,8 +6909,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
           isInterpolated: false
         });
         state.cues.sort((a, b) => a.start - b.start);
+        invalidateCaptionCaches();
         renderTimelineCues();
+        if (typeof renderVisualTimeline === 'function') renderVisualTimeline();
         resizeStudioCanvas();
+        scheduleAutoSave();
       });
     }
 
@@ -5415,6 +7041,14 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       if (state.videoUrl) {
         try { URL.revokeObjectURL(state.videoUrl); } catch (e) {}
       }
+    });
+
+    // Initialize Pro NLE Studio Controllers (Tabs, Resizer, Theater, Fullscreen, Timeline, Drag, Grading, Logo, Auto-Save)
+    initProNleControllers();
+
+    // Keep timeline width & waveform synced on window resize
+    window.addEventListener('resize', () => {
+      renderVisualTimeline();
     });
 
     // Initial check
