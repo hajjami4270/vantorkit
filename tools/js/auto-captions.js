@@ -964,7 +964,7 @@
           badge.classList.add('saved');
           setTimeout(() => badge.classList.remove('saved'), 1400);
         }
-      } catch (e) {}
+      } catch (e) { }
     }, 350);
   }
 
@@ -1098,13 +1098,13 @@
   // Detects the true first spoken speech onset, rejecting pre-speech instrumental intro / noise transients (< 0.05 speech probability)
   function detectFirstSpokenTimestamp(bursts) {
     if (!bursts || bursts.length === 0) return 0;
-    
+
     // Check if early bursts are transient clicks/intro instrument plucks
     for (let i = 0; i < bursts.length; i++) {
       const b = bursts[i];
       const next = bursts[i + 1];
       const gapToNext = next ? (next.start - b.end) : 0;
-      
+
       // If a burst is very early (< 4.5s), short (< 0.55s), and followed by a large intro silence gap (> 1.2s),
       // it is pre-speech noise or instrumental intro note (< 0.05 speech probability)
       if (b.start < 4.5 && b.duration < 0.55 && gapToNext > 1.2) {
@@ -1982,7 +1982,7 @@
       try {
         const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
         return Array.from(segmenter.segment(text), s => s.segment);
-      } catch (e) {}
+      } catch (e) { }
     }
     const matches = text.match(/[\s\S][\u0300-\u036F\u064B-\u065F\u0670\u0640\u06D6-\u06ED]*/g);
     return matches || text.split('');
@@ -2089,7 +2089,7 @@
 
     const posXPct = styling.positionX !== undefined ? styling.positionX : 50;
     const posYPct = styling.positionY !== undefined ? styling.positionY : 82;
-    const styleHash = `${fontName}|${fontSize}|${posXPct}|${posYPct}|${styling.textColor}|${styling.highlightColor}|${styling.outlineWidth}|${styling.outlineColor}|${styling.glowEnabled?1:0}|${styling.glowRadius}|${styling.glowColor}|${styling.bgType}|${styling.bgColor}|${styling.bgOpacity}|${animMode}|${styling.bounceIntensity}|${isRtl?1:0}`;
+    const styleHash = `${fontName}|${fontSize}|${posXPct}|${posYPct}|${styling.textColor}|${styling.highlightColor}|${styling.outlineWidth}|${styling.outlineColor}|${styling.glowEnabled ? 1 : 0}|${styling.glowRadius}|${styling.glowColor}|${styling.bgType}|${styling.bgColor}|${styling.bgOpacity}|${animMode}|${styling.bounceIntensity}|${isRtl ? 1 : 0}`;
     const renderKey = `${cue.id}|${cue.start}|${cue.end}|${cue.text}|${canvasWidth}x${canvasHeight}|${styleHash}|${animStepKey}`;
 
     // LAYER B CACHE HIT: Single GPU blit (< 0.3ms!) — zero text shaping, zero shadowBlur!
@@ -2436,7 +2436,7 @@
   function stopPlaybackCanvasLoop() {
     const video = document.getElementById('studioVideoPlayer');
     if (video && 'cancelVideoFrameCallback' in video && rfcHandle !== null) {
-      try { video.cancelVideoFrameCallback(rfcHandle); } catch (e) {}
+      try { video.cancelVideoFrameCallback(rfcHandle); } catch (e) { }
       rfcHandle = null;
     }
     if (state.playbackAnimId) {
@@ -2711,7 +2711,7 @@
     let a = '00';
     if (typeof transparency === 'number') {
       a = Math.max(0, Math.min(255, Math.round(transparency * 255)))
-            .toString(16).padStart(2, '0').toUpperCase();
+        .toString(16).padStart(2, '0').toUpperCase();
     } else if (typeof transparency === 'string') {
       a = transparency.replace('&H', '').replace('&', '').padStart(2, '0').toUpperCase();
     }
@@ -2809,10 +2809,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       const words = cue.words && cue.words.length > 0
         ? cue.words
         : cueText.split(/\s+/).map((w, idx, arr) => ({
-            text: w,
-            start: cue.start + (idx / arr.length) * cueDur,
-            end: cue.start + ((idx + 1) / arr.length) * cueDur
-          }));
+          text: w,
+          start: cue.start + (idx / arr.length) * cueDur,
+          end: cue.start + ((idx + 1) / arr.length) * cueDur
+        }));
 
       // Effect 1: Royal Poetic Glow / Cinematic Slide-Up (Dual-Layer Entry)
       if (animMode === 'slide-up' || animMode === 'royal-glow' || (!animMode && styling.preset === 'poetic')) {
@@ -2957,7 +2957,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     if (!ts) return 0;
     const m = ts.trim().match(/^(\d+):(\d{2}):(\d{2})[,\.](\d{1,3})$/);
     if (!m) return 0;
-    return parseInt(m[1]) * 3600 + parseInt(m[2]) * 60 + parseInt(m[3]) + parseInt(m[4].padEnd(3,'0')) / 1000;
+    return parseInt(m[1]) * 3600 + parseInt(m[2]) * 60 + parseInt(m[3]) + parseInt(m[4].padEnd(3, '0')) / 1000;
   }
 
   /**
@@ -3255,7 +3255,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     a.click();
     document.body.removeChild(a);
     setTimeout(() => {
-      try { URL.revokeObjectURL(url); } catch (e) {}
+      try { URL.revokeObjectURL(url); } catch (e) { }
     }, 5000);
     showToast(toastMessage || getTranslation('exportComplete'), false);
   }
@@ -3323,7 +3323,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       try {
         return await audioCtx.decodeAudioData(arrayBuffer.slice(0));
       } finally {
-        try { await audioCtx.close(); } catch (e) {}
+        try { await audioCtx.close(); } catch (e) { }
       }
     } catch (e) {
       console.warn('Audio extraction or decoding failed:', e);
@@ -3338,7 +3338,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     state.isExporting = false;
 
     if (activePipelineWakeup) {
-      try { activePipelineWakeup(); } catch (e) {}
+      try { activePipelineWakeup(); } catch (e) { }
       activePipelineWakeup = null;
     }
     if (activeExportTimer) {
@@ -3350,7 +3350,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       activeWatchdogTimer = null;
     }
     if (exportAbortController) {
-      try { exportAbortController.abort(); } catch (e) {}
+      try { exportAbortController.abort(); } catch (e) { }
       exportAbortController = null;
     }
     if (activeVideoDecoder) {
@@ -3359,7 +3359,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
           activeVideoDecoder.reset();
           activeVideoDecoder.close();
         }
-      } catch (e) {}
+      } catch (e) { }
       activeVideoDecoder = null;
     }
     if (activeVideoEncoder) {
@@ -3368,7 +3368,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
           activeVideoEncoder.reset();
           activeVideoEncoder.close();
         }
-      } catch (e) {}
+      } catch (e) { }
       activeVideoEncoder = null;
     }
     if (activeAudioEncoder) {
@@ -3377,17 +3377,17 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
           activeAudioEncoder.reset();
           activeAudioEncoder.close();
         }
-      } catch (e) {}
+      } catch (e) { }
       activeAudioEncoder = null;
     }
     if (activeMediaRecorder) {
       try {
         if (activeMediaRecorder.state !== 'inactive') activeMediaRecorder.stop();
-      } catch (e) {}
+      } catch (e) { }
       activeMediaRecorder = null;
     }
     if (activeExportAudioCtx) {
-      try { activeExportAudioCtx.close(); } catch (e) {}
+      try { activeExportAudioCtx.close(); } catch (e) { }
       activeExportAudioCtx = null;
     }
     if (activeExportVideo) {
@@ -3396,7 +3396,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         activeExportVideo.removeAttribute('src');
         activeExportVideo.load();
         if (activeExportVideo.parentNode) activeExportVideo.parentNode.removeChild(activeExportVideo);
-      } catch (e) {}
+      } catch (e) { }
       activeExportVideo = null;
     }
 
@@ -3546,7 +3546,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
           accepted.avc = { format: 'avc' };
           return accepted;
         }
-      } catch (e) {}
+      } catch (e) { }
     }
 
     throw createFallbackError('No supported H.264 VideoEncoder profile found');
@@ -3721,7 +3721,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 if (stream.buffer && stream.buffer.byteLength > 8) {
                   videoDescription = new Uint8Array(stream.buffer, 8).slice();
                 }
-              } catch (e) {}
+              } catch (e) { }
             }
             if (!videoDescription) pendingVideoConfigBox = configBox;
             break;
@@ -3800,7 +3800,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       }
       try {
         mp4boxfile.releaseUsedSamples(trackId, (samples[samples.length - 1].number || 0) + 1);
-      } catch (e) {}
+      } catch (e) { }
     };
 
     // Phase 1: Stream incremental 2MB slices until moov/onReady arrives
@@ -4363,7 +4363,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             wakePipeline();
           } finally {
             if (!frameClosed) {
-              try { decodedFrame.close(); } catch (e) {}
+              try { decodedFrame.close(); } catch (e) { }
             }
           }
         },
@@ -4385,13 +4385,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       const defaultAudioDurUs = Math.round((1024 * 1_000_000) / aSampleRate);
       const audioMeta = (audioDescription && audioDescription.byteLength >= 2 && audioDescription.byteLength <= 32)
         ? {
-            decoderConfig: {
-              codec: (audioTrack && audioTrack.codec) || 'mp4a.40.2',
-              numberOfChannels: aChannels,
-              sampleRate: aSampleRate,
-              description: audioDescription
-            }
+          decoderConfig: {
+            codec: (audioTrack && audioTrack.codec) || 'mp4a.40.2',
+            numberOfChannels: aChannels,
+            sampleRate: aSampleRate,
+            description: audioDescription
           }
+        }
         : undefined;
 
       let audioStarted = false;
@@ -4545,11 +4545,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       if (isExportCancelled || state.abortExport) return false;
       if (fatalError) throw createFallbackError('VideoEncoder flush error: ' + (fatalError.message || String(fatalError)));
 
-      try { if (videoDecoder) { videoDecoder.ondequeue = null; if (videoDecoder.state !== 'closed') videoDecoder.close(); } } catch (e) {}
+      try { if (videoDecoder) { videoDecoder.ondequeue = null; if (videoDecoder.state !== 'closed') videoDecoder.close(); } } catch (e) { }
       activeVideoDecoder = null;
       videoDecoder = null;
 
-      try { if (videoEncoder) { videoEncoder.ondequeue = null; if (videoEncoder.state !== 'closed') videoEncoder.close(); } } catch (e) {}
+      try { if (videoEncoder) { videoEncoder.ondequeue = null; if (videoEncoder.state !== 'closed') videoEncoder.close(); } } catch (e) { }
       activeVideoEncoder = null;
       videoEncoder = null;
 
@@ -4610,9 +4610,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
     } finally {
       activePipelineWakeup = null;
-      if (videoDecoder) { try { videoDecoder.ondequeue = null; if (videoDecoder.state !== 'closed') videoDecoder.close(); } catch (e) {} }
-      if (videoEncoder) { try { videoEncoder.ondequeue = null; if (videoEncoder.state !== 'closed') videoEncoder.close(); } catch (e) {} }
-      if (audioEncoder) { try { audioEncoder.ondequeue = null; if (audioEncoder.state !== 'closed') audioEncoder.close(); } catch (e) {} }
+      if (videoDecoder) { try { videoDecoder.ondequeue = null; if (videoDecoder.state !== 'closed') videoDecoder.close(); } catch (e) { } }
+      if (videoEncoder) { try { videoEncoder.ondequeue = null; if (videoEncoder.state !== 'closed') videoEncoder.close(); } catch (e) { } }
+      if (audioEncoder) { try { audioEncoder.ondequeue = null; if (audioEncoder.state !== 'closed') audioEncoder.close(); } catch (e) { } }
       activeVideoDecoder = null;
       activeVideoEncoder = null;
       activeAudioEncoder = null;
@@ -4709,7 +4709,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
           sourceNode.connect(mediaDest);
           const audioTracks = mediaDest.stream.getAudioTracks();
           if (audioTracks.length > 0) tracks.push(audioTracks[0]);
-        } catch (e) {}
+        } catch (e) { }
       }
 
       combinedStream = new MediaStream(tracks);
@@ -4741,7 +4741,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         recorder.onerror = (ev) => reject(ev.error || new Error('MediaRecorder encoding error'));
       });
 
-      try { exportVideo.currentTime = 0; } catch (e) {}
+      try { exportVideo.currentTime = 0; } catch (e) { }
       recorder.start(250);
 
       let frameCount = 0;
@@ -4781,7 +4781,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
           if (done) return;
           done = true;
           if (activeExportTimer) { clearInterval(activeExportTimer); activeExportTimer = null; }
-          try { exportVideo.pause(); } catch (e) {}
+          try { exportVideo.pause(); } catch (e) { }
           resolve();
         };
         exportVideo.onended = finish;
@@ -4814,7 +4814,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         });
       });
 
-      if (recorder.state !== 'inactive') { try { recorder.stop(); } catch (e) {} }
+      if (recorder.state !== 'inactive') { try { recorder.stop(); } catch (e) { } }
       await stopPromise;
       if (isExportCancelled || state.abortExport) return false;
 
@@ -4833,10 +4833,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       return true;
     } finally {
       if (activeExportTimer) { clearInterval(activeExportTimer); activeExportTimer = null; }
-      if (recorder && recorder.state !== 'inactive') { try { recorder.stop(); } catch (e) {} }
+      if (recorder && recorder.state !== 'inactive') { try { recorder.stop(); } catch (e) { } }
       activeMediaRecorder = null;
-      if (combinedStream) { try { combinedStream.getTracks().forEach(t => t.stop()); } catch (e) {} }
-      if (audioCtx) { try { await audioCtx.close(); } catch (e) {} }
+      if (combinedStream) { try { combinedStream.getTracks().forEach(t => t.stop()); } catch (e) { } }
+      if (audioCtx) { try { await audioCtx.close(); } catch (e) { } }
       activeExportAudioCtx = null;
       if (exportVideo) {
         try {
@@ -4844,7 +4844,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
           exportVideo.removeAttribute('src');
           exportVideo.load();
           if (exportVideo.parentNode) exportVideo.parentNode.removeChild(exportVideo);
-        } catch (e) {}
+        } catch (e) { }
       }
       activeExportVideo = null;
       if (exportCanvas) { exportCanvas.width = 0; exportCanvas.height = 0; }
@@ -4863,7 +4863,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     }
 
     if (video && !video.paused) {
-      try { video.pause(); } catch (e) {}
+      try { video.pause(); } catch (e) { }
     }
 
     // Read export preferences directly from DOM
@@ -4936,11 +4936,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         exported = await exportWithWebCodecsMp4(sourceFile, currentLiveStyleState, currentLiveColorGrade, currentLiveWatermark, liveExportPrefs, diskWritable);
       } catch (err) {
         if (isExportCancelled || state.abortExport || (err && err.message === 'EXPORT_CANCELLED')) {
-          if (diskWritable) { try { await diskWritable.abort(); } catch (e) {} }
+          if (diskWritable) { try { await diskWritable.abort(); } catch (e) { } }
           return;
         }
         tier1Error = err;
-        if (diskWritable) { try { await diskWritable.abort(); } catch (e) {} diskWritable = null; }
+        if (diskWritable) { try { await diskWritable.abort(); } catch (e) { } diskWritable = null; }
         console.warn('Tier 1 WebCodecs MP4 unavailable, routing to Tier 2 Compatibility Mode:', err);
       }
 
@@ -5488,11 +5488,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
      ========================================================================== */
 
   const COLOR_PRESETS = {
-    'original':       { brightness: 100, contrast: 100, saturation: 100, warmth: 0,   vignette: 0  },
-    'desert-gold':    { brightness: 104, contrast: 112, saturation: 118, warmth: 26,  vignette: 28 },
-    'moody-obsidian': { brightness: 92,  contrast: 122, saturation: 82,  warmth: -14, vignette: 48 },
-    'crisp-daylight': { brightness: 106, contrast: 108, saturation: 112, warmth: -6,  vignette: 10 },
-    'vintage-film':   { brightness: 98,  contrast: 106, saturation: 76,  warmth: 32,  vignette: 40 }
+    'original': { brightness: 100, contrast: 100, saturation: 100, warmth: 0, vignette: 0 },
+    'desert-gold': { brightness: 104, contrast: 112, saturation: 118, warmth: 26, vignette: 28 },
+    'moody-obsidian': { brightness: 92, contrast: 122, saturation: 82, warmth: -14, vignette: 48 },
+    'crisp-daylight': { brightness: 106, contrast: 108, saturation: 112, warmth: -6, vignette: 10 },
+    'vintage-film': { brightness: 98, contrast: 106, saturation: 76, warmth: 32, vignette: 40 }
   };
 
   function syncDOMFromState() {
@@ -5528,10 +5528,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
     const cg = state.colorGrade;
     setVal('cgBrightness', cg.brightness); setTxt('cgBrightnessVal', cg.brightness + '%');
-    setVal('cgContrast', cg.contrast);     setTxt('cgContrastVal', cg.contrast + '%');
+    setVal('cgContrast', cg.contrast); setTxt('cgContrastVal', cg.contrast + '%');
     setVal('cgSaturation', cg.saturation); setTxt('cgSaturationVal', cg.saturation + '%');
-    setVal('cgWarmth', cg.warmth);         setTxt('cgWarmthVal', String(cg.warmth));
-    setVal('cgVignette', cg.vignette);     setTxt('cgVignetteVal', cg.vignette + '%');
+    setVal('cgWarmth', cg.warmth); setTxt('cgWarmthVal', String(cg.warmth));
+    setVal('cgVignette', cg.vignette); setTxt('cgVignetteVal', cg.vignette + '%');
     document.querySelectorAll('[data-color-preset]').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-color-preset') === cg.preset);
     });
@@ -5829,7 +5829,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
   }
 
   function resetProjectSession() {
-    try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (e) {}
+    try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (e) { }
     state.cues = [];
     state.styling = {
       preset: 'poetic',
@@ -5858,7 +5858,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     };
     state.colorGrade = Object.assign({ preset: 'original' }, COLOR_PRESETS.original);
     if (state.watermark.imageBitmap && typeof state.watermark.imageBitmap.close === 'function') {
-      try { state.watermark.imageBitmap.close(); } catch (e) {}
+      try { state.watermark.imageBitmap.close(); } catch (e) { }
     }
     state.watermark = { imageBitmap: null, imageEl: null, fileName: '', corner: 'top-right', sizePercent: 12, opacity: 0.85 };
     const wmReadout = document.getElementById('watermarkFileReadout');
@@ -6066,7 +6066,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     const togglePlayPause = () => {
       if (!vid || !vid.src) return;
       if (vid.paused || vid.ended) {
-        vid.play().catch(() => {});
+        vid.play().catch(() => { });
       } else {
         vid.pause();
       }
@@ -6332,12 +6332,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
               img.src = url;
             });
             if (typeof createImageBitmap === 'function') {
-              try { bmp = await createImageBitmap(imgEl); } catch (e2) {}
+              try { bmp = await createImageBitmap(imgEl); } catch (e2) { }
             }
             URL.revokeObjectURL(url);
           }
           if (state.watermark.imageBitmap && typeof state.watermark.imageBitmap.close === 'function') {
-            try { state.watermark.imageBitmap.close(); } catch (e2) {}
+            try { state.watermark.imageBitmap.close(); } catch (e2) { }
           }
           state.watermark.imageBitmap = bmp;
           state.watermark.imageEl = imgEl;
@@ -6355,7 +6355,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     if (wmRemoveBtn) {
       wmRemoveBtn.addEventListener('click', () => {
         if (state.watermark.imageBitmap && typeof state.watermark.imageBitmap.close === 'function') {
-          try { state.watermark.imageBitmap.close(); } catch (e) {}
+          try { state.watermark.imageBitmap.close(); } catch (e) { }
         }
         state.watermark.imageBitmap = null;
         state.watermark.imageEl = null;
@@ -6450,7 +6450,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     if (!file) return;
     state.videoFile = file;
     if (state.videoUrl) {
-      try { URL.revokeObjectURL(state.videoUrl); } catch(e) {}
+      try { URL.revokeObjectURL(state.videoUrl); } catch (e) { }
     }
     state.videoUrl = URL.createObjectURL(file);
 
@@ -6489,7 +6489,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             state.waveformPeaks = computeWaveformPeaks(buf, 220);
             renderWaveformCanvas();
           }
-        }).catch(() => {});
+        }).catch(() => { });
       };
     }
   }
@@ -6625,7 +6625,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
           recordTapSync();
         } else if (video && video.src) {
           e.preventDefault();
-          if (video.paused || video.ended) video.play().catch(() => {});
+          if (video.paused || video.ended) video.play().catch(() => { });
           else video.pause();
           updateTransportUI();
         }
@@ -7103,7 +7103,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       });
     }
 
-      // Keyboard Shortcuts: Escape (Cancel active export), Ctrl+Z / Cmd+Z (Undo) and Ctrl+Y / Cmd+Shift+Z (Redo)
+    // Keyboard Shortcuts: Escape (Cancel active export), Ctrl+Z / Cmd+Z (Undo) and Ctrl+Y / Cmd+Shift+Z (Redo)
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && state.isExporting) {
         e.preventDefault();
@@ -7325,7 +7325,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
           const lang = opt.getAttribute('data-lang');
           document.documentElement.setAttribute('lang', lang);
           document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
-          try { localStorage.setItem('vantorkit_lang', lang); } catch (e) {}
+          try { localStorage.setItem('vantorkit_lang', lang); } catch (e) { }
           updateAllTranslations();
         });
       });
@@ -7338,7 +7338,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     // Clean up Object URL on page unload
     window.addEventListener('beforeunload', () => {
       if (state.videoUrl) {
-        try { URL.revokeObjectURL(state.videoUrl); } catch (e) {}
+        try { URL.revokeObjectURL(state.videoUrl); } catch (e) { }
       }
     });
 
