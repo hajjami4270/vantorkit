@@ -28,6 +28,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Preload Top 4 Curated Arabic Studio Fonts (Rest Lazy-Loaded on Demand) -->
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Reem+Kufi:wght@500;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -126,8 +128,8 @@
       min-height: var(--nav-h);
       border-bottom: 1px solid var(--border);
       background: rgba(8, 9, 11, 0.88);
-      backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -519,6 +521,237 @@
       border-top: 1px dashed var(--accent-cyan);
       box-shadow: 0 0 8px rgba(34, 211, 238, 0.6);
     }
+    .snap-guide-margin-l { left: 5%; top: 0; bottom: 0; width: 1px; border-left: 1px dashed rgba(251, 191, 36, 0.7); }
+    .snap-guide-margin-r { right: 5%; top: 0; bottom: 0; width: 1px; border-left: 1px dashed rgba(251, 191, 36, 0.7); }
+    .snap-guide-margin-t { top: 5%; left: 0; right: 0; height: 1px; border-top: 1px dashed rgba(251, 191, 36, 0.7); }
+    .snap-guide-margin-b { bottom: 5%; left: 0; right: 0; height: 1px; border-top: 1px dashed rgba(251, 191, 36, 0.7); }
+
+    /* Inline Floating Caption Quick-Edit Popover (Double-Click on Video Caption) */
+    .canvas-quick-edit {
+      position: absolute;
+      z-index: 25;
+      left: 50%;
+      bottom: 14%;
+      transform: translateX(-50%);
+      width: min(88%, 500px);
+      background: rgba(12, 14, 20, 0.96);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.78);
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+    .canvas-quick-edit.open { display: flex; }
+    .canvas-quick-edit-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+    .canvas-quick-edit textarea {
+      width: 100%;
+      min-height: 58px;
+      background: var(--panel-deep);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 7px 9px;
+      font-family: var(--font-arabic);
+      font-size: 0.9rem;
+      line-height: 1.45;
+      resize: vertical;
+    }
+    .canvas-quick-edit-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .canvas-quick-edit-hint {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    /* Visual Arabic Font Bank Picker */
+    .font-bank-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--panel-deep);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+    }
+    .font-bank-search {
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-size: 0.76rem;
+    }
+    .font-bank-search:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .font-bank-list {
+      max-height: 210px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-inline-end: 2px;
+    }
+    .font-bank-group-lbl {
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-cyan);
+      padding: 4px 4px 2px;
+      margin-top: 2px;
+    }
+    .font-swatch-btn {
+      width: 100%;
+      text-align: start;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 9px;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+    .font-swatch-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+    }
+    .font-swatch-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .font-swatch-preview {
+      font-size: 0.96rem;
+      line-height: 1.35;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      direction: rtl;
+    }
+    .font-swatch-meta {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Personal Preset Manager & Logo Corner Grid */
+    .personal-presets-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 132px;
+      overflow-y: auto;
+    }
+    .personal-preset-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 8px;
+      background: var(--panel-deep);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.76rem;
+    }
+    .personal-preset-name {
+      color: var(--text-primary);
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+    .corner-presets-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+    .corner-preset-btn {
+      padding: 5px 4px;
+      font-size: 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-1);
+      color: var(--text-secondary);
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+    }
+    .corner-preset-btn:hover,
+    .corner-preset-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+    .shift-custom-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 5px;
+      flex-wrap: wrap;
+    }
+    .shift-ms-input {
+      width: 78px;
+      background: var(--panel-deep);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 5px;
+      padding: 3px 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+    .poetry-tools-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 6px 8px;
+      background: var(--panel-deep);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+    }
+    .cue-jump-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding-inline: 4px;
+      border-inline-start: 1px solid var(--border);
+      border-inline-end: 1px solid var(--border);
+    }
+    .transport-btn.cue-jump-btn {
+      width: auto;
+      padding: 0 7px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      gap: 3px;
+      color: var(--text-secondary);
+    }
+    .transport-btn.cue-jump-btn:hover {
+      color: var(--text-primary);
+    }
 
     /* Platform Safe-Zone Overlay (Visual guide only — NEVER burned into MP4) */
     .safe-zone-overlay {
@@ -883,6 +1116,7 @@
 
     input[type="color"] {
       -webkit-appearance: none;
+      appearance: none;
       border: 1px solid var(--border);
       width: 100%;
       height: 34px;
@@ -1142,7 +1376,10 @@
       border-radius: 6px;
       padding: 5px 8px;
       color: var(--text-primary);
+      font-family: inherit;
       font-size: 0.8rem;
+      line-height: 1.4;
+      resize: vertical;
       outline: none;
     }
     .cue-text-input:focus { border-color: var(--accent); }
@@ -1421,6 +1658,7 @@
       font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
+      -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
     }
     .nle-shell.theater-mode .theater-exit-pill {
@@ -1727,9 +1965,29 @@
             <video id="studioVideoPlayer" playsinline></video>
             <canvas id="studioCaptionCanvas"></canvas>
 
-            <!-- Magnetic Center Snap Guides -->
+            <!-- Magnetic Center & 5% Safe-Margin Snap Guides -->
             <div class="snap-guide snap-guide-v" id="snapGuideV" aria-hidden="true"></div>
             <div class="snap-guide snap-guide-h" id="snapGuideH" aria-hidden="true"></div>
+            <div class="snap-guide snap-guide-margin-l" id="snapMarginL" aria-hidden="true"></div>
+            <div class="snap-guide snap-guide-margin-r" id="snapMarginR" aria-hidden="true"></div>
+            <div class="snap-guide snap-guide-margin-t" id="snapMarginT" aria-hidden="true"></div>
+            <div class="snap-guide snap-guide-margin-b" id="snapMarginB" aria-hidden="true"></div>
+
+            <!-- Inline Floating Quick-Edit Popover (Double-Click Caption on Stage) -->
+            <div class="canvas-quick-edit" id="canvasQuickEditBox" role="dialog" aria-label="Quick edit active caption">
+              <div class="canvas-quick-edit-head">
+                <span data-i18n="quickEditTitle">Quick Edit Active Caption</span>
+                <span id="quickEditTimeBadge" style="font-family:var(--font-mono);font-size:0.68rem;color:var(--accent-cyan);">00:00</span>
+              </div>
+              <textarea id="canvasQuickEditInput" dir="auto" rows="2" aria-label="Edit active caption text" placeholder="Edit verse text or wrap *keyword* to highlight..."></textarea>
+              <div class="canvas-quick-edit-actions">
+                <span class="canvas-quick-edit-hint" data-i18n="quickEditHint">Tip: wrap *word* for gold highlight • Ctrl+Enter save</span>
+                <div style="display:flex;gap:5px;">
+                  <button type="button" class="btn-secondary" id="btnQuickEditCancel" style="padding:4px 9px;font-size:0.72rem;" data-i18n="btnCancel">Cancel</button>
+                  <button type="button" class="btn-primary" id="btnQuickEditSave" style="padding:4px 10px;font-size:0.72rem;" data-i18n="btnSave">Save</button>
+                </div>
+              </div>
+            </div>
 
             <!-- Toggleable Platform Safe-Zone Overlay (Guide Only — Never Exported) -->
             <div class="safe-zone-overlay" id="safeZoneOverlay" data-mode="original" aria-hidden="true">
@@ -1764,6 +2022,15 @@
             <button type="button" class="transport-btn" id="btnTransportFwd5" title="Forward 5s (L)" aria-label="Forward 5 seconds">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 19 22 12 13 5 13 19"></polygon><polygon points="2 19 11 12 2 5 2 19"></polygon></svg>
             </button>
+
+            <div class="cue-jump-group">
+              <button type="button" class="transport-btn cue-jump-btn" id="btnPrevCue" title="Jump to Previous Cue" aria-label="Previous Cue">
+                <span>⏮</span><span class="hide-mobile" data-i18n="btnPrevCue">Prev</span>
+              </button>
+              <button type="button" class="transport-btn cue-jump-btn" id="btnNextCue" title="Jump to Next Cue" aria-label="Next Cue">
+                <span class="hide-mobile" data-i18n="btnNextCue">Next</span><span>⏭</span>
+              </button>
+            </div>
 
             <input type="range" class="transport-seek" id="transportSeekBar" min="0" max="100" step="0.01" value="0" aria-label="Seek video timeline" />
             <span class="transport-time" id="transportTimecode">00:00 / 00:00</span>
@@ -1826,7 +2093,7 @@
                   <span class="insp-title" data-i18n="transcriptTitle">Script &amp; Alignment Input</span>
                   <button type="button" class="btn-secondary" id="btnUploadSrt" style="padding:4px 9px;font-size:0.74rem;" data-i18n="btnUploadSrt">📄 Import SRT</button>
                 </div>
-                <textarea class="transcript-textarea" id="transcriptInput" data-i18n-placeholder="transcriptPlaceholder" placeholder="Paste your video script or transcript here..."></textarea>
+                <textarea class="transcript-textarea" id="transcriptInput" aria-label="Script and alignment input" data-i18n-placeholder="transcriptPlaceholder" placeholder="Paste your video script or transcript here..."></textarea>
 
                 <div class="control-grid-2col">
                   <div class="control-row">
@@ -1889,15 +2156,37 @@
                 </div>
 
                 <div class="timeline-shift-toolbar" id="timelineShiftToolbar">
-                  <span class="shift-toolbar-label" data-i18n="lblShiftAll">Shift All:</span>
-                  <div class="shift-btn-group">
-                    <button type="button" class="btn-shift-step" data-shift="-5">-5s</button>
-                    <button type="button" class="btn-shift-step" data-shift="-1">-1s</button>
-                    <button type="button" class="btn-shift-step" data-shift="-0.2">-0.2s</button>
-                    <button type="button" class="btn-shift-step" data-shift="+0.2">+0.2s</button>
-                    <button type="button" class="btn-shift-step" data-shift="+1">+1s</button>
-                    <button type="button" class="btn-shift-step" data-shift="+5">+5s</button>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;flex-wrap:wrap;">
+                    <span class="shift-toolbar-label" data-i18n="lblShiftAll">Bulk Timing Shift:</span>
+                    <div class="shift-btn-group">
+                      <button type="button" class="btn-shift-step" data-shift="-0.5">-0.5s</button>
+                      <button type="button" class="btn-shift-step" data-shift="-0.1">-0.1s</button>
+                      <button type="button" class="btn-shift-step" data-shift="+0.1">+0.1s</button>
+                      <button type="button" class="btn-shift-step" data-shift="+0.5">+0.5s</button>
+                      <button type="button" class="btn-shift-step" data-shift="-1">-1s</button>
+                      <button type="button" class="btn-shift-step" data-shift="+1">+1s</button>
+                    </div>
                   </div>
+                  <div class="shift-custom-row">
+                    <input type="number" class="shift-ms-input" id="customShiftMsInput" step="50" value="150" placeholder="ms" aria-label="Custom shift milliseconds" />
+                    <button type="button" class="btn-secondary" id="btnApplyCustomShift" style="padding:3px 8px;font-size:0.7rem;" data-i18n="btnApplyShiftMs">Apply ms</button>
+                    <label style="display:inline-flex;align-items:center;gap:4px;font-size:0.7rem;color:var(--text-secondary);cursor:pointer;margin-inline-start:auto;">
+                      <input type="checkbox" id="toggleShiftFromPlayhead" style="accent-color:var(--accent);" />
+                      <span data-i18n="lblShiftFromPlayhead">From Playhead</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Poetry Hemistich Auto-Formatter (تنسيق الأبيات الشعرية) -->
+                <div class="poetry-tools-bar" id="poetryFormatterBar">
+                  <span style="font-size:0.72rem;font-weight:600;color:var(--text-secondary);" data-i18n="lblPoetryFormat">Poetry Verses:</span>
+                  <select class="studio-select" id="poetryDividerSelect" aria-label="Poetry verse divider style" style="width:auto;padding:3px 7px;font-size:0.72rem;height:28px;">
+                    <option value="newline" data-i18n="poetryTwoLines">2 Balanced Lines (شطرين)</option>
+                    <option value=" ✦ ">✦ (نجمة)</option>
+                    <option value=" ۞ ">۞ (زخرفة)</option>
+                    <option value=" — ">— (شرطة)</option>
+                  </select>
+                  <button type="button" class="btn-secondary" id="btnFormatPoetry" style="padding:3px 9px;font-size:0.72rem;margin-inline-start:auto;" data-i18n="btnFormatPoetry">Format Verses</button>
                 </div>
 
                 <div class="timeline-cues-container" id="timelineCueList"></div>
@@ -1910,7 +2199,24 @@
                ============================================================ -->
           <div class="inspector-tabpanel" role="tabpanel" id="panel-style" aria-labelledby="tab-style" hidden>
             <div class="inspector-panel-inner">
-              <!-- Style Preset & Font Card -->
+              <!-- Personal Preset Manager Card (قوالبي المحفوظة) -->
+              <div class="insp-card" id="personalPresetsCard">
+                <div class="insp-card-head">
+                  <span class="insp-title" data-i18n="personalPresetsTitle">My Saved Presets</span>
+                  <div style="display:flex;gap:4px;">
+                    <button type="button" class="btn-secondary" id="btnExportPresetsJson" style="padding:3px 7px;font-size:0.68rem;" data-i18n="btnExportJson">Export</button>
+                    <button type="button" class="btn-secondary" id="btnImportPresetsJson" style="padding:3px 7px;font-size:0.68rem;" data-i18n="btnImportJson">Import</button>
+                    <input type="file" id="presetsJsonFileInput" accept=".json" style="display:none;" />
+                  </div>
+                </div>
+                <div style="display:flex;gap:5px;">
+                  <input type="text" class="font-bank-search" id="personalPresetNameInput" aria-label="Personal preset name" placeholder="Preset name (e.g. Poetry Gold)..." style="flex:1;" />
+                  <button type="button" class="btn-primary" id="btnSavePersonalPreset" style="padding:5px 10px;font-size:0.72rem;white-space:nowrap;" data-i18n="btnSavePreset">Save Style</button>
+                </div>
+                <div class="personal-presets-list" id="personalPresetsList"></div>
+              </div>
+
+              <!-- Style Preset & Curated 16-Font Arabic Bank Card -->
               <div class="insp-card">
                 <div class="control-row">
                   <label class="control-label" for="stylePresetSelect" data-i18n="lblPreset">Style Preset:</label>
@@ -1929,18 +2235,49 @@
                   <div class="control-row">
                     <label class="control-label" for="fontFamilySelect" data-i18n="lblFontFamily">Font Family:</label>
                     <select class="studio-select" id="fontFamilySelect">
-                      <option value="'Cairo', sans-serif" data-i18n="fontCairo">Cairo (Arabic / شعر)</option>
-                      <option value="'Inter', sans-serif">Inter</option>
-                      <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
-                      <option value="'Montserrat', sans-serif">Montserrat</option>
-                      <option value="'Poppins', sans-serif">Poppins</option>
-                      <option value="'Bebas Neue', sans-serif">Bebas Neue</option>
-                      <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+                      <optgroup label="Classical &amp; Poetic Arabic (شعر وتراث)">
+                        <option value="'Amiri', serif">Amiri — الأميري</option>
+                        <option value="'Aref Ruqaa', serif">Aref Ruqaa — عارف رقعة</option>
+                        <option value="'Reem Kufi', sans-serif">Reem Kufi — ريم كوفي</option>
+                        <option value="'Scheherazade New', serif">Scheherazade New — شهرزاد</option>
+                        <option value="'El Messiri', sans-serif">El Messiri — المسيري</option>
+                        <option value="'Rakkas', serif">Rakkas — ركّاز</option>
+                        <option value="'Lateef', serif">Lateef — لطيف</option>
+                        <option value="'Lalezar', sans-serif">Lalezar — لالازار</option>
+                      </optgroup>
+                      <optgroup label="Modern Bold Arabic (حديثة وعريضة)">
+                        <option value="'Cairo', sans-serif" selected data-i18n="fontCairo">Cairo — القاهرة</option>
+                        <option value="'Tajawal', sans-serif">Tajawal — تجول</option>
+                        <option value="'Almarai', sans-serif">Almarai — المراعي</option>
+                        <option value="'IBM Plex Sans Arabic', sans-serif">IBM Plex Sans Arabic</option>
+                        <option value="'Readex Pro', sans-serif">Readex Pro — ريدكس برو</option>
+                        <option value="'Changa', sans-serif">Changa — شانغا</option>
+                        <option value="'Noto Kufi Arabic', sans-serif">Noto Kufi Arabic — نوتو كوفي</option>
+                        <option value="'Marhey', sans-serif">Marhey — مرحي</option>
+                      </optgroup>
+                      <optgroup label="Latin / Display">
+                        <option value="'Inter', sans-serif">Inter</option>
+                        <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
+                        <option value="'Montserrat', sans-serif">Montserrat</option>
+                        <option value="'Poppins', sans-serif">Poppins</option>
+                        <option value="'Bebas Neue', sans-serif">Bebas Neue</option>
+                        <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+                      </optgroup>
                     </select>
                   </div>
                   <div class="control-row" style="justify-content:flex-end;">
                     <button type="button" class="btn-secondary" id="btnUploadFont" style="height:36px;" data-i18n="btnUploadFont">+ Upload Font</button>
                   </div>
+                </div>
+
+                <!-- Visual Searchable 16-Font Arabic Bank Swatches -->
+                <div class="font-bank-shell" id="arabicFontBankShell">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                    <span class="control-label" data-i18n="lblArabicFontBank">Curated Arabic Font Bank (16 Fonts)</span>
+                    <span id="activeFontStatusBadge" style="font-family:var(--font-mono);font-size:0.65rem;color:var(--success);">Ready</span>
+                  </div>
+                  <input type="search" class="font-bank-search" id="arabicFontSearchInput" placeholder="Search Arabic fonts (Amiri, Ruqaa, Kufi, Cairo...)" aria-label="Search Arabic fonts" />
+                  <div class="font-bank-list" id="arabicFontSwatchList"></div>
                 </div>
 
                 <div class="control-grid-2col">
@@ -1979,6 +2316,30 @@
                   <div class="control-row">
                     <label class="control-label" for="highlightColorPicker" data-i18n="lblHighlightColor">Active Word:</label>
                     <input type="color" id="highlightColorPicker" value="#fde047" />
+                  </div>
+                </div>
+
+                <!-- Inline *Keyword* Highlight & Independent Arabic Diacritics Accent -->
+                <div class="control-grid-2col">
+                  <div class="control-row">
+                    <div class="control-label-row">
+                      <label class="control-label" for="keywordColorPicker" data-i18n="lblKeywordColor">*Keyword* Accent:</label>
+                      <label style="font-size:0.68rem;color:var(--text-secondary);display:flex;align-items:center;gap:3px;cursor:pointer;">
+                        <input type="checkbox" id="toggleKeywordEmphasis" checked style="accent-color:var(--accent);" />
+                        <span>+10%</span>
+                      </label>
+                    </div>
+                    <input type="color" id="keywordColorPicker" value="#FBBF24" />
+                  </div>
+                  <div class="control-row">
+                    <div class="control-label-row">
+                      <label class="control-label" for="diacriticsColorPicker" data-i18n="lblDiacriticsColor">Tashkeel Color:</label>
+                      <label style="font-size:0.68rem;color:var(--text-secondary);display:flex;align-items:center;gap:3px;cursor:pointer;">
+                        <input type="checkbox" id="toggleDiacriticsAccent" style="accent-color:var(--accent);" />
+                        <span data-i18n="lblEnable">On</span>
+                      </label>
+                    </div>
+                    <input type="color" id="diacriticsColorPicker" value="#F59E0B" />
                   </div>
                 </div>
 
@@ -2047,6 +2408,9 @@
                   <select class="studio-select" id="animationModeSelect">
                     <option value="none" data-i18n="animModeNone">None (Static — Fastest)</option>
                     <option value="slide-up" selected data-i18n="animModeSlideUp">Cinematic Slide-Up</option>
+                    <option value="gold-shimmer" data-i18n="animModeGoldShimmer">Gold / Metallic Shimmer Sweep (بريق الذهب)</option>
+                    <option value="focus-pull" data-i18n="animModeFocusPull">Cinematic Focus-Pull / Blur-In (ظهور ضبابي)</option>
+                    <option value="curtain-reveal" data-i18n="animModeCurtainReveal">Masked Curtain Reveal (كشف خلف القناع)</option>
                     <option value="typewriter" data-i18n="animModeTypewriter">Canva Typewriter (+ Caret)</option>
                     <option value="pop" data-i18n="animModePop">Submagic Word Pop</option>
                     <option value="karaoke-sweep" data-i18n="animModeKaraokeSweep">CapCut Karaoke Sweep</option>
@@ -2137,40 +2501,123 @@
                 </div>
               </div>
 
-              <!-- Channel Watermark / Logo Overlay Card -->
+              <!-- Optional Cinema Atmosphere Layer (Anamorphic Bars + Floating Gold Dust) -->
+              <div class="insp-card" id="cinemaAtmosphereCard">
+                <div class="insp-card-head">
+                  <span class="insp-title" data-i18n="atmosphereTitle">Cinema Atmosphere Layer</span>
+                  <span class="status-badge status-ready">1:1 Export</span>
+                </div>
+                <div class="control-row">
+                  <div class="control-label-row">
+                    <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;" class="control-label">
+                      <input type="checkbox" id="toggleCinemaBars" style="accent-color:var(--accent);" />
+                      <span data-i18n="lblCinemaBars">Anamorphic Cinema Bars (2.35:1)</span>
+                    </label>
+                    <span class="control-val" id="cinemaBarsVal">9%</span>
+                  </div>
+                  <input type="range" id="cinemaBarsSlider" aria-label="Cinema bars height percentage" min="0" max="14" step="0.5" value="9" />
+                </div>
+                <label class="control-label" style="display:flex;align-items:center;gap:7px;cursor:pointer;padding:6px 8px;background:var(--panel-deep);border:1px solid var(--border);border-radius:7px;">
+                  <input type="checkbox" id="toggleGoldDust" style="accent-color:var(--accent);" />
+                  <span data-i18n="lblGoldDust">Subtle Floating Gold Dust (Deterministic)</span>
+                </label>
+              </div>
+
+              <!-- Channel Watermark / Free-Form Interactive Logo Engine Card -->
               <div class="insp-card">
                 <div class="insp-card-head">
                   <span class="insp-title" data-i18n="watermarkTitle">Channel Logo / Watermark</span>
                   <button type="button" class="btn-secondary" id="btnRemoveWatermark" style="padding:3px 8px;font-size:0.72rem;display:none;color:var(--danger);" data-i18n="btnRemoveLogo">Remove</button>
                 </div>
-                <p class="insp-desc" data-i18n="watermarkDesc">Upload a transparent PNG or SVG logo. Pre-cached as a GPU ImageBitmap and baked cleanly into exported MP4 frames.</p>
+                <p class="insp-desc" data-i18n="watermarkDesc">Upload PNG/SVG and drag or resize directly on the video preview. Pre-cached as a GPU ImageBitmap for exact 1:1 MP4 export.</p>
                 <button type="button" class="btn-secondary" id="btnUploadWatermark" style="width:100%;" data-i18n="btnUploadLogo">+ Upload Logo (PNG / SVG)</button>
                 <div id="watermarkFileReadout" style="font-size:0.74rem;color:var(--success);display:none;"></div>
 
+                <!-- Quick Corner Shortcuts -->
                 <div class="control-row">
-                  <label class="control-label" for="watermarkCornerSelect" data-i18n="lblLogoPosition">Logo Corner Position</label>
-                  <select class="studio-select" id="watermarkCornerSelect">
+                  <label class="control-label" data-i18n="lblLogoPosition">Quick Position Presets (or Drag on Video)</label>
+                  <div class="corner-presets-grid" id="logoCornerGrid">
+                    <button type="button" class="corner-preset-btn active" data-logo-corner="top-right" data-i18n="cornerTRShort">TR</button>
+                    <button type="button" class="corner-preset-btn" data-logo-corner="top-left" data-i18n="cornerTLShort">TL</button>
+                    <button type="button" class="corner-preset-btn" data-logo-corner="center" data-i18n="cornerCenterShort">Ctr</button>
+                    <button type="button" class="corner-preset-btn" data-logo-corner="bottom-right" data-i18n="cornerBRShort">BR</button>
+                    <button type="button" class="corner-preset-btn" data-logo-corner="bottom-left" data-i18n="cornerBLShort">BL</button>
+                  </div>
+                  <select class="studio-select" id="watermarkCornerSelect" hidden aria-label="Logo Corner Position">
                     <option value="top-right" selected data-i18n="cornerTopRight">Top-Right</option>
                     <option value="top-left" data-i18n="cornerTopLeft">Top-Left</option>
+                    <option value="center" data-i18n="cornerCenter">Center</option>
                     <option value="bottom-right" data-i18n="cornerBottomRight">Bottom-Right</option>
                     <option value="bottom-left" data-i18n="cornerBottomLeft">Bottom-Left</option>
                   </select>
                 </div>
 
+                <!-- Precision Free-Form X / Y Sliders -->
                 <div class="control-grid-2col">
                   <div class="control-row">
                     <div class="control-label-row">
-                      <label class="control-label" for="watermarkSizeSlider" data-i18n="lblLogoSize">Logo Size</label>
+                      <label class="control-label" for="logoPosXSlider" data-i18n="lblLogoX">Logo X</label>
+                      <span class="control-val" id="logoPosXVal">90%</span>
+                    </div>
+                    <input type="range" id="logoPosXSlider" min="0" max="100" step="0.5" value="90" />
+                  </div>
+                  <div class="control-row">
+                    <div class="control-label-row">
+                      <label class="control-label" for="logoPosYSlider" data-i18n="lblLogoY">Logo Y</label>
+                      <span class="control-val" id="logoPosYVal">14%</span>
+                    </div>
+                    <input type="range" id="logoPosYSlider" min="0" max="100" step="0.5" value="14" />
+                  </div>
+                </div>
+
+                <div class="control-grid-2col">
+                  <div class="control-row">
+                    <div class="control-label-row">
+                      <label class="control-label" for="watermarkSizeSlider" data-i18n="lblLogoSize">Logo Scale</label>
                       <span class="control-val" id="watermarkSizeVal">12%</span>
                     </div>
-                    <input type="range" id="watermarkSizeSlider" min="4" max="32" step="1" value="12" />
+                    <input type="range" id="watermarkSizeSlider" min="3" max="45" step="0.5" value="12" />
                   </div>
                   <div class="control-row">
                     <div class="control-label-row">
                       <label class="control-label" for="watermarkOpacitySlider" data-i18n="lblLogoOpacity">Opacity</label>
                       <span class="control-val" id="watermarkOpacityVal">85%</span>
                     </div>
-                    <input type="range" id="watermarkOpacitySlider" min="0.1" max="1" step="0.05" value="0.85" />
+                    <input type="range" id="watermarkOpacitySlider" min="0.05" max="1" step="0.05" value="0.85" />
+                  </div>
+                </div>
+
+                <div class="control-grid-2col">
+                  <div class="control-row">
+                    <div class="control-label-row">
+                      <label class="control-label" for="logoRotationSlider" data-i18n="lblLogoRotation">Rotation</label>
+                      <span class="control-val" id="logoRotationVal">0°</span>
+                    </div>
+                    <input type="range" id="logoRotationSlider" min="-45" max="45" step="1" value="0" />
+                  </div>
+                  <div class="control-row">
+                    <div class="control-label-row">
+                      <label class="control-label" for="logoShadowBlurSlider" data-i18n="lblLogoShadow">Drop Shadow</label>
+                      <span class="control-val" id="logoShadowBlurVal">0px</span>
+                    </div>
+                    <input type="range" id="logoShadowBlurSlider" min="0" max="25" step="1" value="0" />
+                  </div>
+                </div>
+
+                <div class="control-grid-2col" style="align-items:center;">
+                  <div class="control-row">
+                    <label class="control-label" for="logoShadowColorPicker" data-i18n="lblLogoShadowColor">Shadow Color</label>
+                    <input type="color" id="logoShadowColorPicker" value="#000000" />
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:5px;padding-top:14px;">
+                    <label style="display:inline-flex;align-items:center;gap:5px;font-size:0.72rem;color:var(--text-secondary);cursor:pointer;">
+                      <input type="checkbox" id="toggleLockLogo" style="accent-color:var(--accent);" />
+                      <span data-i18n="lblLockLogo">Lock Position</span>
+                    </label>
+                    <label style="display:inline-flex;align-items:center;gap:5px;font-size:0.72rem;color:var(--text-secondary);cursor:pointer;">
+                      <input type="checkbox" id="toggleLogoSnap" checked style="accent-color:var(--accent);" />
+                      <span data-i18n="lblSnapGuides">Magnetic Snap</span>
+                    </label>
                   </div>
                 </div>
               </div>

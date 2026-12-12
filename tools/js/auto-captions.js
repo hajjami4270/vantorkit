@@ -215,6 +215,48 @@
       toastCueMerged: "Merged with next cue",
       btnUploadSrt: "📄 Import SRT",
       btnUploadSrtShort: "SRT",
+      quickEditTitle: "Quick Edit Active Caption",
+      quickEditHint: "Tip: wrap *word* for gold highlight • Ctrl+Enter save",
+      btnCancel: "Cancel",
+      btnSave: "Save",
+      btnPrevCue: "Prev",
+      btnNextCue: "Next",
+      btnApplyShiftMs: "Apply ms",
+      lblShiftFromPlayhead: "From Playhead",
+      lblPoetryFormat: "Poetry Verses:",
+      poetryTwoLines: "2 Balanced Lines (شطرين)",
+      btnFormatPoetry: "Format Verses",
+      personalPresetsTitle: "My Saved Presets",
+      btnExportJson: "Export",
+      btnImportJson: "Import",
+      btnSavePreset: "Save Style",
+      lblArabicFontBank: "Curated Arabic Font Bank (16 Fonts)",
+      lblKeywordColor: "*Keyword* Accent:",
+      lblDiacriticsColor: "Tashkeel Color:",
+      animModeGoldShimmer: "Gold / Metallic Shimmer Sweep (بريق الذهب)",
+      animModeFocusPull: "Cinematic Focus-Pull / Blur-In (ظهور ضبابي)",
+      animModeCurtainReveal: "Masked Curtain Reveal (كشف خلف القناع)",
+      atmosphereTitle: "Cinema Atmosphere Layer",
+      lblCinemaBars: "Anamorphic Cinema Bars (2.35:1)",
+      lblGoldDust: "Subtle Floating Gold Dust (Deterministic)",
+      cornerTRShort: "TR",
+      cornerTLShort: "TL",
+      cornerCenterShort: "Ctr",
+      cornerBRShort: "BR",
+      cornerBLShort: "BL",
+      cornerCenter: "Center",
+      lblLogoX: "Logo X",
+      lblLogoY: "Logo Y",
+      lblLogoRotation: "Rotation",
+      lblLogoShadow: "Drop Shadow",
+      lblLogoShadowColor: "Shadow Color",
+      lblLockLogo: "Lock Position",
+      lblSnapGuides: "Magnetic Snap",
+      toastPresetSaved: "Personal preset saved!",
+      toastPresetApplied: "Personal preset applied!",
+      toastPresetsImported: "Presets imported!",
+      toastPoetryFormatted: "Poetry verses formatted!",
+      toastQuickEditSaved: "Caption updated!",
       footerText: "© 2026 VantorKit. Fast, private, and free client-side web utilities. All processing happens locally in your browser."
     },
     ar: {
@@ -421,6 +463,48 @@
       toastCueMerged: "تم الدمج مع العبارة التالية",
       btnUploadSrt: "📄 استيراد SRT",
       btnUploadSrtShort: "SRT",
+      quickEditTitle: "تعديل سريع للعبارة الحالية",
+      quickEditHint: "ضع *كلمة* لتمييزها بالذهبي • Ctrl+Enter للحفظ",
+      btnCancel: "إلغاء",
+      btnSave: "حفظ",
+      btnPrevCue: "السابق",
+      btnNextCue: "التالي",
+      btnApplyShiftMs: "تطبيق ms",
+      lblShiftFromPlayhead: "من المؤشر فصاعداً",
+      lblPoetryFormat: "تنسيق الأبيات الشعرية:",
+      poetryTwoLines: "شطرين متوازنين (سطران)",
+      btnFormatPoetry: "تنسيق الأبيات",
+      personalPresetsTitle: "قوالبي المحفوظة",
+      btnExportJson: "تصدير",
+      btnImportJson: "استيراد",
+      btnSavePreset: "حفظ القالب",
+      lblArabicFontBank: "مكتبة الخطوط العربية المختارة (16 خطاً)",
+      lblKeywordColor: "تمييز *الكلمة*:",
+      lblDiacriticsColor: "لون التشكيل:",
+      animModeGoldShimmer: "بريق الذهب المتحرك (Metallic Shimmer)",
+      animModeFocusPull: "ظهور ضبابي سينمائي (Focus-Pull)",
+      animModeCurtainReveal: "كشف خلف القناع (Curtain Reveal)",
+      atmosphereTitle: "طبقة الأجواء السينمائية",
+      lblCinemaBars: "أشرطة سينمائية أنامورفيك (2.35:1)",
+      lblGoldDust: "غبار ذهبي عائم خفيف (حتمي)",
+      cornerTRShort: "أعلى يمين",
+      cornerTLShort: "أعلى يسار",
+      cornerCenterShort: "وسط",
+      cornerBRShort: "أسفل يمين",
+      cornerBLShort: "أسفل يسار",
+      cornerCenter: "المنتصف",
+      lblLogoX: "الموقع الأفقي X",
+      lblLogoY: "الموقع الرأسي Y",
+      lblLogoRotation: "الدوران",
+      lblLogoShadow: "الظل الخلفي",
+      lblLogoShadowColor: "لون الظل",
+      lblLockLogo: "قفل موقع الشعار",
+      lblSnapGuides: "محاذاة مغناطيسية",
+      toastPresetSaved: "تم حفظ القالب الشخصي!",
+      toastPresetApplied: "تم تطبيق القالب الشخصي!",
+      toastPresetsImported: "تم استيراد القوالب بنجاح!",
+      toastPoetryFormatted: "تم تنسيق الأبيات الشعرية!",
+      toastQuickEditSaved: "تم تحديث العبارة بنجاح!",
       footerText: "© 2026 VantorKit. أدوات ويب خاصة وسريعة ومجانية تعمل بالكامل في متصفحك دون إرسال بيانات."
     },
     fr: {
@@ -627,6 +711,48 @@
       toastCueMerged: "Fusionné avec le segment suivant",
       btnUploadSrt: "📄 Importer SRT",
       btnUploadSrtShort: "SRT",
+      quickEditTitle: "Édition rapide du sous-titre",
+      quickEditHint: "Astuce : *mot* pour surbrillance or • Ctrl+Entrée",
+      btnCancel: "Annuler",
+      btnSave: "Enregistrer",
+      btnPrevCue: "Préc.",
+      btnNextCue: "Suiv.",
+      btnApplyShiftMs: "Appliquer ms",
+      lblShiftFromPlayhead: "Depuis le curseur",
+      lblPoetryFormat: "Vers poétiques :",
+      poetryTwoLines: "2 lignes équilibrées",
+      btnFormatPoetry: "Formater",
+      personalPresetsTitle: "Mes préréglages",
+      btnExportJson: "Exporter",
+      btnImportJson: "Importer",
+      btnSavePreset: "Sauvegarder",
+      lblArabicFontBank: "Banque de 16 polices arabes",
+      lblKeywordColor: "Accent *Mot-clé* :",
+      lblDiacriticsColor: "Diacritiques :",
+      animModeGoldShimmer: "Reflet d'or métallique (Shimmer)",
+      animModeFocusPull: "Mise au point cinéma (Focus-Pull)",
+      animModeCurtainReveal: "Révélation par rideau (Curtain)",
+      atmosphereTitle: "Atmosphère cinématographique",
+      lblCinemaBars: "Bandes anamorphiques (2.35:1)",
+      lblGoldDust: "Poussière d'or flottante subtile",
+      cornerTRShort: "HD",
+      cornerTLShort: "HG",
+      cornerCenterShort: "Ctr",
+      cornerBRShort: "BD",
+      cornerBLShort: "BG",
+      cornerCenter: "Centre",
+      lblLogoX: "Logo X",
+      lblLogoY: "Logo Y",
+      lblLogoRotation: "Rotation",
+      lblLogoShadow: "Ombre portée",
+      lblLogoShadowColor: "Couleur ombre",
+      lblLockLogo: "Verrouiller",
+      lblSnapGuides: "Alignement aimanté",
+      toastPresetSaved: "Préréglage enregistré !",
+      toastPresetApplied: "Préréglage appliqué !",
+      toastPresetsImported: "Préréglages importés !",
+      toastPoetryFormatted: "Vers poétiques formatés !",
+      toastQuickEditSaved: "Sous-titre mis à jour !",
       footerText: "© 2026 VantorKit. Utilitaires web client-side rapides, privés et gratuits."
     },
     it: {
@@ -833,6 +959,48 @@
       toastCueMerged: "Unito al segmento successivo",
       btnUploadSrt: "📄 Importa SRT",
       btnUploadSrtShort: "SRT",
+      quickEditTitle: "Modifica rapida sottotitolo",
+      quickEditHint: "Suggerimento: *parola* per oro • Ctrl+Invio salva",
+      btnCancel: "Annulla",
+      btnSave: "Salva",
+      btnPrevCue: "Prec.",
+      btnNextCue: "Succ.",
+      btnApplyShiftMs: "Applica ms",
+      lblShiftFromPlayhead: "Dalla testina",
+      lblPoetryFormat: "Versi poetici:",
+      poetryTwoLines: "2 righe bilanciate",
+      btnFormatPoetry: "Formatta",
+      personalPresetsTitle: "I miei preset",
+      btnExportJson: "Esporta",
+      btnImportJson: "Importa",
+      btnSavePreset: "Salva stile",
+      lblArabicFontBank: "Libreria 16 font arabi",
+      lblKeywordColor: "Accento *Parola*:",
+      lblDiacriticsColor: "Segni vocalici:",
+      animModeGoldShimmer: "Bagliore oro metallico (Shimmer)",
+      animModeFocusPull: "Messa a fuoco cinema (Focus-Pull)",
+      animModeCurtainReveal: "Svelamento a tendina (Curtain)",
+      atmosphereTitle: "Atmosfera cinematografica",
+      lblCinemaBars: "Bande anamorfiche (2.35:1)",
+      lblGoldDust: "Polvere d'oro fluttuante sottile",
+      cornerTRShort: "AD",
+      cornerTLShort: "AS",
+      cornerCenterShort: "Ctr",
+      cornerBRShort: "BD",
+      cornerBLShort: "BS",
+      cornerCenter: "Centro",
+      lblLogoX: "Logo X",
+      lblLogoY: "Logo Y",
+      lblLogoRotation: "Rotazione",
+      lblLogoShadow: "Ombra",
+      lblLogoShadowColor: "Colore ombra",
+      lblLockLogo: "Blocca posizione",
+      lblSnapGuides: "Aggancio magnetico",
+      toastPresetSaved: "Preset salvato!",
+      toastPresetApplied: "Preset applicato!",
+      toastPresetsImported: "Preset importati!",
+      toastPoetryFormatted: "Versi formattati!",
+      toastQuickEditSaved: "Sottotitolo aggiornato!",
       footerText: "© 2026 VantorKit. Utility web lato client veloci, private e gratuite."
     }
   };
@@ -887,7 +1055,14 @@
       bgOpacity: 0.60,
       positionX: 50, // 50% horizontal center
       positionY: 82, // 82% from top
-      textAlign: 'center'
+      textAlign: 'center',
+      keywordColor: '#FBBF24',
+      keywordEmphasis: true,
+      diacriticsAccentEnabled: false,
+      diacriticsAccentColor: '#F59E0B',
+      cinemaBarsEnabled: false,
+      cinemaBarsHeight: 9,
+      goldDustEnabled: false
     },
     colorGrade: {
       preset: 'original',
@@ -903,8 +1078,19 @@
       fileName: '',
       corner: 'top-right',
       sizePercent: 12,
-      opacity: 0.85
+      logoX: 0.90,
+      logoY: 0.14,
+      logoScale: 0.12,
+      opacity: 0.85,
+      logoRotation: 0,
+      logoShadowBlur: 0,
+      logoShadowColor: '#000000',
+      locked: false,
+      snapEnabled: true
     },
+    lastRenderedLogoBox: null,
+    logoHovered: false,
+    logoSelected: false,
     exportPrefs: {
       speedMode: 'realtime',
       targetFps: 'original',
@@ -939,9 +1125,103 @@
   let toastTimeoutId = null;
 
   /* ==========================================================================
+     2.05 CURATED 16-FONT ARABIC TYPOGRAPHY BANK (ZERO MANUAL DOWNLOAD)
+     ========================================================================== */
+  const ARABIC_FONT_BANK = [
+    // Category 1: Classical, Poetic & Calligraphic (شعر وتراث وخطوط فنية)
+    { id: 'amiri', name: 'Amiri', css: "'Amiri', serif", arLabel: 'الأميري', arDesc: 'نسخ أدبي كلاسيكي', preview: 'الأميري — صدى القوافي', group: 'classical', googleSpec: 'Amiri:wght@400;700', weight: 700, preloaded: true },
+    { id: 'aref-ruqaa', name: 'Aref Ruqaa', css: "'Aref Ruqaa', serif", arLabel: 'عارف رقعة', arDesc: 'خط الرقعة', preview: 'عارف رقعة — صدى القوافي', group: 'classical', googleSpec: 'Aref+Ruqaa:wght@400;700', weight: 700, preloaded: true },
+    { id: 'reem-kufi', name: 'Reem Kufi', css: "'Reem Kufi', sans-serif", arLabel: 'ريم كوفي', arDesc: 'كوفي هندسي فاخر', preview: 'ريم كوفي — صدى القوافي', group: 'classical', googleSpec: 'Reem+Kufi:wght@500;700', weight: 700, preloaded: true },
+    { id: 'scheherazade-new', name: 'Scheherazade New', css: "'Scheherazade New', serif", arLabel: 'شهرزاد', arDesc: 'نسخ مشكول دقيق', preview: 'شهرزاد — صَدَى القَوَافِي', group: 'classical', googleSpec: 'Scheherazade+New:wght@400;700', weight: 700, preloaded: false },
+    { id: 'el-messiri', name: 'El Messiri', css: "'El Messiri', sans-serif", arLabel: 'المسيري', arDesc: 'خط أدبي عصري', preview: 'المسيري — صدى القوافي', group: 'classical', googleSpec: 'El+Messiri:wght@500;700', weight: 700, preloaded: false },
+    { id: 'rakkas', name: 'Rakkas', css: "'Rakkas', serif", arLabel: 'ركّاز', arDesc: 'عناوين عربي عريض', preview: 'ركّاز — صدى القوافي', group: 'classical', googleSpec: 'Rakkas', weight: 400, preloaded: false },
+    { id: 'lateef', name: 'Lateef', css: "'Lateef', serif", arLabel: 'لطيف', arDesc: 'نسخ ناعم للشعر', preview: 'لطيف — صدى القوافي', group: 'classical', googleSpec: 'Lateef:wght@400;700', weight: 700, preloaded: false },
+    { id: 'lalezar', name: 'Lalezar', css: "'Lalezar', sans-serif", arLabel: 'لالازار', arDesc: 'خط بارز وقوي', preview: 'لالازار — صدى القوافي', group: 'classical', googleSpec: 'Lalezar', weight: 400, preloaded: false },
+    // Category 2: Modern Bold & Creator Fonts (حديثة وعريضة للريلز والمونتاج)
+    { id: 'cairo', name: 'Cairo', css: "'Cairo', sans-serif", arLabel: 'القاهرة', arDesc: 'القياسي', preview: 'القاهرة — صدى القوافي', group: 'modern', googleSpec: null, weight: 700, preloaded: true },
+    { id: 'tajawal', name: 'Tajawal', css: "'Tajawal', sans-serif", arLabel: 'تجول', arDesc: 'نظيف وحديث', preview: 'تجول — صدى القوافي', group: 'modern', googleSpec: 'Tajawal:wght@500;700;800', weight: 700, preloaded: true },
+    { id: 'almarai', name: 'Almarai', css: "'Almarai', sans-serif", arLabel: 'المراعي', arDesc: 'واضح ومقروء جداً', preview: 'المراعي — صدى القوافي', group: 'modern', googleSpec: 'Almarai:wght@400;700;800', weight: 700, preloaded: false },
+    { id: 'ibm-plex-sans-arabic', name: 'IBM Plex Sans Arabic', css: "'IBM Plex Sans Arabic', sans-serif", arLabel: 'آي بي إم بليكس', arDesc: 'احترافي نقي', preview: 'بليكس — صدى القوافي', group: 'modern', googleSpec: 'IBM+Plex+Sans+Arabic:wght@500;700', weight: 700, preloaded: false },
+    { id: 'readex-pro', name: 'Readex Pro', css: "'Readex Pro', sans-serif", arLabel: 'ريدكس برو', arDesc: 'هندسي فاخر', preview: 'ريدكس — صدى القوافي', group: 'modern', googleSpec: 'Readex+Pro:wght@500;700', weight: 700, preloaded: false },
+    { id: 'changa', name: 'Changa', css: "'Changa', sans-serif", arLabel: 'شانغا', arDesc: 'عريض وجريء', preview: 'شانغا — صدى القوافي', group: 'modern', googleSpec: 'Changa:wght@500;700;800', weight: 700, preloaded: false },
+    { id: 'noto-kufi-arabic', name: 'Noto Kufi Arabic', css: "'Noto Kufi Arabic', sans-serif", arLabel: 'نوتو كوفي', arDesc: 'متزن وعريض', preview: 'نوتو كوفي — صدى القوافي', group: 'modern', googleSpec: 'Noto+Kufi+Arabic:wght@500;700;800', weight: 700, preloaded: false },
+    { id: 'marhey', name: 'Marhey', css: "'Marhey', sans-serif", arLabel: 'مرحي', arDesc: 'خط يدوي دافئ', preview: 'مرحي — صدى القوافي', group: 'modern', googleSpec: 'Marhey:wght@500;700', weight: 700, preloaded: false }
+  ];
+
+  const loadedGoogleFontIds = new Set(ARABIC_FONT_BANK.filter(f => f.preloaded).map(f => f.id));
+
+  function findArabicBankEntry(fontFamilyCss) {
+    if (!fontFamilyCss) return null;
+    const norm = String(fontFamilyCss).toLowerCase();
+    return ARABIC_FONT_BANK.find(f => norm.includes(f.name.toLowerCase())) || null;
+  }
+
+  function getSafeCanvasFontWeight(fontFamilyCss) {
+    const entry = findArabicBankEntry(fontFamilyCss);
+    if (entry && entry.weight) return entry.weight;
+    return 800;
+  }
+
+  function injectGoogleFontStylesheet(entry) {
+    if (!entry || !entry.googleSpec || loadedGoogleFontIds.has(entry.id)) return Promise.resolve();
+    loadedGoogleFontIds.add(entry.id);
+    return new Promise((resolve) => {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = `https://fonts.googleapis.com/css2?family=${entry.googleSpec}&display=swap`;
+      link.onload = () => resolve();
+      link.onerror = () => resolve();
+      document.head.appendChild(link);
+    });
+  }
+
+  async function ensureBuiltInArabicFontLoaded(fontFamilyCss) {
+    const entry = findArabicBankEntry(fontFamilyCss);
+    if (!entry) return true;
+    const statusBadge = document.getElementById('activeFontStatusBadge');
+    if (statusBadge) statusBadge.textContent = 'Loading...';
+    try {
+      await injectGoogleFontStylesheet(entry);
+      if (document.fonts && typeof document.fonts.load === 'function') {
+        const w = entry.weight || 700;
+        await Promise.race([
+          Promise.all([
+            document.fonts.load(`${w} 48px "${entry.name}"`, 'صدى القوافي'),
+            w !== 400 ? document.fonts.load(`400 48px "${entry.name}"`, 'صدى القوافي') : Promise.resolve()
+          ]),
+          new Promise(r => setTimeout(r, 2500))
+        ]);
+      }
+      if (statusBadge) statusBadge.textContent = `✓ ${entry.name}`;
+      return true;
+    } catch (e) {
+      if (statusBadge) statusBadge.textContent = entry.name;
+      return false;
+    }
+  }
+
+  function getSerializableWatermark() {
+    const w = state.watermark || {};
+    return {
+      corner: w.corner || 'top-right',
+      sizePercent: w.sizePercent || 12,
+      logoX: w.logoX !== undefined ? w.logoX : 0.90,
+      logoY: w.logoY !== undefined ? w.logoY : 0.14,
+      logoScale: w.logoScale !== undefined ? w.logoScale : ((w.sizePercent || 12) / 100),
+      opacity: w.opacity !== undefined ? w.opacity : 0.85,
+      logoRotation: w.logoRotation || 0,
+      logoShadowBlur: w.logoShadowBlur || 0,
+      logoShadowColor: w.logoShadowColor || '#000000',
+      locked: !!w.locked,
+      snapEnabled: w.snapEnabled !== false
+    };
+  }
+
+  /* ==========================================================================
      2.1 PRO UNDO / REDO ENGINE (50 STEPS) & LOCALSTORAGE AUTO-SAVE
      ========================================================================== */
   const SESSION_STORAGE_KEY = 'vantorkit_autocaptions_session_v1';
+  const PERSONAL_PRESETS_KEY = 'vantorkit_autocaptions_presets_v1';
   let autoSaveTimer = null;
 
   function scheduleAutoSave() {
@@ -952,6 +1232,7 @@
           cues: state.cues,
           styling: state.styling,
           colorGrade: state.colorGrade,
+          watermarkTransform: getSerializableWatermark(),
           aspectRatio: state.aspectRatio,
           userTranscript: (document.getElementById('transcriptInput')?.value) || state.userTranscript || '',
           language: state.language,
@@ -984,6 +1265,9 @@
       if (saved.colorGrade && typeof saved.colorGrade === 'object') {
         Object.assign(state.colorGrade, saved.colorGrade);
       }
+      if (saved.watermarkTransform && typeof saved.watermarkTransform === 'object') {
+        Object.assign(state.watermark, saved.watermarkTransform);
+      }
       if (saved.exportPrefs && typeof saved.exportPrefs === 'object') {
         Object.assign(state.exportPrefs, saved.exportPrefs);
       }
@@ -993,6 +1277,12 @@
         state.userTranscript = saved.userTranscript;
         const tEl = document.getElementById('transcriptInput');
         if (tEl && !tEl.value) tEl.value = saved.userTranscript;
+      }
+      if (state.styling.fontFamily) {
+        ensureBuiltInArabicFontLoaded(state.styling.fontFamily).then(() => {
+          invalidateCaptionCaches();
+          resizeStudioCanvas();
+        });
       }
       return true;
     } catch (e) {
@@ -1004,7 +1294,8 @@
     return JSON.stringify({
       cues: state.cues,
       styling: state.styling,
-      colorGrade: state.colorGrade
+      colorGrade: state.colorGrade,
+      watermarkTransform: getSerializableWatermark()
     });
   }
 
@@ -1018,6 +1309,7 @@
         if (Array.isArray(parsed.cues)) state.cues = parsed.cues;
         if (parsed.styling) Object.assign(state.styling, parsed.styling);
         if (parsed.colorGrade) Object.assign(state.colorGrade, parsed.colorGrade);
+        if (parsed.watermarkTransform) Object.assign(state.watermark, parsed.watermarkTransform);
       }
       syncDOMFromState();
       invalidateCaptionCaches();
@@ -1950,30 +2242,252 @@
     }
   }
 
-  function renderWatermarkOverlay(ctx, w, h, wm) {
-    if (!ctx || !wm) return;
+  // Reusable scratch canvas for Gold Shimmer metallic text mask (zero per-frame allocations)
+  let shimmerScratchCanvas = null;
+  let shimmerScratchCtx = null;
+  function getShimmerScratchCanvas(w, h) {
+    if (!shimmerScratchCanvas) {
+      shimmerScratchCanvas = createFastOffscreen(Math.max(1, w), Math.max(1, h));
+      shimmerScratchCtx = shimmerScratchCanvas.getContext('2d');
+    } else if (shimmerScratchCanvas.width < w || shimmerScratchCanvas.height < h) {
+      shimmerScratchCanvas.width = Math.max(shimmerScratchCanvas.width, w);
+      shimmerScratchCanvas.height = Math.max(shimmerScratchCanvas.height, h);
+    }
+    return { canvas: shimmerScratchCanvas, ctx: shimmerScratchCtx };
+  }
+
+  // Deterministic Cinema Atmosphere Layer (Anamorphic 2.35:1 Bars + 28 Floating Gold Dust Motes)
+  // Driven strictly by timeSec so preview and exported MP4 frames are 100% deterministic and lightweight.
+  const GOLD_DUST_SEEDS = Array.from({ length: 28 }, (_, i) => ({
+    x0: ((i * 37.618 + 13.7) % 100) / 100,
+    y0: ((i * 61.389 + 29.3) % 100) / 100,
+    vx: (((i % 7) - 3) * 0.0045) + 0.002,
+    vy: -0.012 - ((i % 5) * 0.0055),
+    radiusScale: 0.0014 + ((i % 4) * 0.00075),
+    phase: i * 1.17,
+    freq: 1.2 + (i % 5) * 0.45,
+    hueWarm: (i % 3 === 0) ? '#FEF08A' : ((i % 3 === 1) ? '#FBBF24' : '#F59E0B')
+  }));
+
+  function renderAtmosphereLayer(ctx, w, h, timeSec, styling) {
+    if (!ctx || !styling) return;
+    const t = Number.isFinite(timeSec) ? timeSec : 0;
+
+    // 1. Optional Anamorphic Cinema Bars (2.35:1 letterbox behind captions)
+    if (styling.cinemaBarsEnabled && styling.cinemaBarsHeight > 0) {
+      const pct = Math.max(0, Math.min(14, Number(styling.cinemaBarsHeight) || 0));
+      const barH = Math.round(h * (pct / 100));
+      if (barH > 0) {
+        ctx.save();
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, w, barH);
+        ctx.fillRect(0, h - barH, w, barH);
+        ctx.restore();
+      }
+    }
+
+    // 2. Optional Subtle Floating Gold Dust (28 deterministic glowing particles)
+    if (styling.goldDustEnabled) {
+      const baseDim = Math.min(w, h);
+      ctx.save();
+      for (let i = 0; i < GOLD_DUST_SEEDS.length; i++) {
+        const p = GOLD_DUST_SEEDS[i];
+        const rawX = p.x0 + p.vx * t + Math.sin(t * 0.7 + p.phase) * 0.014;
+        const rawY = p.y0 + p.vy * t;
+        const nx = ((rawX % 1) + 1) % 1;
+        const ny = ((rawY % 1) + 1) % 1;
+        const twinkle = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * p.freq + p.phase));
+        const r = Math.max(1.2, baseDim * p.radiusScale);
+        const px = nx * w;
+        const py = ny * h;
+
+        ctx.globalAlpha = twinkle * 0.55;
+        ctx.fillStyle = p.hueWarm;
+        ctx.beginPath();
+        ctx.arc(px, py, r * 2.1, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.globalAlpha = twinkle * 0.92;
+        ctx.fillStyle = '#FFFBEB';
+        ctx.beginPath();
+        ctx.arc(px, py, r * 0.85, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
+  // Free-Form Interactive Channel Logo / Watermark Renderer (1:1 Preview === Export Parity)
+  // drawSelectionUI MUST remain false during export so selection outlines & resize handles are never burned in!
+  function renderWatermarkOverlay(ctx, w, h, wm, drawSelectionUI = false) {
+    if (!ctx || !wm) {
+      if (drawSelectionUI) state.lastRenderedLogoBox = null;
+      return;
+    }
     const imgSrc = wm.imageBitmap || wm.imageEl;
-    if (!imgSrc) return;
+    if (!imgSrc) {
+      if (drawSelectionUI) state.lastRenderedLogoBox = null;
+      return;
+    }
     const natW = imgSrc.width || imgSrc.naturalWidth || 0;
     const natH = imgSrc.height || imgSrc.naturalHeight || 0;
     if (!natW || !natH) return;
 
-    const targetW = Math.max(24, Math.round(w * ((wm.sizePercent || 12) / 100)));
+    const scale = Math.max(0.03, Math.min(0.45, wm.logoScale !== undefined ? wm.logoScale : ((wm.sizePercent || 12) / 100)));
+    const targetW = Math.max(20, Math.round(w * scale));
     const targetH = Math.max(16, Math.round(targetW * (natH / natW)));
-    const margin = Math.max(12, Math.round(Math.min(w, h) * 0.032));
-    const corner = wm.corner || 'top-right';
 
-    let x = w - targetW - margin;
-    let y = margin;
-    if (corner === 'top-left') { x = margin; y = margin; }
-    else if (corner === 'bottom-right') { x = w - targetW - margin; y = h - targetH - margin; }
-    else if (corner === 'bottom-left') { x = margin; y = h - targetH - margin; }
+    let normX = wm.logoX;
+    let normY = wm.logoY;
+    if (!Number.isFinite(normX) || !Number.isFinite(normY)) {
+      const corner = wm.corner || 'top-right';
+      const padX = (Math.max(12, Math.min(w, h) * 0.032) + targetW / 2) / w;
+      const padY = (Math.max(12, Math.min(w, h) * 0.032) + targetH / 2) / h;
+      if (corner === 'top-left') { normX = padX; normY = padY; }
+      else if (corner === 'bottom-right') { normX = 1 - padX; normY = 1 - padY; }
+      else if (corner === 'bottom-left') { normX = padX; normY = 1 - padY; }
+      else if (corner === 'center') { normX = 0.5; normY = 0.5; }
+      else { normX = 1 - padX; normY = padY; }
+    }
+
+    const cx = Math.max(targetW * 0.25, Math.min(w - targetW * 0.25, normX * w));
+    const cy = Math.max(targetH * 0.25, Math.min(h - targetH * 0.25, normY * h));
+    const rotDeg = Math.max(-45, Math.min(45, Number(wm.logoRotation) || 0));
+    const rotRad = (rotDeg * Math.PI) / 180;
+    const shadowBlur = Math.max(0, Math.min(25, Number(wm.logoShadowBlur) || 0));
 
     ctx.save();
+    ctx.translate(cx, cy);
+    if (rotRad !== 0) ctx.rotate(rotRad);
     ctx.globalAlpha = Math.max(0.05, Math.min(1, wm.opacity !== undefined ? wm.opacity : 0.85));
-    ctx.drawImage(imgSrc, x, y, targetW, targetH);
+    if (shadowBlur > 0) {
+      ctx.shadowColor = wm.logoShadowColor || '#000000';
+      ctx.shadowBlur = shadowBlur * (w / 1280);
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = Math.round(2 * (w / 1280));
+    }
+    ctx.drawImage(imgSrc, -targetW / 2, -targetH / 2, targetW, targetH);
     ctx.restore();
+
+    const halfW = targetW / 2;
+    const halfH = targetH / 2;
+    const cosR = Math.cos(rotRad);
+    const sinR = Math.sin(rotRad);
+    const handleX = cx + (halfW * cosR - halfH * sinR);
+    const handleY = cy + (halfW * sinR + halfH * cosR);
+
+    if (drawSelectionUI || (ctx.canvas && ctx.canvas.id === 'studioCaptionCanvas')) {
+      state.lastRenderedLogoBox = {
+        cx,
+        cy,
+        halfW,
+        halfH,
+        left: cx - halfW,
+        top: cy - halfH,
+        right: cx + halfW,
+        bottom: cy + halfH,
+        rotationRad: rotRad,
+        handleX,
+        handleY
+      };
+    }
+
+    // Preview-only selection outline & draggable corner resize handle (NEVER rendered in export!)
+    if (drawSelectionUI) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      if (rotRad !== 0) ctx.rotate(rotRad);
+      ctx.strokeStyle = wm.locked ? 'rgba(245, 158, 11, 0.85)' : 'rgba(124, 127, 242, 0.92)';
+      ctx.lineWidth = Math.max(1.5, w * 0.0016);
+      ctx.setLineDash([6, 4]);
+      ctx.strokeRect(-halfW - 4, -halfH - 4, targetW + 8, targetH + 8);
+      ctx.setLineDash([]);
+
+      if (!wm.locked) {
+        const hr = Math.max(6, Math.round(w * 0.0065));
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#7C7FF2';
+        ctx.lineWidth = Math.max(2, w * 0.0018);
+        ctx.beginPath();
+        ctx.arc(halfW + 4, halfH + 4, hr, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
   }
+
+  // Parse cue text into multi-line word tokens supporting inline *keyword* accent markup
+  function parseCueLinesWithKeywords(cue) {
+    const rawText = (cue && cue.text) ? String(cue.text) : '';
+    const rawLines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const linesToParse = rawLines.length > 0 ? rawLines : [rawText.trim()];
+    const existingWords = (cue && Array.isArray(cue.words)) ? cue.words : [];
+    const cueStart = (cue && Number.isFinite(cue.start)) ? cue.start : 0;
+    const cueEnd = (cue && Number.isFinite(cue.end)) ? cue.end : (cueStart + 2);
+    const cueDur = Math.max(0.001, cueEnd - cueStart);
+
+    const parsedLines = [];
+    let flatWordIdx = 0;
+    let totalWordCount = 0;
+
+    for (let li = 0; li < linesToParse.length; li++) {
+      const lineStr = linesToParse[li];
+      const segments = [];
+      const regex = /\*([^*]+)\*/g;
+      let lastIdx = 0;
+      let match;
+      while ((match = regex.exec(lineStr)) !== null) {
+        if (match.index > lastIdx) {
+          segments.push({ text: lineStr.slice(lastIdx, match.index), isKeyword: false });
+        }
+        segments.push({ text: match[1], isKeyword: true });
+        lastIdx = regex.lastIndex;
+      }
+      if (lastIdx < lineStr.length) {
+        segments.push({ text: lineStr.slice(lastIdx), isKeyword: false });
+      }
+
+      const lineTokens = [];
+      for (let si = 0; si < segments.length; si++) {
+        const seg = segments[si];
+        const parts = seg.text.split(/\s+/).filter(Boolean);
+        for (let pi = 0; pi < parts.length; pi++) {
+          const cleanWord = parts[pi].replace(/\*/g, '');
+          if (!cleanWord) continue;
+          lineTokens.push({ text: cleanWord, isKeyword: seg.isKeyword });
+          totalWordCount++;
+        }
+      }
+      if (lineTokens.length > 0) parsedLines.push(lineTokens);
+    }
+
+    const flatWords = [];
+    for (let li = 0; li < parsedLines.length; li++) {
+      const lineTokens = parsedLines[li];
+      for (let wi = 0; wi < lineTokens.length; wi++) {
+        const tok = lineTokens[wi];
+        const refWord = existingWords[flatWordIdx];
+        const fallbackStart = cueStart + (flatWordIdx * (cueDur / Math.max(1, totalWordCount)));
+        const fallbackEnd = fallbackStart + (cueDur / Math.max(1, totalWordCount));
+        const wObj = {
+          text: tok.text,
+          isKeyword: tok.isKeyword,
+          globalIdx: flatWordIdx,
+          start: (refWord && Number.isFinite(refWord.start)) ? refWord.start : fallbackStart,
+          end: (refWord && Number.isFinite(refWord.end)) ? refWord.end : fallbackEnd
+        };
+        lineTokens[wi] = wObj;
+        flatWords.push(wObj);
+        flatWordIdx++;
+      }
+    }
+
+    return { lines: parsedLines, flatWords };
+  }
+
+  const ARABIC_DIACRITICS_RE = /[\u064B-\u065F\u0670]/;
+  const ARABIC_DIACRITICS_STRIP_RE = /[\u064B-\u065F\u0670]/g;
 
   // Unicode Grapheme Cluster Splitter strictly preserving Arabic Harakat & Tashkeel
   function getGraphemeClusters(text) {
@@ -2003,19 +2517,23 @@
       ctx.clearRect(0, 0, canvasWidth, canvasHeight);
     }
 
+    const currentTimeSeconds = Number.isFinite(timeSec) ? timeSec : 0;
+    const styling = styleState || state.styling || {};
+
+    // STEP 0: Render Cinema Atmosphere Layer (Anamorphic 2.35:1 Bars + Deterministic Floating Gold Dust)
+    renderAtmosphereLayer(ctx, canvasWidth, canvasHeight, currentTimeSeconds, styling);
+
     if (!state.cues || state.cues.length === 0) {
       state.lastRenderedCaptionBox = null;
       return;
     }
 
-    const currentTimeSeconds = Number.isFinite(timeSec) ? timeSec : 0;
     const cue = state.cues.find(c => currentTimeSeconds >= c.start && currentTimeSeconds <= c.end);
     if (!cue) {
       state.lastRenderedCaptionBox = null;
       return;
     }
 
-    const styling = styleState || state.styling || {};
     const isArabic = isArabicText(cue.text) || state.language === 'ar' || (document.getElementById('spokenLangSelect') && document.getElementById('spokenLangSelect').value === 'ar') || (document.documentElement.getAttribute('lang') === 'ar');
     const isRtl = isArabic || document.documentElement.getAttribute('dir') === 'rtl';
 
@@ -2030,52 +2548,70 @@
     } else if (isArabic && fontName.includes('Plus Jakarta')) {
       fontName = "'Cairo', sans-serif";
     }
-    const fontStyle = `800 ${fontSize}px ${fontName}, -apple-system, sans-serif`;
+    const fontWeight = styling.customFontName ? 700 : getSafeCanvasFontWeight(fontName);
+    const fontStyle = `${fontWeight} ${fontSize}px ${fontName}, -apple-system, sans-serif`;
 
-    const words = cue.words && cue.words.length > 0
-      ? cue.words
-      : (cue.text ? cue.text.split(/\s+/).filter(Boolean).map(t => ({ text: t })) : []);
-    if (words.length === 0) return;
+    const { lines: parsedLines, flatWords: words } = parseCueLinesWithKeywords(cue);
+    if (words.length === 0 || parsedLines.length === 0) return;
 
     const cueDuration = Math.max(0.001, cue.end - cue.start);
     const cueElapsed = currentTimeSeconds - cue.start;
+    const cueRemaining = cue.end - currentTimeSeconds;
     const cueProgress = Math.min(1, Math.max(0, cueElapsed / cueDuration));
 
     let wordIdx = -1;
     for (let w = 0; w < words.length; w++) {
       const word = words[w];
-      const wStart = (word.start !== undefined && word.start !== null) ? word.start : (cue.start + (w * (cueDuration / words.length)));
-      const wEnd = (word.end !== undefined && word.end !== null) ? word.end : (wStart + (cueDuration / words.length));
-      if (currentTimeSeconds >= wStart && currentTimeSeconds <= wEnd) {
+      if (currentTimeSeconds >= word.start && currentTimeSeconds <= word.end) {
         wordIdx = w;
         break;
       }
     }
     if (wordIdx === -1) {
       for (let w = words.length - 1; w >= 0; w--) {
-        const word = words[w];
-        const wStart = (word.start !== undefined && word.start !== null) ? word.start : (cue.start + (w * (cueDuration / words.length)));
-        if (currentTimeSeconds >= wStart) { wordIdx = w; break; }
+        if (currentTimeSeconds >= words[w].start) { wordIdx = w; break; }
       }
     }
     if (wordIdx === -1) wordIdx = 0;
 
     const animMode = styling.animationMode || 'slide-up';
-    const isSlideUpActive = (animMode === 'slide-up') || (styling.slideUpFade && animMode !== 'none');
+    const isGoldShimmer = animMode === 'gold-shimmer';
+    const isFocusPull = animMode === 'focus-pull';
+    const isCurtainReveal = animMode === 'curtain-reveal';
+    const isSlideUpActive = (animMode === 'slide-up') || (styling.slideUpFade && animMode !== 'none' && !isFocusPull && !isCurtainReveal);
     const inSlideIntro = isSlideUpActive && cueElapsed >= 0 && cueElapsed < 0.25;
     const introStep = inSlideIntro ? Math.round(cueElapsed * 40) : -1;
 
-    const activeWordObj = words[wordIdx] || words[0];
-    const activeWStart = (activeWordObj.start !== undefined && activeWordObj.start !== null) ? activeWordObj.start : (cue.start + (wordIdx * (cueDuration / words.length)));
-    const activeWEnd = (activeWordObj.end !== undefined && activeWordObj.end !== null) ? activeWordObj.end : (activeWStart + (cueDuration / words.length));
-    const activeWProgress = Math.min(1, Math.max(0, (currentTimeSeconds - activeWStart) / Math.max(0.001, activeWEnd - activeWStart)));
+    // Focus-Pull timing: smooth blur/scale/fade entry over 280ms, cached sharp middle, gentle 180ms fade-out
+    const focusInProgress = isFocusPull ? Math.min(1, Math.max(0, cueElapsed / 0.28)) : 1;
+    const focusOutProgress = (isFocusPull && cueDuration > 0.5 && cueRemaining < 0.18)
+      ? Math.min(1, Math.max(0, cueRemaining / 0.18))
+      : 1;
+    const inFocusAnim = isFocusPull && (focusInProgress < 1 || focusOutProgress < 1);
+    const focusStep = inFocusAnim ? `${Math.round(focusInProgress * 22)}_${Math.round(focusOutProgress * 14)}` : 'sharp';
 
-    // Compute deterministic Layer B cache key
+    // Masked Curtain Reveal timing: clipped vertical rise over 340ms, cached static after
+    const curtainProgress = isCurtainReveal ? Math.min(1, Math.max(0, cueElapsed / 0.34)) : 1;
+    const curtainStep = (isCurtainReveal && curtainProgress < 1) ? Math.round(curtainProgress * 26) : -1;
+
+    // Gold Shimmer sweep phase (loops smoothly every 2.4s, quantized to 32 steps)
+    const shimmerPhase = isGoldShimmer ? ((currentTimeSeconds % 2.4) / 2.4) : 0;
+    const shimmerStep = isGoldShimmer ? Math.round(shimmerPhase * 32) : -1;
+
+    const activeWordObj = words[wordIdx] || words[0];
+    const activeWProgress = Math.min(1, Math.max(0, (currentTimeSeconds - activeWordObj.start) / Math.max(0.001, activeWordObj.end - activeWordObj.start)));
+
     let animStepKey = 'static';
     if (animMode === 'none') {
       animStepKey = `s:w${wordIdx}`;
     } else if (animMode === 'slide-up') {
       animStepKey = inSlideIntro ? `in:${introStep}:w${wordIdx}` : `st:w${wordIdx}`;
+    } else if (isGoldShimmer) {
+      animStepKey = `sh:${shimmerStep}:in:${introStep}:w${wordIdx}`;
+    } else if (isFocusPull) {
+      animStepKey = `fp:${focusStep}:w${wordIdx}`;
+    } else if (isCurtainReveal) {
+      animStepKey = `cr:${curtainStep}:w${wordIdx}`;
     } else if (animMode === 'pop') {
       animStepKey = `in:${introStep}:w${wordIdx}:p${Math.round(activeWProgress * 18)}`;
     } else if (animMode === 'karaoke-sweep') {
@@ -2089,7 +2625,12 @@
 
     const posXPct = styling.positionX !== undefined ? styling.positionX : 50;
     const posYPct = styling.positionY !== undefined ? styling.positionY : 82;
-    const styleHash = `${fontName}|${fontSize}|${posXPct}|${posYPct}|${styling.textColor}|${styling.highlightColor}|${styling.outlineWidth}|${styling.outlineColor}|${styling.glowEnabled ? 1 : 0}|${styling.glowRadius}|${styling.glowColor}|${styling.bgType}|${styling.bgColor}|${styling.bgOpacity}|${animMode}|${styling.bounceIntensity}|${isRtl ? 1 : 0}`;
+    const kwColor = styling.keywordColor || '#FBBF24';
+    const kwEmph = styling.keywordEmphasis !== false ? 1 : 0;
+    const diacOn = styling.diacriticsAccentEnabled ? 1 : 0;
+    const diacColor = styling.diacriticsAccentColor || '#F59E0B';
+
+    const styleHash = `${fontName}|${fontWeight}|${fontSize}|${posXPct}|${posYPct}|${styling.textColor}|${styling.highlightColor}|${kwColor}|${kwEmph}|${diacOn}|${diacColor}|${styling.outlineWidth}|${styling.outlineColor}|${styling.glowEnabled ? 1 : 0}|${styling.glowRadius}|${styling.glowColor}|${styling.bgType}|${styling.bgColor}|${styling.bgOpacity}|${animMode}|${styling.bounceIntensity}|${isRtl ? 1 : 0}`;
     const renderKey = `${cue.id}|${cue.start}|${cue.end}|${cue.text}|${canvasWidth}x${canvasHeight}|${styleHash}|${animStepKey}`;
 
     // LAYER B CACHE HIT: Single GPU blit (< 0.3ms!) — zero text shaping, zero shadowBlur!
@@ -2108,33 +2649,57 @@
       return;
     }
 
-    // CACHE MISS: Rasterize inside cropped caption sub-canvas
+    // CACHE MISS: Measure multiline tokens and rasterize inside cropped caption sub-canvas
     ctx.font = fontStyle;
     const spaceWidth = Math.max(ctx.measureText(' ').width, Math.round(fontSize * (isRtl ? 0.42 : 0.28)));
-    const wordWidths = words.map(w => {
-      const m = ctx.measureText(w.text);
-      let wWidth = m.width;
-      if (isRtl) {
-        const diacritics = (w.text.match(/[\u064B-\u065F\u0670\u0640]/g) || []).length;
-        if (diacritics > 0) {
-          const bboxWidth = (m.actualBoundingBoxRight !== undefined && m.actualBoundingBoxLeft !== undefined)
-            ? (m.actualBoundingBoxRight + m.actualBoundingBoxLeft)
-            : wWidth;
-          wWidth = Math.max(wWidth, bboxWidth) + Math.min(Math.round(fontSize * 0.12), diacritics * 3);
+    const lineMetrics = parsedLines.map(lineWords => {
+      const widths = lineWords.map(w => {
+        const m = ctx.measureText(w.text);
+        let wWidth = m.width;
+        if (isRtl) {
+          const diacritics = (w.text.match(/[\u064B-\u065F\u0670\u0640]/g) || []).length;
+          if (diacritics > 0) {
+            const bboxWidth = (m.actualBoundingBoxRight !== undefined && m.actualBoundingBoxLeft !== undefined)
+              ? (m.actualBoundingBoxRight + m.actualBoundingBoxLeft)
+              : wWidth;
+            wWidth = Math.max(wWidth, bboxWidth) + Math.min(Math.round(fontSize * 0.12), diacritics * 3);
+          }
         }
-      }
-      return wWidth;
+        if (w.isKeyword && kwEmph) wWidth *= 1.07;
+        return wWidth;
+      });
+      const totalW = widths.reduce((a, b) => a + b, 0) + (spaceWidth * Math.max(0, lineWords.length - 1));
+      return { words: lineWords, widths, totalW };
     });
 
-    const totalTextWidth = wordWidths.reduce((a, b) => a + b, 0) + (spaceWidth * (words.length - 1));
+    const maxLineWidth = Math.max(...lineMetrics.map(lm => lm.totalW), 1);
+    const lineHeightPx = Math.round(fontSize * (isRtl ? 1.52 : 1.32));
+    const totalTextBlockH = parsedLines.length > 1
+      ? (fontSize + (parsedLines.length - 1) * lineHeightPx)
+      : fontSize;
 
     let lineAlpha = 1.0;
     let lineOffsetY = 0;
+    let focusBlurPx = 0;
+    let focusScale = 1.0;
+
     if (inSlideIntro) {
       const t = Math.min(1, Math.max(0, cueElapsed / 0.25));
       const easeOut = 1 - Math.pow(1 - t, 3);
       lineAlpha = easeOut;
       lineOffsetY = (1 - easeOut) * (12 * (canvasHeight / 720));
+    }
+    if (isFocusPull) {
+      const easeIn = 1 - Math.pow(1 - focusInProgress, 3);
+      lineAlpha = easeIn * focusOutProgress;
+      focusBlurPx = (1 - easeIn) * (10 * (canvasHeight / 720));
+      focusScale = 1.0 + (1 - easeIn) * 0.045;
+    }
+    let curtainRevealY = 0;
+    if (isCurtainReveal && curtainProgress < 1) {
+      const easeCurtain = 1 - Math.pow(1 - curtainProgress, 3);
+      curtainRevealY = (1 - easeCurtain) * (totalTextBlockH + fontSize * 0.6);
+      lineAlpha = Math.min(1, curtainProgress * 3.5);
     }
 
     const anchorCenterX = (posXPct / 100) * canvasWidth;
@@ -2143,21 +2708,22 @@
 
     const padX = Math.round(fontSize * (styling.bgType === 'ornate-gold' ? 0.72 : 0.48));
     const padY = isRtl ? Math.round(fontSize * (styling.bgType === 'ornate-gold' ? 0.68 : 0.55)) : Math.round(fontSize * 0.42);
-    const bgWidth = totalTextWidth + (padX * 2);
-    const bgHeight = fontSize + (padY * 2);
+    const bgWidth = maxLineWidth + (padX * 2);
+    const bgHeight = totalTextBlockH + (padY * 2);
     const clampedCenterX = Math.max(bgWidth / 2 + 8, Math.min(canvasWidth - bgWidth / 2 - 8, anchorCenterX));
-    const startX = clampedCenterX - (totalTextWidth / 2);
-    const bgX = startX - padX;
+    const blockStartX = clampedCenterX - (maxLineWidth / 2);
+    const bgX = blockStartX - padX;
     const bgY = effectivePosY - (bgHeight / 2);
 
     const bounceIntensity = styling.bounceIntensity || 1.15;
     const bounceMargin = Math.round(fontSize * (bounceIntensity - 1.0) * 1.5) + 18;
     const glowRadius = (styling.glowEnabled && styling.glowRadius > 0) ? styling.glowRadius : 0;
     const outlineW = (styling.outlineWidth || 0) * 2;
-    const margin = Math.ceil(Math.max(padX + 24, glowRadius * 2 + outlineW + bounceMargin + 26));
+    const blurPad = Math.ceil(focusBlurPx * 2.5);
+    const margin = Math.ceil(Math.max(padX + 24, glowRadius * 2 + outlineW + bounceMargin + blurPad + 26));
 
-    const boxLeft = Math.max(0, Math.floor(startX - padX - margin));
-    const boxRight = Math.min(canvasWidth, Math.ceil(startX + totalTextWidth + padX + margin));
+    const boxLeft = Math.max(0, Math.floor(blockStartX - padX - margin));
+    const boxRight = Math.min(canvasWidth, Math.ceil(blockStartX + maxLineWidth + padX + margin));
     const boxTop = Math.max(0, Math.floor(posY - (bgHeight / 2) - margin));
     const boxBottom = Math.min(canvasHeight, Math.ceil(posY + lineOffsetY + (bgHeight / 2) + margin));
     const boxW = Math.max(1, boxRight - boxLeft);
@@ -2167,13 +2733,26 @@
     subCtx.setTransform(1, 0, 0, 1, 0, 0);
     subCtx.clearRect(0, 0, boxW, boxH);
 
+    let textTargetCtx = subCtx;
+    let shimmerScratch = null;
+    if (isGoldShimmer) {
+      shimmerScratch = getShimmerScratchCanvas(boxW, boxH);
+      shimmerScratch.ctx.setTransform(1, 0, 0, 1, 0, 0);
+      shimmerScratch.ctx.clearRect(0, 0, boxW, boxH);
+      textTargetCtx = shimmerScratch.ctx;
+    }
+
     subCtx.save();
     try {
       subCtx.translate(-boxLeft, -boxTop);
-      subCtx.font = fontStyle;
-      subCtx.textBaseline = 'middle';
-      subCtx.direction = isRtl ? 'rtl' : 'ltr';
-      subCtx.textAlign = 'center';
+      if (focusScale !== 1.0) {
+        subCtx.translate(clampedCenterX, effectivePosY);
+        subCtx.scale(focusScale, focusScale);
+        subCtx.translate(-clampedCenterX, -effectivePosY);
+      }
+      if (focusBlurPx > 0.15) {
+        subCtx.filter = `blur(${focusBlurPx.toFixed(1)}px)`;
+      }
 
       // LAYER A: Composite pre-cached static frame / ornament background in < 0.1ms
       const effectiveBgType = animMode === 'glass-pill' ? 'glass-box' : (styling.bgType || 'none');
@@ -2193,172 +2772,235 @@
         subCtx.restore();
       }
 
+      textTargetCtx.save();
+      if (isGoldShimmer) {
+        textTargetCtx.translate(-boxLeft, -boxTop);
+      }
+
+      // Masked Curtain Reveal: clip strictly to caption text bounds
+      if (isCurtainReveal && curtainProgress < 1) {
+        textTargetCtx.beginPath();
+        textTargetCtx.rect(bgX - 24, effectivePosY - (totalTextBlockH / 2) - fontSize * 0.45, bgWidth + 48, totalTextBlockH + fontSize * 0.9);
+        textTargetCtx.clip();
+      }
+
+      textTargetCtx.font = fontStyle;
+      textTargetCtx.textBaseline = 'middle';
+      textTargetCtx.direction = isRtl ? 'rtl' : 'ltr';
+      textTargetCtx.textAlign = 'center';
+      textTargetCtx.globalAlpha = lineAlpha;
+
       const isTypewriter = animMode === 'typewriter';
       const isWordPop = animMode === 'pop';
       const isKaraokeSweep = animMode === 'karaoke-sweep';
       const isExtrusion = animMode === 'extrusion';
 
-      const wordClusters = words.map(w => getGraphemeClusters(w.text));
-      const totalCueClusters = wordClusters.reduce((sum, cl) => sum + cl.length, 0);
+      const allWordClusters = words.map(w => getGraphemeClusters(w.text));
+      const totalCueClusters = allWordClusters.reduce((sum, cl) => sum + cl.length, 0);
       const targetTypewriterClusters = Math.floor(cueProgress * totalCueClusters);
       let cumulativeClusterCount = 0;
       let activeCaretPos = null;
+      let activeCaretY = effectivePosY;
 
-      subCtx.save();
-      subCtx.globalAlpha = lineAlpha;
-      let currentEdge = isRtl ? (startX + totalTextWidth) : startX;
+      const firstLineCenterY = effectivePosY - ((parsedLines.length - 1) * lineHeightPx) / 2 + curtainRevealY;
 
-      for (let i = 0; i < words.length; i++) {
-        const w = words[i];
-        const wWidth = wordWidths[i];
-        const clusters = wordClusters[i];
-        const isWordActive = (i === wordIdx);
+      for (let li = 0; li < lineMetrics.length; li++) {
+        const lm = lineMetrics[li];
+        const lineCenterY = firstLineCenterY + (li * lineHeightPx);
+        const lineStartX = clampedCenterX - (lm.totalW / 2);
+        let currentEdge = isRtl ? (lineStartX + lm.totalW) : lineStartX;
 
-        const wStart = (w.start !== undefined && w.start !== null) ? w.start : (cue.start + (i * (cueDuration / Math.max(1, words.length))));
-        const wEnd = (w.end !== undefined && w.end !== null) ? w.end : (wStart + (cueDuration / Math.max(1, words.length)));
-        const wordProgress = Math.min(1, Math.max(0, (currentTimeSeconds - wStart) / Math.max(0.001, wEnd - wStart)));
+        for (let wi = 0; wi < lm.words.length; wi++) {
+          const w = lm.words[wi];
+          const i = w.globalIdx;
+          const wWidth = lm.widths[wi];
+          const clusters = allWordClusters[i];
+          const isWordActive = (i === wordIdx);
 
-        const wordCenterX = isRtl ? (currentEdge - (wWidth / 2)) : (currentEdge + (wWidth / 2));
+          const wordProgress = Math.min(1, Math.max(0, (currentTimeSeconds - w.start) / Math.max(0.001, w.end - w.start)));
+          const wordCenterX = isRtl ? (currentEdge - (wWidth / 2)) : (currentEdge + (wWidth / 2));
 
-        let drawText = w.text;
-        let isVisible = true;
-        if (isTypewriter) {
-          let revealedClustersCount = 0;
-          const hasWordTimings = w.start !== undefined && w.end !== undefined && w.end > w.start;
-          if (hasWordTimings) {
-            if (currentTimeSeconds < wStart) revealedClustersCount = 0;
-            else if (currentTimeSeconds >= wEnd) revealedClustersCount = clusters.length;
-            else revealedClustersCount = Math.min(clusters.length, Math.max(1, Math.floor(wordProgress * clusters.length)));
-          } else {
-            const wordStartCluster = cumulativeClusterCount;
-            const wordEndCluster = cumulativeClusterCount + clusters.length;
-            if (targetTypewriterClusters >= wordEndCluster) revealedClustersCount = clusters.length;
-            else if (targetTypewriterClusters <= wordStartCluster) revealedClustersCount = 0;
-            else revealedClustersCount = Math.max(0, targetTypewriterClusters - wordStartCluster);
-          }
-          cumulativeClusterCount += clusters.length;
+          let drawText = w.text;
+          let isVisible = true;
+          if (isTypewriter) {
+            let revealedClustersCount = 0;
+            const hasWordTimings = w.start !== undefined && w.end !== undefined && w.end > w.start;
+            if (hasWordTimings) {
+              if (currentTimeSeconds < wStartSafe(w)) revealedClustersCount = 0;
+              else if (currentTimeSeconds >= w.end) revealedClustersCount = clusters.length;
+              else revealedClustersCount = Math.min(clusters.length, Math.max(1, Math.floor(wordProgress * clusters.length)));
+            } else {
+              const wordStartCluster = cumulativeClusterCount;
+              const wordEndCluster = cumulativeClusterCount + clusters.length;
+              if (targetTypewriterClusters >= wordEndCluster) revealedClustersCount = clusters.length;
+              else if (targetTypewriterClusters <= wordStartCluster) revealedClustersCount = 0;
+              else revealedClustersCount = Math.max(0, targetTypewriterClusters - wordStartCluster);
+            }
+            cumulativeClusterCount += clusters.length;
 
-          if (revealedClustersCount === 0) isVisible = false;
-          else drawText = clusters.slice(0, revealedClustersCount).join('');
+            if (revealedClustersCount === 0) isVisible = false;
+            else drawText = clusters.slice(0, revealedClustersCount).join('');
 
-          if (isVisible && activeCaretPos === null && (revealedClustersCount < clusters.length || i === words.length - 1 || currentTimeSeconds < wEnd)) {
-            subCtx.font = fontStyle;
-            const drawnWidth = subCtx.measureText(drawText).width;
-            activeCaretPos = isRtl ? (currentEdge - drawnWidth) : (currentEdge + drawnWidth);
-          }
-        }
-
-        if (isVisible) {
-          subCtx.save();
-          let scale = 1.0;
-          if ((isWordPop || (styling.wordBounce && animMode !== 'typewriter' && animMode !== 'none')) && isWordActive) {
-            if (wordProgress >= 0 && wordProgress <= 1.0) {
-              scale = 1.0 + (bounceIntensity - 1.0) * Math.sin(wordProgress * Math.PI);
+            if (isVisible && activeCaretPos === null && (revealedClustersCount < clusters.length || i === words.length - 1 || currentTimeSeconds < w.end)) {
+              textTargetCtx.font = fontStyle;
+              const drawnWidth = textTargetCtx.measureText(drawText).width;
+              activeCaretPos = isRtl ? (currentEdge - drawnWidth) : (currentEdge + drawnWidth);
+              activeCaretY = lineCenterY;
             }
           }
-          if (scale !== 1.0) {
-            subCtx.translate(wordCenterX, effectivePosY);
-            subCtx.scale(scale, scale);
-            subCtx.translate(-wordCenterX, -effectivePosY);
-          }
 
-          subCtx.direction = isRtl ? 'rtl' : 'ltr';
-          subCtx.textAlign = 'center';
-          subCtx.textBaseline = 'middle';
-
-          let fillStyle = isWordActive ? (styling.highlightColor || '#fde047') : (styling.textColor || '#fffdf5');
-          if (isKaraokeSweep) {
-            if (i < wordIdx) fillStyle = styling.highlightColor || '#fde047';
-            else if (i > wordIdx) fillStyle = styling.textColor || '#fffdf5';
-            else {
-              const wordLeft = wordCenterX - (wWidth / 2);
-              const wordRight = wordCenterX + (wWidth / 2);
-              if (Math.abs(wordRight - wordLeft) > 1) {
-                const grad = isRtl
-                  ? subCtx.createLinearGradient(wordRight, 0, wordLeft, 0)
-                  : subCtx.createLinearGradient(wordLeft, 0, wordRight, 0);
-                const p0 = Math.max(0, Math.min(1, wordProgress - 0.05));
-                const p1 = Math.min(1, Math.max(p0, wordProgress + 0.05));
-                grad.addColorStop(0, styling.highlightColor || '#fde047');
-                grad.addColorStop(p0, styling.highlightColor || '#fde047');
-                grad.addColorStop(p1, styling.textColor || '#fffdf5');
-                grad.addColorStop(1, styling.textColor || '#fffdf5');
-                fillStyle = grad;
+          if (isVisible) {
+            textTargetCtx.save();
+            let scale = (w.isKeyword && kwEmph) ? 1.10 : 1.0;
+            if ((isWordPop || (styling.wordBounce && animMode !== 'typewriter' && animMode !== 'none' && !isFocusPull && !isCurtainReveal)) && isWordActive) {
+              if (wordProgress >= 0 && wordProgress <= 1.0) {
+                scale *= (1.0 + (bounceIntensity - 1.0) * Math.sin(wordProgress * Math.PI));
               }
             }
-          }
-
-          if (styling.glowEnabled && styling.glowRadius > 0) {
-            subCtx.shadowColor = (isWordActive && isKaraokeSweep)
-              ? (styling.highlightColor || styling.glowColor || '#d97706')
-              : (styling.glowColor || '#d97706');
-            subCtx.shadowBlur = isWordActive ? styling.glowRadius * 1.2 : styling.glowRadius;
-            subCtx.shadowOffsetX = 0;
-            subCtx.shadowOffsetY = 0;
-          } else {
-            subCtx.shadowBlur = 0;
-            subCtx.shadowColor = 'transparent';
-          }
-
-          if (isExtrusion) {
-            const extrusionColor = styling.outlineColor || '#000000';
-            for (let el = 4; el >= 1; el--) {
-              subCtx.save();
-              subCtx.globalAlpha = lineAlpha * (0.18 + el * 0.06);
-              subCtx.fillStyle = extrusionColor;
-              subCtx.shadowBlur = 0;
-              subCtx.shadowColor = 'transparent';
-              subCtx.fillText(drawText, wordCenterX + el, effectivePosY + el);
-              subCtx.restore();
+            if (scale !== 1.0) {
+              textTargetCtx.translate(wordCenterX, lineCenterY);
+              textTargetCtx.scale(scale, scale);
+              textTargetCtx.translate(-wordCenterX, -lineCenterY);
             }
+
+            textTargetCtx.direction = isRtl ? 'rtl' : 'ltr';
+            textTargetCtx.textAlign = 'center';
+            textTargetCtx.textBaseline = 'middle';
+
+            let fillStyle = w.isKeyword
+              ? kwColor
+              : (isWordActive ? (styling.highlightColor || '#fde047') : (styling.textColor || '#fffdf5'));
+
+            if (isKaraokeSweep && !w.isKeyword) {
+              if (i < wordIdx) fillStyle = styling.highlightColor || '#fde047';
+              else if (i > wordIdx) fillStyle = styling.textColor || '#fffdf5';
+              else {
+                const wordLeft = wordCenterX - (wWidth / 2);
+                const wordRight = wordCenterX + (wWidth / 2);
+                if (Math.abs(wordRight - wordLeft) > 1) {
+                  const grad = isRtl
+                    ? textTargetCtx.createLinearGradient(wordRight, 0, wordLeft, 0)
+                    : textTargetCtx.createLinearGradient(wordLeft, 0, wordRight, 0);
+                  const p0 = Math.max(0, Math.min(1, wordProgress - 0.05));
+                  const p1 = Math.min(1, Math.max(p0, wordProgress + 0.05));
+                  grad.addColorStop(0, styling.highlightColor || '#fde047');
+                  grad.addColorStop(p0, styling.highlightColor || '#fde047');
+                  grad.addColorStop(p1, styling.textColor || '#fffdf5');
+                  grad.addColorStop(1, styling.textColor || '#fffdf5');
+                  fillStyle = grad;
+                }
+              }
+            }
+
+            if (styling.glowEnabled && styling.glowRadius > 0) {
+              textTargetCtx.shadowColor = w.isKeyword
+                ? kwColor
+                : ((isWordActive && isKaraokeSweep) ? (styling.highlightColor || styling.glowColor || '#d97706') : (styling.glowColor || '#d97706'));
+              textTargetCtx.shadowBlur = (isWordActive || w.isKeyword) ? styling.glowRadius * 1.2 : styling.glowRadius;
+              textTargetCtx.shadowOffsetX = 0;
+              textTargetCtx.shadowOffsetY = 0;
+            } else {
+              textTargetCtx.shadowBlur = 0;
+              textTargetCtx.shadowColor = 'transparent';
+            }
+
+            if (isExtrusion) {
+              const extrusionColor = styling.outlineColor || '#000000';
+              for (let el = 4; el >= 1; el--) {
+                textTargetCtx.save();
+                textTargetCtx.globalAlpha = lineAlpha * (0.18 + el * 0.06);
+                textTargetCtx.fillStyle = extrusionColor;
+                textTargetCtx.shadowBlur = 0;
+                textTargetCtx.shadowColor = 'transparent';
+                textTargetCtx.fillText(drawText, wordCenterX + el, lineCenterY + el);
+                textTargetCtx.restore();
+              }
+            }
+
+            if (styling.outlineWidth > 0 && !isExtrusion) {
+              textTargetCtx.strokeStyle = styling.outlineColor || '#000000';
+              textTargetCtx.lineWidth = styling.outlineWidth * 2;
+              textTargetCtx.lineJoin = 'round';
+              textTargetCtx.lineCap = 'round';
+              textTargetCtx.miterLimit = 2;
+              textTargetCtx.strokeText(drawText, wordCenterX, lineCenterY);
+            } else if (styling.outlineWidth > 0 && isExtrusion) {
+              textTargetCtx.strokeStyle = styling.outlineColor || '#000000';
+              textTargetCtx.lineWidth = Math.max(1, styling.outlineWidth * 0.75);
+              textTargetCtx.lineJoin = 'round';
+              textTargetCtx.strokeText(drawText, wordCenterX, lineCenterY);
+            }
+
+            // Independent Arabic Diacritics Accent (Ligature-Safe 2-Pass Composite)
+            if (diacOn && ARABIC_DIACRITICS_RE.test(drawText)) {
+              textTargetCtx.fillStyle = diacColor;
+              textTargetCtx.fillText(drawText, wordCenterX, lineCenterY);
+              const baseOnly = drawText.replace(ARABIC_DIACRITICS_STRIP_RE, '');
+              textTargetCtx.shadowBlur = 0;
+              textTargetCtx.shadowColor = 'transparent';
+              textTargetCtx.fillStyle = fillStyle;
+              textTargetCtx.fillText(baseOnly, wordCenterX, lineCenterY);
+            } else {
+              textTargetCtx.fillStyle = fillStyle;
+              textTargetCtx.fillText(drawText, wordCenterX, lineCenterY);
+            }
+
+            textTargetCtx.restore();
           }
 
-          if (styling.outlineWidth > 0 && !isExtrusion) {
-            subCtx.strokeStyle = styling.outlineColor || '#000000';
-            subCtx.lineWidth = styling.outlineWidth * 2;
-            subCtx.lineJoin = 'round';
-            subCtx.lineCap = 'round';
-            subCtx.miterLimit = 2;
-            subCtx.strokeText(drawText, wordCenterX, effectivePosY);
-          } else if (styling.outlineWidth > 0 && isExtrusion) {
-            subCtx.strokeStyle = styling.outlineColor || '#000000';
-            subCtx.lineWidth = Math.max(1, styling.outlineWidth * 0.75);
-            subCtx.lineJoin = 'round';
-            subCtx.strokeText(drawText, wordCenterX, effectivePosY);
-          }
-
-          subCtx.fillStyle = fillStyle;
-          subCtx.fillText(drawText, wordCenterX, effectivePosY);
-          subCtx.restore();
+          currentEdge += isRtl ? -(wWidth + spaceWidth) : (wWidth + spaceWidth);
         }
-
-        currentEdge += isRtl ? -(wWidth + spaceWidth) : (wWidth + spaceWidth);
       }
 
       if (isTypewriter && styling.typewriterCursor) {
         if (activeCaretPos === null) {
           activeCaretPos = isRtl
-            ? (cueProgress >= 1 ? (startX - 6) : (startX + totalTextWidth))
-            : (cueProgress >= 1 ? (startX + totalTextWidth + 6) : startX);
+            ? (cueProgress >= 1 ? (blockStartX - 6) : (blockStartX + maxLineWidth))
+            : (cueProgress >= 1 ? (blockStartX + maxLineWidth + 6) : blockStartX);
         }
         const caretAlpha = Math.max(0.12, 0.5 + 0.5 * Math.sin(currentTimeSeconds * Math.PI * 4));
-        subCtx.save();
-        subCtx.globalAlpha = lineAlpha * caretAlpha;
-        subCtx.fillStyle = styling.highlightColor || '#38bdf8';
+        textTargetCtx.save();
+        textTargetCtx.globalAlpha = lineAlpha * caretAlpha;
+        textTargetCtx.fillStyle = styling.highlightColor || '#38bdf8';
         const caretW = Math.max(2.5, Math.round(fontSize * 0.08));
         const caretH = Math.round(fontSize * 0.90);
-        const caretY = effectivePosY - (caretH / 2);
-        if (typeof subCtx.roundRect === 'function') {
-          subCtx.beginPath();
-          subCtx.roundRect(activeCaretPos - (caretW / 2), caretY, caretW, caretH, caretW / 2);
-          subCtx.fill();
+        const caretY = activeCaretY - (caretH / 2);
+        if (typeof textTargetCtx.roundRect === 'function') {
+          textTargetCtx.beginPath();
+          textTargetCtx.roundRect(activeCaretPos - (caretW / 2), caretY, caretW, caretH, caretW / 2);
+          textTargetCtx.fill();
         } else {
-          subCtx.fillRect(activeCaretPos - (caretW / 2), caretY, caretW, caretH);
+          textTargetCtx.fillRect(activeCaretPos - (caretW / 2), caretY, caretW, caretH);
         }
-        subCtx.restore();
+        textTargetCtx.restore();
       }
 
-      subCtx.restore();
+      textTargetCtx.restore();
+
+      // Gold / Metallic Shimmer Sweep: composite angled specular light glint strictly across text pixels via source-atop
+      if (isGoldShimmer && shimmerScratch) {
+        const sctx = shimmerScratch.ctx;
+        const sweepStart = -boxW * 0.35;
+        const sweepSpan = boxW * 1.70;
+        const bandCenterX = sweepStart + shimmerPhase * sweepSpan;
+        const bandW = Math.max(54, boxW * 0.22);
+
+        sctx.save();
+        sctx.globalCompositeOperation = 'source-atop';
+        const g = sctx.createLinearGradient(bandCenterX - bandW, 0, bandCenterX + bandW, boxH * 0.55);
+        g.addColorStop(0.00, 'rgba(255, 245, 190, 0)');
+        g.addColorStop(0.32, 'rgba(251, 191, 36, 0.45)');
+        g.addColorStop(0.50, 'rgba(255, 253, 240, 0.92)');
+        g.addColorStop(0.68, 'rgba(251, 191, 36, 0.45)');
+        g.addColorStop(1.00, 'rgba(255, 245, 190, 0)');
+        sctx.fillStyle = g;
+        sctx.fillRect(0, 0, boxW, boxH);
+        sctx.restore();
+
+        subCtx.drawImage(shimmerScratch.canvas, 0, 0, boxW, boxH, boxLeft, boxTop, boxW, boxH);
+      }
+
+      subCtx.filter = 'none';
     } finally {
       subCtx.restore();
     }
@@ -2383,7 +3025,11 @@
     ctx.drawImage(subCanvas, 0, 0, boxW, boxH, boxLeft, boxTop, boxW, boxH);
   }
 
-  // Live preview stage composite: color grading overlay + 2-layer cached captions + watermark
+  function wStartSafe(w) {
+    return (w && Number.isFinite(w.start)) ? w.start : 0;
+  }
+
+  // Live preview stage composite: color grading overlay + atmosphere + 2-layer cached captions + interactive watermark
   function renderCaptionsOnContext(ctx, canvasWidth, canvasHeight, currentTimeSeconds, clearBeforeDraw = true) {
     if (!ctx || !canvasWidth || !canvasHeight) return;
     if (clearBeforeDraw) {
@@ -2392,7 +3038,8 @@
     applyColorGradingOverlay(ctx, canvasWidth, canvasHeight, state.colorGrade);
     const captionTimeSec = getEffectiveCaptionTimeSec(currentTimeSeconds);
     renderCaptionsAtTime(ctx, canvasWidth, canvasHeight, captionTimeSec, state.styling, false);
-    renderWatermarkOverlay(ctx, canvasWidth, canvasHeight, state.watermark);
+    const showLogoHandles = !!(state.logoHovered || state.logoSelected);
+    renderWatermarkOverlay(ctx, canvasWidth, canvasHeight, state.watermark, showLogoHandles);
   }
 
   const renderCaptionsOnCanvas = renderCaptionsOnContext;
@@ -2691,6 +3338,23 @@
     if (bgOpacitySlider) {
       state.styling.bgOpacity = parseFloat(bgOpacitySlider.value);
     }
+
+    const kwColor = document.getElementById('keywordColorPicker');
+    if (kwColor && kwColor.value) state.styling.keywordColor = kwColor.value;
+    const kwEmph = document.getElementById('toggleKeywordEmphasis');
+    if (kwEmph) state.styling.keywordEmphasis = !!kwEmph.checked;
+
+    const diacToggle = document.getElementById('toggleDiacriticsAccent');
+    if (diacToggle) state.styling.diacriticsAccentEnabled = !!diacToggle.checked;
+    const diacColor = document.getElementById('diacriticsColorPicker');
+    if (diacColor && diacColor.value) state.styling.diacriticsAccentColor = diacColor.value;
+
+    const barsToggle = document.getElementById('toggleCinemaBars');
+    if (barsToggle) state.styling.cinemaBarsEnabled = !!barsToggle.checked;
+    const barsSlider = document.getElementById('cinemaBarsSlider');
+    if (barsSlider) state.styling.cinemaBarsHeight = parseFloat(barsSlider.value) || 0;
+    const dustToggle = document.getElementById('toggleGoldDust');
+    if (dustToggle) state.styling.goldDustEnabled = !!dustToggle.checked;
 
     return state.styling;
   }
@@ -3260,12 +3924,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     showToast(toastMessage || getTranslation('exportComplete'), false);
   }
 
-  async function waitForFontsReady(timeoutMs = 1500) {
-    if (!document.fonts || !document.fonts.ready) return;
+  async function waitForFontsReady(timeoutMs = 2000) {
+    if (!document.fonts) return;
     let timerId = null;
     try {
+      const activeFont = (state.styling && !state.styling.customFontName) ? state.styling.fontFamily : null;
       await Promise.race([
-        document.fonts.ready,
+        Promise.all([
+          activeFont ? ensureBuiltInArabicFontLoaded(activeFont) : Promise.resolve(),
+          document.fonts.ready || Promise.resolve()
+        ]),
         new Promise(resolve => { timerId = setTimeout(resolve, timeoutMs); })
       ]);
     } catch (e) {
@@ -5025,7 +5693,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       }
     });
 
-    if (currentLang === 'ar' && !state.styling.customFontName) {
+    if (currentLang === 'ar' && !state.styling.customFontName && !findArabicBankEntry(state.styling.fontFamily)) {
       state.styling.fontFamily = "'Cairo', sans-serif";
       const fontSelect = document.getElementById('fontFamilySelect');
       if (fontSelect) fontSelect.value = "'Cairo', sans-serif";
@@ -5122,12 +5790,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
           </div>
         </div>
         <div class="cue-text-input-wrap">
-          <input type="text" class="cue-text-input" value="${cue.text.replace(/"/g, '&quot;')}" />
+          <textarea class="cue-text-input" dir="auto" rows="${(cue.text || '').includes('\n') ? 2 : 1}" aria-label="Edit caption text"></textarea>
         </div>
       `;
 
       // Event Listeners on Cue Item
       const input = item.querySelector('.cue-text-input');
+      input.value = cue.text || '';
       let initialVal = cue.text;
       input.addEventListener('focus', () => { initialVal = cue.text; });
       input.addEventListener('blur', () => {
@@ -5525,6 +6194,38 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     setChk('toggleSlideUp', st.slideUpFade);
     setVal('bounceIntensitySlider', st.bounceIntensity);
     setTxt('bounceIntensityValue', (st.bounceIntensity || 1.15).toFixed(2) + 'x');
+    setVal('keywordColorPicker', st.keywordColor || '#FBBF24');
+    setChk('toggleKeywordEmphasis', st.keywordEmphasis !== false);
+    setChk('toggleDiacriticsAccent', !!st.diacriticsAccentEnabled);
+    setVal('diacriticsColorPicker', st.diacriticsAccentColor || '#F59E0B');
+    setChk('toggleCinemaBars', !!st.cinemaBarsEnabled);
+    setVal('cinemaBarsSlider', st.cinemaBarsHeight !== undefined ? st.cinemaBarsHeight : 9);
+    setTxt('cinemaBarsVal', (st.cinemaBarsHeight !== undefined ? st.cinemaBarsHeight : 9) + '%');
+    setChk('toggleGoldDust', !!st.goldDustEnabled);
+
+    // Sync active swatch highlight inside 16-font Arabic bank
+    document.querySelectorAll('.font-swatch-btn').forEach(btn => {
+      btn.classList.toggle('active', !st.customFontName && btn.dataset.fontCss === st.fontFamily);
+    });
+
+    const wm = state.watermark || {};
+    const lxPct = Math.round((wm.logoX !== undefined ? wm.logoX : 0.90) * 1000) / 10;
+    const lyPct = Math.round((wm.logoY !== undefined ? wm.logoY : 0.14) * 1000) / 10;
+    const lScalePct = Math.round((wm.logoScale !== undefined ? wm.logoScale : ((wm.sizePercent || 12) / 100)) * 1000) / 10;
+    setVal('logoPosXSlider', lxPct); setTxt('logoPosXVal', Math.round(lxPct) + '%');
+    setVal('logoPosYSlider', lyPct); setTxt('logoPosYVal', Math.round(lyPct) + '%');
+    setVal('watermarkSizeSlider', lScalePct); setTxt('watermarkSizeVal', lScalePct + '%');
+    setVal('watermarkOpacitySlider', wm.opacity !== undefined ? wm.opacity : 0.85);
+    setTxt('watermarkOpacityVal', Math.round((wm.opacity !== undefined ? wm.opacity : 0.85) * 100) + '%');
+    setVal('logoRotationSlider', wm.logoRotation || 0); setTxt('logoRotationVal', (wm.logoRotation || 0) + '°');
+    setVal('logoShadowBlurSlider', wm.logoShadowBlur || 0); setTxt('logoShadowBlurVal', (wm.logoShadowBlur || 0) + 'px');
+    setVal('logoShadowColorPicker', wm.logoShadowColor || '#000000');
+    setChk('toggleLockLogo', !!wm.locked);
+    setChk('toggleLogoSnap', wm.snapEnabled !== false);
+    setVal('watermarkCornerSelect', wm.corner || 'top-right');
+    document.querySelectorAll('[data-logo-corner]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.logoCorner === (wm.corner || 'top-right'));
+    });
 
     const cg = state.colorGrade;
     setVal('cgBrightness', cg.brightness); setTxt('cgBrightnessVal', cg.brightness + '%');
@@ -5854,13 +6555,38 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       bgOpacity: 0.60,
       positionX: 50,
       positionY: 82,
-      textAlign: 'center'
+      textAlign: 'center',
+      keywordColor: '#FBBF24',
+      keywordEmphasis: true,
+      diacriticsAccentEnabled: false,
+      diacriticsAccentColor: '#F59E0B',
+      cinemaBarsEnabled: false,
+      cinemaBarsHeight: 9,
+      goldDustEnabled: false
     };
     state.colorGrade = Object.assign({ preset: 'original' }, COLOR_PRESETS.original);
     if (state.watermark.imageBitmap && typeof state.watermark.imageBitmap.close === 'function') {
       try { state.watermark.imageBitmap.close(); } catch (e) { }
     }
-    state.watermark = { imageBitmap: null, imageEl: null, fileName: '', corner: 'top-right', sizePercent: 12, opacity: 0.85 };
+    state.watermark = {
+      imageBitmap: null,
+      imageEl: null,
+      fileName: '',
+      corner: 'top-right',
+      sizePercent: 12,
+      logoX: 0.90,
+      logoY: 0.14,
+      logoScale: 0.12,
+      opacity: 0.85,
+      logoRotation: 0,
+      logoShadowBlur: 0,
+      logoShadowColor: '#000000',
+      locked: false,
+      snapEnabled: true
+    };
+    state.lastRenderedLogoBox = null;
+    state.logoHovered = false;
+    state.logoSelected = false;
     const wmReadout = document.getElementById('watermarkFileReadout');
     if (wmReadout) wmReadout.style.display = 'none';
     const wmRemove = document.getElementById('btnRemoveWatermark');
@@ -6074,6 +6800,34 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     if (playBtn) playBtn.addEventListener('click', togglePlayPause);
     if (back5Btn && vid) back5Btn.addEventListener('click', () => { vid.currentTime = Math.max(0, vid.currentTime - 5); updateTransportUI(); });
     if (fwd5Btn && vid) fwd5Btn.addEventListener('click', () => { vid.currentTime = Math.min(vid.duration || state.videoDuration || 0, vid.currentTime + 5); updateTransportUI(); });
+
+    // Prev Cue / Next Cue Transport Jump Buttons
+    const prevCueBtn = document.getElementById('btnPrevCue');
+    const nextCueBtn = document.getElementById('btnNextCue');
+    const jumpToCue = (dir) => {
+      if (!vid || !state.cues || state.cues.length === 0) return;
+      const cur = vid.currentTime || 0;
+      let targetCue = null;
+      if (dir < 0) {
+        for (let i = state.cues.length - 1; i >= 0; i--) {
+          if (state.cues[i].start < cur - 0.12) { targetCue = state.cues[i]; break; }
+        }
+        if (!targetCue) targetCue = state.cues[0];
+      } else {
+        for (let i = 0; i < state.cues.length; i++) {
+          if (state.cues[i].start > cur + 0.08) { targetCue = state.cues[i]; break; }
+        }
+        if (!targetCue) targetCue = state.cues[state.cues.length - 1];
+      }
+      if (targetCue) {
+        vid.currentTime = targetCue.start + 0.02;
+        updateTransportUI(vid.currentTime);
+        highlightTimelineCue(vid.currentTime);
+        resizeStudioCanvas();
+      }
+    };
+    if (prevCueBtn) prevCueBtn.addEventListener('click', () => jumpToCue(-1));
+    if (nextCueBtn) nextCueBtn.addEventListener('click', () => jumpToCue(1));
     if (seekBar && vid) {
       seekBar.addEventListener('input', (e) => {
         vid.currentTime = parseFloat(e.target.value) || 0;
@@ -6162,23 +6916,249 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       });
     });
 
-    // 6. Direct On-Canvas Drag-to-Position with Magnetic Center Snap Guides
+    // 6. Direct On-Canvas Interactive Stage: Free-Drag Logo + Resize Handle + Snap Guides + Caption Drag + Double-Click Quick Edit
     const capCanvas = document.getElementById('studioCaptionCanvas');
     const snapV = document.getElementById('snapGuideV');
     const snapH = document.getElementById('snapGuideH');
+    const snapML = document.getElementById('snapMarginL');
+    const snapMR = document.getElementById('snapMarginR');
+    const snapMT = document.getElementById('snapMarginT');
+    const snapMB = document.getElementById('snapMarginB');
+
+    const clearAllSnapGuides = () => {
+      [snapV, snapH, snapML, snapMR, snapMT, snapMB].forEach(el => { if (el) el.classList.remove('active'); });
+    };
+
+    const hitTestLogo = (cx, cy, scaleX) => {
+      const lb = state.lastRenderedLogoBox;
+      if (!lb || !(state.watermark.imageBitmap || state.watermark.imageEl)) return null;
+      const handleRadius = Math.max(16, 16 * scaleX);
+      if (!state.watermark.locked && Math.hypot(cx - lb.handleX, cy - lb.handleY) <= handleRadius) {
+        return 'resize';
+      }
+      // Rotate pointer into logo's local unrotated space for accurate rotated hit-testing
+      const dx = cx - lb.cx;
+      const dy = cy - lb.cy;
+      const cosR = Math.cos(-lb.rotationRad);
+      const sinR = Math.sin(-lb.rotationRad);
+      const localX = dx * cosR - dy * sinR;
+      const localY = dx * sinR + dy * cosR;
+      const pad = 10 * scaleX;
+      if (Math.abs(localX) <= lb.halfW + pad && Math.abs(localY) <= lb.halfH + pad) {
+        return 'body';
+      }
+      return null;
+    };
+
+    const hitTestCaption = (cx, cy, scaleX) => {
+      const box = state.lastRenderedCaptionBox;
+      if (!box) return false;
+      const hitPad = 24 * scaleX;
+      return (cx >= box.left - hitPad && cx <= box.right + hitPad && cy >= box.top - hitPad && cy <= box.bottom + hitPad);
+    };
+
+    // Inline Floating Caption Quick-Edit Popover (Double-Click Caption on Video)
+    const quickEditBox = document.getElementById('canvasQuickEditBox');
+    const quickEditInput = document.getElementById('canvasQuickEditInput');
+    const quickEditTimeBadge = document.getElementById('quickEditTimeBadge');
+    const quickEditSaveBtn = document.getElementById('btnQuickEditSave');
+    const quickEditCancelBtn = document.getElementById('btnQuickEditCancel');
+    let quickEditCueIdx = -1;
+
+    const closeQuickEdit = () => {
+      if (quickEditBox) quickEditBox.classList.remove('open');
+      quickEditCueIdx = -1;
+    };
+
+    const commitQuickEdit = () => {
+      if (quickEditCueIdx < 0 || !state.cues[quickEditCueIdx] || !quickEditInput) {
+        closeQuickEdit();
+        return;
+      }
+      const nextText = quickEditInput.value.trim();
+      const cue = state.cues[quickEditCueIdx];
+      if (nextText && nextText !== cue.text) {
+        history.pushState();
+        cue.text = nextText;
+        cue.words = buildWordTimings(nextText.replace(/\*/g, '').replace(/\r?\n/g, ' '), cue.start, cue.end);
+        invalidateCaptionCaches();
+        renderTimelineCues();
+        renderVisualTimeline();
+        resizeStudioCanvas();
+        scheduleAutoSave();
+        showToast(getTranslation('toastQuickEditSaved'));
+      }
+      closeQuickEdit();
+    };
+
+    const openQuickEditForActiveCue = () => {
+      if (!quickEditBox || !quickEditInput || !state.cues || state.cues.length === 0) return;
+      const t = vid ? vid.currentTime : 0;
+      let idx = state.cues.findIndex(c => t >= c.start && t <= c.end);
+      if (idx < 0 && state.activeCueIndex >= 0 && state.cues[state.activeCueIndex]) idx = state.activeCueIndex;
+      if (idx < 0) return;
+      if (vid && !vid.paused) vid.pause();
+      quickEditCueIdx = idx;
+      const cue = state.cues[idx];
+      quickEditInput.value = cue.text || '';
+      if (quickEditTimeBadge) quickEditTimeBadge.textContent = `${cue.start.toFixed(2)}s → ${cue.end.toFixed(2)}s`;
+      quickEditBox.classList.add('open');
+      requestAnimationFrame(() => { quickEditInput.focus(); quickEditInput.select(); });
+    };
+
+    if (quickEditSaveBtn) quickEditSaveBtn.addEventListener('click', commitQuickEdit);
+    if (quickEditCancelBtn) quickEditCancelBtn.addEventListener('click', closeQuickEdit);
+    if (quickEditInput) {
+      quickEditInput.addEventListener('keydown', (ev) => {
+        if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter') {
+          ev.preventDefault();
+          commitQuickEdit();
+        } else if (ev.key === 'Escape') {
+          ev.preventDefault();
+          closeQuickEdit();
+        }
+      });
+    }
+
     if (capCanvas) {
-      capCanvas.addEventListener('pointerdown', (e) => {
+      // Hover detection for interactive logo outline & cursor hints
+      capCanvas.addEventListener('pointermove', (e) => {
+        if (e.buttons !== 0) return;
         const rect = capCanvas.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
         const scaleX = capCanvas.width / rect.width;
         const scaleY = capCanvas.height / rect.height;
         const cx = (e.clientX - rect.left) * scaleX;
         const cy = (e.clientY - rect.top) * scaleY;
-        const box = state.lastRenderedCaptionBox;
-        const hitPad = 24 * scaleX;
-        const hitCaption = !!(box && cx >= box.left - hitPad && cx <= box.right + hitPad && cy >= box.top - hitPad && cy <= box.bottom + hitPad);
 
-        if (!hitCaption) {
+        const logoHit = hitTestLogo(cx, cy, scaleX);
+        const capHit = !logoHit && hitTestCaption(cx, cy, scaleX);
+        const nextHover = !!logoHit;
+        if (nextHover !== state.logoHovered) {
+          state.logoHovered = nextHover;
+          resizeStudioCanvas();
+        }
+        if (logoHit === 'resize') capCanvas.style.cursor = 'nwse-resize';
+        else if (logoHit === 'body') capCanvas.style.cursor = state.watermark.locked ? 'not-allowed' : 'grab';
+        else if (capHit) capCanvas.style.cursor = 'move';
+        else capCanvas.style.cursor = 'default';
+      });
+
+      capCanvas.addEventListener('pointerleave', () => {
+        if (state.logoHovered) {
+          state.logoHovered = false;
+          resizeStudioCanvas();
+        }
+      });
+
+      // Double-click caption on canvas -> open inline Quick-Edit popover
+      capCanvas.addEventListener('dblclick', (e) => {
+        const rect = capCanvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const scaleX = capCanvas.width / rect.width;
+        const scaleY = capCanvas.height / rect.height;
+        const cx = (e.clientX - rect.left) * scaleX;
+        const cy = (e.clientY - rect.top) * scaleY;
+        if (hitTestCaption(cx, cy, scaleX)) {
+          e.preventDefault();
+          e.stopPropagation();
+          openQuickEditForActiveCue();
+        }
+      });
+
+      capCanvas.addEventListener('pointerdown', (e) => {
+        if (quickEditBox && quickEditBox.classList.contains('open')) closeQuickEdit();
+        const rect = capCanvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const scaleX = capCanvas.width / rect.width;
+        const scaleY = capCanvas.height / rect.height;
+        const cx = (e.clientX - rect.left) * scaleX;
+        const cy = (e.clientY - rect.top) * scaleY;
+
+        const logoHit = hitTestLogo(cx, cy, scaleX);
+
+        // Priority 1: Free-Form Logo Drag OR Corner Resize Handle
+        if (logoHit) {
+          e.preventDefault();
+          e.stopPropagation();
+          state.logoSelected = true;
+          resizeStudioCanvas();
+          if (state.watermark.locked) return;
+
+          capCanvas.setPointerCapture(e.pointerId);
+          const downClientX = e.clientX;
+          const downClientY = e.clientY;
+          const startLogoX = state.watermark.logoX !== undefined ? state.watermark.logoX : 0.90;
+          const startLogoY = state.watermark.logoY !== undefined ? state.watermark.logoY : 0.14;
+          const startScale = state.watermark.logoScale !== undefined ? state.watermark.logoScale : 0.12;
+          const lbStart = state.lastRenderedLogoBox;
+          const startDist = lbStart ? Math.max(12, Math.hypot(cx - lbStart.cx, cy - lbStart.cy)) : 50;
+          let changed = false;
+
+          const onLogoMove = (ev) => {
+            if (logoHit === 'resize' && lbStart) {
+              const curX = (ev.clientX - rect.left) * scaleX;
+              const curY = (ev.clientY - rect.top) * scaleY;
+              const curDist = Math.max(12, Math.hypot(curX - lbStart.cx, curY - lbStart.cy));
+              const nextScale = Math.max(0.03, Math.min(0.45, Math.round((startScale * (curDist / startDist)) * 200) / 200));
+              if (Math.abs(nextScale - startScale) > 0.002) changed = true;
+              state.watermark.logoScale = nextScale;
+              state.watermark.sizePercent = Math.round(nextScale * 1000) / 10;
+              syncDOMFromState();
+              resizeStudioCanvas();
+            } else {
+              const dxNorm = (ev.clientX - downClientX) / rect.width;
+              const dyNorm = (ev.clientY - downClientY) / rect.height;
+              if (Math.abs(dxNorm) > 0.003 || Math.abs(dyNorm) > 0.003) changed = true;
+
+              let nextX = Math.max(0.0, Math.min(1.0, startLogoX + dxNorm));
+              let nextY = Math.max(0.0, Math.min(1.0, startLogoY + dyNorm));
+              const allowSnap = state.watermark.snapEnabled !== false && !ev.altKey;
+
+              clearAllSnapGuides();
+              if (allowSnap) {
+                const halfWFrac = lbStart ? (lbStart.halfW / capCanvas.width) : 0.06;
+                const halfHFrac = lbStart ? (lbStart.halfH / capCanvas.height) : 0.06;
+                const thr = 0.018;
+                if (Math.abs(nextX - 0.5) <= thr) { nextX = 0.5; if (snapV) snapV.classList.add('active'); }
+                else if (Math.abs((nextX - halfWFrac) - 0.05) <= thr) { nextX = 0.05 + halfWFrac; if (snapML) snapML.classList.add('active'); }
+                else if (Math.abs((nextX + halfWFrac) - 0.95) <= thr) { nextX = 0.95 - halfWFrac; if (snapMR) snapMR.classList.add('active'); }
+
+                if (Math.abs(nextY - 0.5) <= thr) { nextY = 0.5; if (snapH) snapH.classList.add('active'); }
+                else if (Math.abs((nextY - halfHFrac) - 0.05) <= thr) { nextY = 0.05 + halfHFrac; if (snapMT) snapMT.classList.add('active'); }
+                else if (Math.abs((nextY + halfHFrac) - 0.95) <= thr) { nextY = 0.95 - halfHFrac; if (snapMB) snapMB.classList.add('active'); }
+              }
+
+              state.watermark.logoX = Math.round(nextX * 1000) / 1000;
+              state.watermark.logoY = Math.round(nextY * 1000) / 1000;
+              state.watermark.corner = 'custom';
+              syncDOMFromState();
+              resizeStudioCanvas();
+            }
+          };
+
+          const onLogoUp = () => {
+            clearAllSnapGuides();
+            capCanvas.removeEventListener('pointermove', onLogoMove);
+            capCanvas.removeEventListener('pointerup', onLogoUp);
+            capCanvas.removeEventListener('pointercancel', onLogoUp);
+            if (changed) history.pushState();
+          };
+
+          capCanvas.addEventListener('pointermove', onLogoMove);
+          capCanvas.addEventListener('pointerup', onLogoUp);
+          capCanvas.addEventListener('pointercancel', onLogoUp);
+          return;
+        }
+
+        // Clicking outside logo clears logo selection highlight
+        if (state.logoSelected) {
+          state.logoSelected = false;
+          resizeStudioCanvas();
+        }
+
+        // Priority 2: Caption Drag
+        if (!hitTestCaption(cx, cy, scaleX)) {
           togglePlayPause();
           return;
         }
@@ -6202,9 +7182,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
           let nextX = Math.max(15, Math.min(85, startXPct + dxPct));
           let nextY = Math.max(10, Math.min(95, startYPct + dyPct));
 
-          // Magnetic Snap to Center (within ±2%)
-          const snappedV = Math.abs(nextX - 50) <= 2.2;
-          const snappedH = Math.abs(nextY - 50) <= 2.2;
+          const snappedV = !ev.altKey && Math.abs(nextX - 50) <= 2.2;
+          const snappedH = !ev.altKey && Math.abs(nextY - 50) <= 2.2;
           if (snappedV) nextX = 50;
           if (snappedH) nextY = 50;
           if (snapV) snapV.classList.toggle('active', snappedV);
@@ -6227,8 +7206,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
         const onUp = () => {
           capCanvas.classList.remove('dragging-caption');
-          if (snapV) snapV.classList.remove('active');
-          if (snapH) snapH.classList.remove('active');
+          clearAllSnapGuides();
           capCanvas.removeEventListener('pointermove', onMove);
           capCanvas.removeEventListener('pointerup', onUp);
           capCanvas.removeEventListener('pointercancel', onUp);
@@ -6240,6 +7218,280 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         capCanvas.addEventListener('pointermove', onMove);
         capCanvas.addEventListener('pointerup', onUp);
         capCanvas.addEventListener('pointercancel', onUp);
+      });
+    }
+
+    // 6.5 Curated 16-Font Arabic Bank Swatch Picker + Instant Font Loading
+    const selectStudioFont = async (fontCss) => {
+      if (!fontCss) return;
+      state.styling.fontFamily = fontCss;
+      if (state.customFontName && fontCss === state.customFontName) {
+        state.styling.customFontName = state.customFontName;
+      } else {
+        state.styling.customFontName = null;
+      }
+      const fSel = document.getElementById('fontFamilySelect');
+      if (fSel && fSel.value !== fontCss) fSel.value = fontCss;
+      document.querySelectorAll('.font-swatch-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.fontCss === fontCss);
+      });
+      await ensureBuiltInArabicFontLoaded(fontCss);
+      invalidateCaptionCaches();
+      resizeStudioCanvas();
+      scheduleAutoSave();
+    };
+
+    const renderArabicFontSwatches = (query = '') => {
+      const list = document.getElementById('arabicFontSwatchList');
+      if (!list) return;
+      const q = (query || '').trim().toLowerCase();
+      list.replaceChildren();
+
+      const groups = [
+        { key: 'classical', title: 'شعر وتراث وخطوط فنية • Classical & Poetic' },
+        { key: 'modern', title: 'حديثة وعريضة • Modern Bold & Creator' }
+      ];
+
+      groups.forEach(grp => {
+        const items = ARABIC_FONT_BANK.filter(f => {
+          if (f.group !== grp.key) return false;
+          if (!q) return true;
+          return f.name.toLowerCase().includes(q) || f.arLabel.includes(q) || f.arDesc.includes(q);
+        });
+        if (items.length === 0) return;
+
+        const lbl = document.createElement('div');
+        lbl.className = 'font-bank-group-lbl';
+        lbl.textContent = grp.title;
+        list.appendChild(lbl);
+
+        items.forEach(entry => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'font-swatch-btn' + (!state.styling.customFontName && state.styling.fontFamily === entry.css ? ' active' : '');
+          btn.dataset.fontCss = entry.css;
+          btn.dataset.fontId = entry.id;
+
+          const previewSpan = document.createElement('span');
+          previewSpan.className = 'font-swatch-preview';
+          previewSpan.style.fontFamily = entry.css;
+          previewSpan.style.fontWeight = String(entry.weight || 700);
+          previewSpan.textContent = entry.preview;
+
+          const metaSpan = document.createElement('span');
+          metaSpan.className = 'font-swatch-meta';
+          metaSpan.textContent = entry.name;
+
+          btn.append(previewSpan, metaSpan);
+          btn.addEventListener('pointerenter', () => {
+            if (!loadedGoogleFontIds.has(entry.id)) injectGoogleFontStylesheet(entry);
+          }, { once: true });
+          btn.addEventListener('click', () => {
+            history.pushState();
+            selectStudioFont(entry.css);
+          });
+          list.appendChild(btn);
+        });
+      });
+    };
+
+    renderArabicFontSwatches('');
+    const fontSearchInput = document.getElementById('arabicFontSearchInput');
+    if (fontSearchInput) {
+      fontSearchInput.addEventListener('input', (e) => renderArabicFontSwatches(e.target.value));
+    }
+    const fontSelectMain = document.getElementById('fontFamilySelect');
+    if (fontSelectMain) {
+      fontSelectMain.addEventListener('change', (e) => {
+        selectStudioFont(e.target.value);
+      });
+    }
+
+    // 6.6 Inline *Keyword*, Diacritics Accent & Cinema Atmosphere Controls
+    const wireStyleControl = (id, evName, fn) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener(evName, () => {
+        fn(el);
+        syncStylingFromDOM();
+        invalidateCaptionCaches();
+        resizeStudioCanvas();
+        scheduleAutoSave();
+      });
+    };
+    wireStyleControl('keywordColorPicker', 'input', el => { state.styling.keywordColor = el.value; });
+    wireStyleControl('toggleKeywordEmphasis', 'change', el => { state.styling.keywordEmphasis = !!el.checked; });
+    wireStyleControl('toggleDiacriticsAccent', 'change', el => { state.styling.diacriticsAccentEnabled = !!el.checked; });
+    wireStyleControl('diacriticsColorPicker', 'input', el => { state.styling.diacriticsAccentColor = el.value; });
+    wireStyleControl('toggleCinemaBars', 'change', el => { state.styling.cinemaBarsEnabled = !!el.checked; });
+    wireStyleControl('cinemaBarsSlider', 'input', el => {
+      state.styling.cinemaBarsHeight = parseFloat(el.value) || 0;
+      const lbl = document.getElementById('cinemaBarsVal');
+      if (lbl) lbl.textContent = state.styling.cinemaBarsHeight + '%';
+    });
+    wireStyleControl('toggleGoldDust', 'change', el => { state.styling.goldDustEnabled = !!el.checked; });
+
+    // 6.7 Personal Preset Manager (قوالبي المحفوظة — Save / Apply / Delete / Export / Import JSON)
+    const loadPersonalPresets = () => {
+      try {
+        const raw = localStorage.getItem(PERSONAL_PRESETS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) { return []; }
+    };
+    const savePersonalPresets = (arr) => {
+      try { localStorage.setItem(PERSONAL_PRESETS_KEY, JSON.stringify(arr)); } catch (e) {}
+    };
+    const renderPersonalPresetsList = () => {
+      const container = document.getElementById('personalPresetsList');
+      if (!container) return;
+      const presets = loadPersonalPresets();
+      container.replaceChildren();
+      if (presets.length === 0) {
+        const empty = document.createElement('div');
+        empty.style.cssText = 'font-size:0.72rem;color:var(--text-muted);text-align:center;padding:6px;';
+        empty.textContent = document.documentElement.getAttribute('lang') === 'ar'
+          ? 'لا توجد قوالب محفوظة بعد — احفظ تنسيقك الحالي أعلاه.'
+          : 'No saved presets yet — save your current style above.';
+        container.appendChild(empty);
+        return;
+      }
+      presets.forEach((p, idx) => {
+        const row = document.createElement('div');
+        row.className = 'personal-preset-item';
+        const nameEl = document.createElement('span');
+        nameEl.className = 'personal-preset-name';
+        nameEl.textContent = p.name || `Preset ${idx + 1}`;
+
+        const applyBtn = document.createElement('button');
+        applyBtn.type = 'button';
+        applyBtn.className = 'btn-secondary';
+        applyBtn.style.cssText = 'padding:2px 8px;font-size:0.68rem;';
+        applyBtn.textContent = document.documentElement.getAttribute('lang') === 'ar' ? 'تطبيق' : 'Apply';
+        applyBtn.addEventListener('click', async () => {
+          history.pushState();
+          if (p.styling) Object.assign(state.styling, p.styling);
+          if (p.colorGrade) Object.assign(state.colorGrade, p.colorGrade);
+          if (p.watermarkTransform) Object.assign(state.watermark, p.watermarkTransform);
+          if (state.styling.fontFamily) await ensureBuiltInArabicFontLoaded(state.styling.fontFamily);
+          syncDOMFromState();
+          applyPreviewColorFilter();
+          invalidateCaptionCaches();
+          resizeStudioCanvas();
+          scheduleAutoSave();
+          showToast(getTranslation('toastPresetApplied'));
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn-secondary';
+        delBtn.style.cssText = 'padding:2px 6px;font-size:0.68rem;color:var(--danger);';
+        delBtn.textContent = '×';
+        delBtn.addEventListener('click', () => {
+          const next = loadPersonalPresets();
+          next.splice(idx, 1);
+          savePersonalPresets(next);
+          renderPersonalPresetsList();
+        });
+
+        row.append(nameEl, applyBtn, delBtn);
+        container.appendChild(row);
+      });
+    };
+
+    const btnSavePersonalPreset = document.getElementById('btnSavePersonalPreset');
+    const presetNameInput = document.getElementById('personalPresetNameInput');
+    if (btnSavePersonalPreset) {
+      btnSavePersonalPreset.addEventListener('click', () => {
+        syncStylingFromDOM();
+        const presets = loadPersonalPresets();
+        const name = (presetNameInput && presetNameInput.value.trim()) || `Studio Preset ${presets.length + 1}`;
+        presets.unshift({
+          id: 'pp_' + Date.now(),
+          name,
+          styling: Object.assign({}, state.styling),
+          colorGrade: Object.assign({}, state.colorGrade),
+          watermarkTransform: getSerializableWatermark()
+        });
+        savePersonalPresets(presets.slice(0, 30));
+        if (presetNameInput) presetNameInput.value = '';
+        renderPersonalPresetsList();
+        showToast(getTranslation('toastPresetSaved'));
+      });
+    }
+    const btnExportPresetsJson = document.getElementById('btnExportPresetsJson');
+    if (btnExportPresetsJson) {
+      btnExportPresetsJson.addEventListener('click', () => {
+        const json = JSON.stringify(loadPersonalPresets(), null, 2);
+        triggerDownload(json, 'vantorkit-studio-presets.json', 'application/json;charset=utf-8');
+      });
+    }
+    const btnImportPresetsJson = document.getElementById('btnImportPresetsJson');
+    const presetsJsonFileInput = document.getElementById('presetsJsonFileInput');
+    if (btnImportPresetsJson && presetsJsonFileInput) {
+      btnImportPresetsJson.addEventListener('click', () => presetsJsonFileInput.click());
+      presetsJsonFileInput.addEventListener('change', async (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        try {
+          const parsed = JSON.parse(await f.text());
+          if (Array.isArray(parsed)) {
+            const merged = [...parsed, ...loadPersonalPresets()].slice(0, 40);
+            savePersonalPresets(merged);
+            renderPersonalPresetsList();
+            showToast(getTranslation('toastPresetsImported'));
+          }
+        } catch (err) {
+          showToast('Invalid preset JSON file', true);
+        }
+        e.target.value = '';
+      });
+    }
+    renderPersonalPresetsList();
+
+    // 6.8 Poetry Hemistich Auto-Formatter (تنسيق الأبيات الشعرية)
+    const btnFormatPoetry = document.getElementById('btnFormatPoetry');
+    const poetryDividerSel = document.getElementById('poetryDividerSelect');
+    if (btnFormatPoetry) {
+      btnFormatPoetry.addEventListener('click', () => {
+        if (!state.cues || state.cues.length === 0) {
+          showToast('No cues to format yet.');
+          return;
+        }
+        history.pushState();
+        const mode = poetryDividerSel ? poetryDividerSel.value : 'newline';
+        const sep = mode === 'newline' ? '\n' : mode;
+        const explicitSplitRe = /\s*(?:\*{3}|\.{3}|[|\/—–✦۞])\s*|\s{3,}|\r?\n/;
+
+        state.cues.forEach(cue => {
+          const raw = (cue.text || '').trim();
+          if (!raw) return;
+          let hemistichA = '';
+          let hemistichB = '';
+          const explicitParts = raw.split(explicitSplitRe).map(s => s.trim()).filter(Boolean);
+          if (explicitParts.length >= 2) {
+            hemistichA = explicitParts[0];
+            hemistichB = explicitParts.slice(1).join(' ');
+          } else {
+            const wordsArr = raw.split(/\s+/).filter(Boolean);
+            if (wordsArr.length >= 6) {
+              const mid = Math.ceil(wordsArr.length / 2);
+              hemistichA = wordsArr.slice(0, mid).join(' ');
+              hemistichB = wordsArr.slice(mid).join(' ');
+            } else {
+              return;
+            }
+          }
+          cue.text = `${hemistichA}${sep}${hemistichB}`;
+          cue.words = buildWordTimings(cue.text.replace(/\*/g, '').replace(/\r?\n/g, ' '), cue.start, cue.end);
+        });
+
+        invalidateCaptionCaches();
+        renderTimelineCues();
+        renderVisualTimeline();
+        resizeStudioCanvas();
+        scheduleAutoSave();
+        showToast(getTranslation('toastPoetryFormatted'));
       });
     }
 
@@ -6366,21 +7618,96 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       });
     }
 
+    const LOGO_CORNER_MAP = {
+      'top-right': { x: 0.90, y: 0.14 },
+      'top-left': { x: 0.10, y: 0.14 },
+      'center': { x: 0.50, y: 0.50 },
+      'bottom-right': { x: 0.90, y: 0.86 },
+      'bottom-left': { x: 0.10, y: 0.86 }
+    };
+    const applyLogoCornerShortcut = (corner) => {
+      const coords = LOGO_CORNER_MAP[corner] || LOGO_CORNER_MAP['top-right'];
+      state.watermark.corner = corner;
+      state.watermark.logoX = coords.x;
+      state.watermark.logoY = coords.y;
+      syncDOMFromState();
+      resizeStudioCanvas();
+      history.pushState();
+    };
+    document.querySelectorAll('[data-logo-corner]').forEach(btn => {
+      btn.addEventListener('click', () => applyLogoCornerShortcut(btn.dataset.logoCorner));
+    });
     const wmCorner = document.getElementById('watermarkCornerSelect');
-    if (wmCorner) wmCorner.addEventListener('change', () => { state.watermark.corner = wmCorner.value; resizeStudioCanvas(); });
+    if (wmCorner) wmCorner.addEventListener('change', () => applyLogoCornerShortcut(wmCorner.value));
+
+    const logoXSlider = document.getElementById('logoPosXSlider');
+    if (logoXSlider) logoXSlider.addEventListener('input', () => {
+      state.watermark.logoX = Math.max(0, Math.min(1, (parseFloat(logoXSlider.value) || 0) / 100));
+      state.watermark.corner = 'custom';
+      const v = document.getElementById('logoPosXVal');
+      if (v) v.textContent = Math.round(state.watermark.logoX * 100) + '%';
+      resizeStudioCanvas();
+      scheduleAutoSave();
+    });
+    const logoYSlider = document.getElementById('logoPosYSlider');
+    if (logoYSlider) logoYSlider.addEventListener('input', () => {
+      state.watermark.logoY = Math.max(0, Math.min(1, (parseFloat(logoYSlider.value) || 0) / 100));
+      state.watermark.corner = 'custom';
+      const v = document.getElementById('logoPosYVal');
+      if (v) v.textContent = Math.round(state.watermark.logoY * 100) + '%';
+      resizeStudioCanvas();
+      scheduleAutoSave();
+    });
     const wmSize = document.getElementById('watermarkSizeSlider');
     if (wmSize) wmSize.addEventListener('input', () => {
-      state.watermark.sizePercent = parseFloat(wmSize.value) || 12;
+      const pct = Math.max(3, Math.min(45, parseFloat(wmSize.value) || 12));
+      state.watermark.sizePercent = pct;
+      state.watermark.logoScale = pct / 100;
       const v = document.getElementById('watermarkSizeVal');
-      if (v) v.textContent = state.watermark.sizePercent + '%';
+      if (v) v.textContent = pct + '%';
       resizeStudioCanvas();
+      scheduleAutoSave();
     });
     const wmOp = document.getElementById('watermarkOpacitySlider');
     if (wmOp) wmOp.addEventListener('input', () => {
-      state.watermark.opacity = parseFloat(wmOp.value) || 0.85;
+      state.watermark.opacity = Math.max(0.05, Math.min(1, parseFloat(wmOp.value) || 0.85));
       const v = document.getElementById('watermarkOpacityVal');
       if (v) v.textContent = Math.round(state.watermark.opacity * 100) + '%';
       resizeStudioCanvas();
+      scheduleAutoSave();
+    });
+    const logoRotSlider = document.getElementById('logoRotationSlider');
+    if (logoRotSlider) logoRotSlider.addEventListener('input', () => {
+      state.watermark.logoRotation = parseFloat(logoRotSlider.value) || 0;
+      const v = document.getElementById('logoRotationVal');
+      if (v) v.textContent = state.watermark.logoRotation + '°';
+      resizeStudioCanvas();
+      scheduleAutoSave();
+    });
+    const logoShadowSlider = document.getElementById('logoShadowBlurSlider');
+    if (logoShadowSlider) logoShadowSlider.addEventListener('input', () => {
+      state.watermark.logoShadowBlur = parseFloat(logoShadowSlider.value) || 0;
+      const v = document.getElementById('logoShadowBlurVal');
+      if (v) v.textContent = state.watermark.logoShadowBlur + 'px';
+      resizeStudioCanvas();
+      scheduleAutoSave();
+    });
+    const logoShadowColor = document.getElementById('logoShadowColorPicker');
+    if (logoShadowColor) logoShadowColor.addEventListener('input', () => {
+      state.watermark.logoShadowColor = logoShadowColor.value;
+      resizeStudioCanvas();
+      scheduleAutoSave();
+    });
+    const lockLogoChk = document.getElementById('toggleLockLogo');
+    if (lockLogoChk) lockLogoChk.addEventListener('change', () => {
+      state.watermark.locked = !!lockLogoChk.checked;
+      resizeStudioCanvas();
+      scheduleAutoSave();
+    });
+    const snapLogoChk = document.getElementById('toggleLogoSnap');
+    if (snapLogoChk) snapLogoChk.addEventListener('change', () => {
+      state.watermark.snapEnabled = !!snapLogoChk.checked;
+      scheduleAutoSave();
     });
 
     // Hide Stream-to-Disk option if showSaveFilePicker is unsupported
@@ -6677,19 +8004,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     }
     window.addEventListener('resize', resizeStudioCanvas);
 
-    // Styling Controls
-    const fontSelect = document.getElementById('fontFamilySelect');
-    if (fontSelect) {
-      fontSelect.addEventListener('change', e => {
-        state.styling.fontFamily = e.target.value;
-        if (state.customFontName && e.target.value === state.customFontName) {
-          state.styling.customFontName = state.customFontName;
-        } else {
-          state.styling.customFontName = null;
-        }
-        resizeStudioCanvas();
-      });
-    }
+    // Styling Controls (fontFamilySelect is wired via selectStudioFont inside initProNleControllers)
 
     function applyPreset(val) {
       state.styling.preset = val;
@@ -7216,7 +8531,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       });
     }
 
-    // Global Timeline Shift Helper & Buttons
+    // Global Timeline Shift Helper & Buttons (Supports All Cues OR From Playhead Onward + Custom ms)
     function shiftAllCues(delta) {
       if (!state.cues || state.cues.length === 0) {
         showToast("No cues to shift yet.");
@@ -7224,8 +8539,13 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
       }
       history.pushState(state.cues);
       const maxDur = state.videoDuration || 999999;
+      const fromPlayhead = !!document.getElementById('toggleShiftFromPlayhead')?.checked;
+      const vidEl = document.getElementById('studioVideoPlayer');
+      const pivotSec = (fromPlayhead && vidEl) ? (vidEl.currentTime || 0) : -1;
+      let shiftedCount = 0;
 
       state.cues.forEach(cue => {
+        if (fromPlayhead && cue.end < pivotSec - 0.05) return;
         cue.start = Math.max(0, Math.round((cue.start + delta) * 1000) / 1000);
         cue.end = Math.max(cue.start + 0.1, Math.min(maxDur, Math.round((cue.end + delta) * 1000) / 1000));
         if (cue.words && cue.words.length > 0) {
@@ -7234,12 +8554,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             w.end = Math.max(w.start + 0.05, Math.min(maxDur, Math.round((w.end + delta) * 1000) / 1000));
           });
         }
+        shiftedCount++;
       });
 
+      invalidateCaptionCaches();
       renderTimelineCues();
+      if (typeof renderVisualTimeline === 'function') renderVisualTimeline();
       resizeStudioCanvas();
+      scheduleAutoSave();
       const sign = delta > 0 ? `+${delta}s` : `${delta}s`;
-      showToast(`Shifted all cues by ${sign}`);
+      showToast(fromPlayhead ? `Shifted ${shiftedCount} cue(s) from playhead by ${sign}` : `Shifted all cues by ${sign}`);
     }
 
     document.querySelectorAll('.btn-shift-step').forEach(btn => {
@@ -7250,6 +8574,17 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         }
       });
     });
+
+    const btnApplyCustomShift = document.getElementById('btnApplyCustomShift');
+    const customShiftMsInput = document.getElementById('customShiftMsInput');
+    if (btnApplyCustomShift && customShiftMsInput) {
+      btnApplyCustomShift.addEventListener('click', () => {
+        const ms = parseFloat(customShiftMsInput.value);
+        if (!isNaN(ms) && ms !== 0) {
+          shiftAllCues(ms / 1000);
+        }
+      });
+    }
 
     // ----------------------------------------------------------------
     // Subtitle File Import: #btnUploadSrt + #btnUploadSrtStudio
